@@ -4,7 +4,7 @@
 
 2026-11-11 确定采用路线 A：**Tauri 2 + Vue 3 + TypeScript + Rust + SQLite**，目标平台为 Windows 11 和 iOS。
 
-本文件记录已确定的新方案。当前仓库仍为 Python + Tk/ttk 原型，尚未初始化或实现 Tauri 应用；原型启动与打包命令不能用于新版。功能范围与业务规则以 [产品需求](requirements.md) 为准。
+本文件记录已确定的新方案。当前检出目录已新增 Vue 3 + TypeScript 菜品展示页预览，使用本地示例数据；尚未初始化 Tauri 应用或实现 Rust 业务层。Python + Tk/ttk 为历史原型，源码未包含在当前检出目录，原型启动与打包命令不能用于新版。功能范围与业务规则以 [产品需求](requirements.md) 为准。
 
 ## 技术栈与职责
 
