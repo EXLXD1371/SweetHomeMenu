@@ -123,9 +123,16 @@ h1 {
   letter-spacing:1px
 }
 .primary,.secondary {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
   min-height:44px;
   border-radius:9px;
-  padding:11px 20px;
+  padding:10px 16px;
+  font-size:15px;
+  line-height:22px;
+  white-space:nowrap;
   font-weight:600;
   border:1px solid var(--green)
 }
@@ -144,13 +151,29 @@ h1 {
   background:#eef2e9
 }
 .add-button {
-  display:flex;
-  align-items:center;
-  gap:9px
+  font-size:16px
 }
-.add-button span {
-  font-size:23px;
-  font-weight:400
+.ui-icon {
+  display:block;
+  width:18px;
+  height:18px;
+  flex-shrink:0
+}
+.icon-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  flex-shrink:0;
+  padding:0;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:inherit
+}
+.icon-button:hover {
+  background:#7e94751a
 }
 .filter-panel {
   background:#fffefa;
@@ -200,8 +223,7 @@ h1 {
 .clear-search {
   border:0;
   background:transparent;
-  font-size:23px;
-  padding:7px 12px
+  padding:0
 }
 .difficulty {
   display:flex;
@@ -258,10 +280,16 @@ h1 {
   font-size:11px
 }
 .text-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
   border:0;
   background:transparent;
   color:#637464;
   padding:10px;
+  font-size:14px;
+  line-height:22px;
   min-height:44px
 }
 .text-button:hover:not(:disabled) {
@@ -269,7 +297,7 @@ h1 {
   text-decoration:underline
 }
 .reset {
-  font-size:12px;
+  font-size:13px;
   white-space:nowrap
 }
 .match-options {
@@ -557,10 +585,7 @@ h1 {
   gap:12px
 }
 .selection-actions .primary {
-  min-width:142px;
-  display:flex;
-  gap:25px;
-  justify-content:space-between
+  gap:8px
 }
 .selected-list {
   display:flex;
@@ -574,6 +599,12 @@ h1 {
   color:#7a8874
 }
 .selected-list button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:13px;
+  line-height:20px;
   border:1px solid #d8e0ce;
   background:#edf2e6;
   border-radius:20px;
@@ -610,22 +641,22 @@ h1 {
   max-width:calc(100% - 32px);
   background:#294c3f;
   color:#fff;
-  padding:12px 14px 12px 20px;
+  padding:8px 16px;
   border-radius:12px;
   box-shadow:0 8px 30px #223d3826;
   display:flex;
   align-items:center;
-  gap:20px;
+  gap:12px;
   z-index:20;
-  line-height:1.7
+  font-size:15px;
+  line-height:24px
 }
-.notice button {
-  border:0;
-  background:transparent;
-  color:inherit;
-  font-size:22px;
-  min-width:44px;
-  min-height:44px
+.notice > span {
+  min-width:0;
+  overflow-wrap:anywhere
+}
+.notice .icon-button:hover {
+  background:#ffffff1a
 }
 
 @media(min-width:1500px) {
@@ -705,8 +736,7 @@ main {
   gap:6px
 }
 .selection-actions .primary {
-  min-width:120px;
-  gap:12px
+  gap:8px
 }
 .selection-actions button {
   padding:10px 12px
@@ -757,14 +787,11 @@ h1 {
   letter-spacing:0
 }
 .add-button {
-  font-size:11px;
-  padding:8px 10px;
-  gap:2px;
-  margin-top:24px;
+  font-size:14px;
+  padding:10px 12px;
+  gap:8px;
+  margin-top:0;
   white-space:nowrap
-}
-.add-button span {
-  font-size:17px
 }
 .filter-panel {
   padding:12px 12px 0
@@ -861,11 +888,14 @@ h1 {
   margin-right:auto
 }
 .selection-actions .primary {
-  min-width:140px
+  min-width:0
 }
 .notice {
   bottom:165px;
-  font-size:12px
+  font-size:14px;
+  line-height:22px;
+  gap:8px;
+  padding:8px 12px
 }
 .match-options {
   gap:10px

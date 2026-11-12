@@ -1,0 +1,49 @@
+.dish-editor { width: min(960px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--line); border-radius: 18px; color: #293b32; background: #fffefa; box-shadow: 0 24px 80px #172e3540; }
+.dish-editor::backdrop { background: #1c302b80; backdrop-filter: blur(3px); }
+.dish-editor form { padding: 28px 30px 0; }
+.editor-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.editor-header h2 { margin: 0; font-size: 23px; overflow-wrap: anywhere; }
+.editor-header .eyebrow { margin-bottom: 8px; }
+.editor-preview-note { font-size: 14px; line-height: 1.6; color: #6b7c61; padding: 12px 16px; background: #eff3e9; border-radius: 8px; margin: 20px 0; }
+.editor-top { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; }
+.dish-editor h3 { font-size: 15px; margin: 0 0 14px; }
+.editor-image { height: 180px; background: #eee8da; border-radius: 10px; overflow: hidden; }
+.editor-image img, .editor-image svg { width: 100%; height: 100%; object-fit: cover; }
+.editor-image-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.upload-button { position: relative; display: inline-flex; align-items: center; overflow: hidden; }
+.upload-button input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.upload-button:focus-within { outline: 3px solid #b68a48; outline-offset: 3px; }
+.editor-help { color: #7a8771; font-size: 12px; line-height: 1.8; margin: 10px 0; }
+.editor-ratings fieldset { padding: 0; border: 0; margin: 0 0 20px; }
+.editor-ratings legend { font-size: 15px; font-weight: 600; }
+.rating-inputs { display: flex; align-items: center; }
+.rating-inputs label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.rating-inputs input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.rating-inputs svg { width: 28px; height: 28px; fill: #f4f2ea; stroke: #bac3ae; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; }
+.rating-inputs .filled svg { fill: #c7a15b; stroke: #b28a45; }
+.rating-inputs label:has(input:focus-visible) { outline: 3px solid #b68a48; border-radius: 8px; }
+.rating-inputs > span { margin-left: 12px; color: #7a8771; font-size: 12px; }
+.editor-ingredients { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 22px; }
+.editor-ingredients h3 { margin: 0; }
+.edit-ingredient-row { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr auto auto; gap: 12px; align-items: end; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.edit-ingredient-row > label { font-size: 12px; color: #6f7b66; min-width: 0; }
+.edit-ingredient-row select, .edit-ingredient-row input:not([type="checkbox"]) { display: block; width: 100%; min-height: 44px; border: 1px solid #d7dece; border-radius: 7px; padding: 10px; color: #293b32; background: #fffefa; margin-top: 8px; }
+.optional-input { display: flex; align-items: center; min-height: 44px; gap: 5px; white-space: nowrap; }
+.optional-input input { accent-color: var(--green); width: 18px; height: 18px; }
+.remove-ingredient { color: #9c5543; }
+.editor-error { color: #a43d29; background: #fff0e9; border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.6; }
+.editor-footer { position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 16px 0 max(16px, env(safe-area-inset-bottom)); background: #fffefa; border-top: 1px solid var(--line); }
+.editor-footer > span { margin-right: auto; font-size: 12px; color: #7a8771; }
+@media (max-width: 650px) {
+  .dish-editor { width: calc(100% - 16px); max-height: calc(100dvh - 24px); border-radius: 12px; }
+  .dish-editor form { padding: 20px 16px 0; }
+  .editor-header h2 { font-size: 20px; }
+  .editor-top { grid-template-columns: 1fr; gap: 18px; }
+  .editor-image { height: 180px; }
+  .edit-ingredient-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .edit-ingredient-row > label:nth-child(3) { grid-column: 1 / -1; }
+  .remove-ingredient { justify-self: end; }
+  .editor-footer { flex-wrap: wrap; }
+  .editor-footer > span { width: 100%; }
+  .editor-footer button { flex: 1; }
+}

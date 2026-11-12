@@ -1,13 +1,35 @@
 // View-only fixtures. Replace with IPC response data when the native layer is implemented.
-export interface Ingredient { id: number; name: string; aliases: string[] }
+export interface Ingredient { id: number; name: string; aliases: string[]; unit: string }
+export interface DishIngredient { dishId: number; ingredientId: number; quantity: string | null; note: string | null; optional: boolean }
 export interface Dish { id: number; name: string; category: string | null; cooking: number; preparation: number; minutes: number | null; ingredientIds: number[]; palette: string[] | null; image: string | null }
 export const ingredients: Ingredient[] = [
-  { id: 1, name: '番茄', aliases: ['西红柿'] }, { id: 2, name: '鸡蛋', aliases: [] },
-  { id: 3, name: '猪肉', aliases: ['五花肉'] }, { id: 4, name: '西兰花', aliases: ['青花菜'] },
-  { id: 5, name: '虾仁', aliases: ['虾'] }, { id: 6, name: '黄瓜', aliases: [] },
-  { id: 7, name: '排骨', aliases: [] }, { id: 8, name: '玉米', aliases: ['苞米'] },
-  { id: 9, name: '米饭', aliases: ['大米'] }, { id: 10, name: '土豆', aliases: ['马铃薯'] },
-  { id: 11, name: '青椒', aliases: [] }, { id: 12, name: '葱', aliases: ['小葱'] },
+  { id: 1, name: '番茄', aliases: ['西红柿'], unit: '个' }, { id: 2, name: '鸡蛋', aliases: [], unit: '个' },
+  { id: 3, name: '猪肉', aliases: ['五花肉'], unit: '克' }, { id: 4, name: '西兰花', aliases: ['青花菜'], unit: '克' },
+  { id: 5, name: '虾仁', aliases: ['虾'], unit: '克' }, { id: 6, name: '黄瓜', aliases: [], unit: '根' },
+  { id: 7, name: '排骨', aliases: [], unit: '克' }, { id: 8, name: '玉米', aliases: ['苞米'], unit: '根' },
+  { id: 9, name: '米饭', aliases: ['大米'], unit: '克' }, { id: 10, name: '土豆', aliases: ['马铃薯'], unit: '个' },
+  { id: 11, name: '青椒', aliases: [], unit: '个' }, { id: 12, name: '葱', aliases: ['小葱'], unit: '克' },
+]
+// Illustrative amounts only, not complete cooking recipes. Units belong to ingredients.
+export const dishIngredients: DishIngredient[] = [
+  { dishId: 1, ingredientId: 1, quantity: '2', note: '中等大小', optional: false },
+  { dishId: 1, ingredientId: 2, quantity: '3', note: null, optional: false },
+  { dishId: 1, ingredientId: 12, quantity: null, note: '少许', optional: true },
+  { dishId: 2, ingredientId: 3, quantity: '500', note: '五花肉', optional: false },
+  { dishId: 2, ingredientId: 12, quantity: '10', note: null, optional: true },
+  { dishId: 3, ingredientId: 4, quantity: '250', note: null, optional: false },
+  { dishId: 3, ingredientId: 5, quantity: '150', note: null, optional: false },
+  { dishId: 4, ingredientId: 6, quantity: '2', note: null, optional: false },
+  { dishId: 5, ingredientId: 7, quantity: '500', note: null, optional: false },
+  { dishId: 5, ingredientId: 8, quantity: '1.5', note: null, optional: false },
+  { dishId: 5, ingredientId: 12, quantity: null, note: '适量', optional: true },
+  { dishId: 6, ingredientId: 2, quantity: '2', note: null, optional: false },
+  { dishId: 6, ingredientId: 9, quantity: '300', note: null, optional: false },
+  { dishId: 6, ingredientId: 12, quantity: '5', note: '可按喜好调整', optional: false },
+  { dishId: 7, ingredientId: 10, quantity: '2', note: null, optional: false },
+  { dishId: 7, ingredientId: 11, quantity: '1', note: null, optional: false },
+  { dishId: 8, ingredientId: 2, quantity: '2', note: null, optional: false },
+  { dishId: 8, ingredientId: 12, quantity: null, note: null, optional: false },
 ]
 export const dishes: Dish[] = [
   { id: 1, name: '番茄炒蛋', category: '素菜', cooking: 1, preparation: 1, minutes: 15, ingredientIds: [1, 2, 12], palette: ['#d95839', '#efc65e', '#df6844'], image: null },
