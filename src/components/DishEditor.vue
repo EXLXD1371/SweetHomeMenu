@@ -96,7 +96,7 @@ function save() {
         <p v-if="!draft.rows.length" class="editor-help">还没有食材，请至少添加一种。</p><button type="button" class="text-button" @click="libraryOpen = true">找不到食材？新增或维护食材库</button>
       </section>
       <p v-if="error || saveError" ref="errorBox" class="editor-error" role="alert" tabindex="-1">{{ saveError || error }}</p>
-      <footer class="editor-footer"><button v-if="dish.id" type="button" class="text-button danger" @click="$emit('delete')">删除菜品</button><span>{{ dirty ? '有未保存的修改' : '修改后点击保存' }}</span><button type="button" class="secondary" @click="cancel">取消</button><button type="submit" class="primary" :disabled="loadingImage || busy">{{ busy ? '保存中…' : '保存修改' }}</button></footer>
+      <footer class="editor-footer"><button v-if="dish.id" type="button" class="primary danger" @click="$emit('delete')">删除菜品</button><span>{{ dirty ? '有未保存的修改' : '修改后点击保存' }}</span><button type="button" class="secondary" @click="cancel">取消</button><button type="submit" class="primary" :disabled="loadingImage || busy">{{ busy ? '保存中…' : '保存修改' }}</button></footer>
       </fieldset>
     </form>
   </dialog>

@@ -2,6 +2,14 @@
 
 家的菜单：Tauri 2 + Vue 3 + TypeScript + Rust + SQLite 本地应用。Vue 通过 IPC 调用 Rust 业务层，无需数据库服务器或 HTTP 后端。
 
+## Windows EXE 直接运行
+
+打包产物位于 `release/SweetHomeMenu.exe`，面向 Windows 11 x64。双击即可运行，前端资源和 SQLite 已内置，不需要 Node.js、Rust、源码或数据库服务器。运行依赖系统的 Microsoft Edge WebView2 Runtime；若系统缺失，请安装 [微软官方 WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。本次 EXE 未进行代码签名，不是安装程序。
+
+数据保存在 `%LOCALAPPDATA%/com.sweethomemenu.client/`，不会随 EXE 移动。换电脑时请先在应用中导出 `.shmenu` 完整备份，再在另一台电脑恢复。替换 EXE 升级前先退出应用，保留数据目录。
+
+重新生成正式版可运行 `npm.cmd run desktop:build -- -- --locked`，原始产物为 `target/release/sweethome-menu-app.exe`；可复制并重命名为 `SweetHomeMenu.exe` 使用。`release/` 为本地产物目录，不提交到源码仓库。
+
 ## Windows 开发启动
 
 需要 Node.js 22.12+ 或 24、Rust stable、Visual Studio C++ 构建工具和 Windows SDK，以及 WebView2 Runtime。

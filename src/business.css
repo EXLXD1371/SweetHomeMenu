@@ -19,6 +19,8 @@
 .summary-text { height: 50vh; resize: vertical; line-height: 1.8; }
 .preserve-lines { white-space: pre-wrap; }
 .danger { color: #a04434; }
+.primary.danger { color: #fff; background: #a04434; border-color: #a04434; }
+.primary.danger:hover:not(:disabled) { background: #843629; border-color: #843629; }
 .connection-state { padding: 36px; text-align: center; background: #fffefa; border: 1px solid var(--line); border-radius: 16px; margin: 24px 0; }
 .editor-footer { flex-wrap: wrap; }
 @media (max-width: 650px) { .library-layout { grid-template-columns: 1fr; } .library-items { max-height: 180px; } .app-dialog { padding: 18px; } }

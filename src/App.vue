@@ -54,7 +54,7 @@ async function saveEdit(draft: DishEdit) {
 }
 async function deleteDish() {
   const dish = editingDish.value
-  if (!dish?.id || saving.value || !await confirmAction(`删除「${dish.name}」及其食材关联？食材库条目会保留。`)) return
+  if (!dish?.id || saving.value || !await confirmAction(`删除「${dish.name}」及其食材关联？食材库条目会保留。`, { danger: true })) return
   saving.value = true; saveError.value = ''
   try {
     await api.deleteDish(dish.id); editing.value = false; selected.value = selected.value.filter(id => id !== dish.id)

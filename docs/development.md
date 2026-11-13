@@ -1,5 +1,11 @@
 # 开发记录
 
+## 2026-11-13 Windows 正式版 EXE
+
+- 使用 `npm.cmd run desktop:build -- -- --offline --locked` 完成优化构建，前端资源内嵌、SQLite 随程序链接，交付 `release/SweetHomeMenu.exe`（Windows 11 x64，13,356,032 字节）。无需运行 Vite、Node.js 或数据库服务器，使用系统 WebView2 Runtime。本次未进行代码签名。
+- 正式版通过 `http://tauri.localhost/` 加载内嵌界面，实际启动并显示空菜单、预置分类。用户切换普通 PowerShell 后重新验证，窗口激活和截图坐标点击成功，打开食材库可见预置食材，关闭弹窗返回主界面。未修改用户菜品或食材；本次为启动及基本交互检查，不等同于完整功能回归。
+- 检查 EXE 导入表，直接依赖均为 Windows 系统库；本机 WebView2 已安装。SHA-256：`70E0D5D04C8AF1582B25CB23F60839132A24C40BB128C5568E6266675AD59723`。README 补充运行、数据位置与重新构建说明，`release/` 加入忽略列表。
+
 ## 2026-11-13 修复桌面开发启动失败
 
 - 复现 `beforeDevCommand` 非零退出：Vite 固定的 5173 端口已被占用。`desktop` 启动器现在探测端口，冲突时由系统分配可用端口，通过 Tauri 配置覆盖同时设置 Vite 启动参数和 `devUrl`，保留严格端口检查，避免窗口加载错误地址。
