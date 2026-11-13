@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import UiIcon from './UiIcon.vue'
 import { computed, ref, watch } from 'vue'
-import { ingredients, type Dish } from '../demo'
-import { dishIngredients } from '../preview-state'
+import type { Dish } from '../models'
+import { ingredients, dishIngredients } from '../menu-state'
 import DishArt from './DishArt.vue'
 import DifficultyStars from './DifficultyStars.vue'
 

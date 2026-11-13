@@ -1,9 +1,11 @@
-import type { DishIngredient } from './demo'
+import type { DishIngredient } from './models'
 
 export interface EditRow { key: number; ingredientId: number; quantity: string; note: string; optional: boolean }
-export interface DishEdit { image: string | null; palette: string[] | null; cooking: number; preparation: number; rows: EditRow[] }
+export interface DishEdit { name: string; categoryId: number | null; minutes: string; image: string | null; palette: string[] | null; cooking: number; preparation: number; rows: EditRow[] }
 
 export function validateEdit(draft: DishEdit, ingredientIds: number[]): string | null {
+  if (!draft.name.trim()) return '请填写菜名。'
+  if (draft.minutes.trim() && (!/^\d+$/.test(draft.minutes.trim()) || !Number.isSafeInteger(Number(draft.minutes)) || Number(draft.minutes) <= 0)) return '耗时需填写正整数分钟。'
   if (![draft.cooking, draft.preparation].every(n => Number.isInteger(n) && n >= 1 && n <= 5)) return '两项难度均需选择 1–5 星。'
   if (!draft.rows.length) return '请至少保留一种食材。'
   const used = new Set<number>()

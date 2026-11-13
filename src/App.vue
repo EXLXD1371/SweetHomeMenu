@@ -1,24 +1,67 @@
 <script setup lang="ts">
 import UiIcon from './components/UiIcon.vue'
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { ingredients } from './demo'
-import { dishes, dishIngredients } from './preview-state'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { dishes, ingredients, dishIngredients, categoryRecords, reload, loading, ready, loadError } from './menu-state'
+import { api, ApiError, messageOf } from './api'
+import { confirmation, confirmAction } from './confirmation'
+import type { Dish } from './models'
+import { isTauri } from '@tauri-apps/api/core'
+import { getCurrentWindow } from '@tauri-apps/api/window'
+import ConfirmDialog from './components/ConfirmDialog.vue'
+import LibraryDialog from './components/LibraryDialog.vue'
+import SummaryDialog from './components/SummaryDialog.vue'
+import BackupDialog from './components/BackupDialog.vue'
 import { toLinks, validateEdit, type DishEdit } from './edit-draft'
 import DishCard from './components/DishCard.vue'
 import DishDetail from './components/DishDetail.vue'
 import DishEditor from './components/DishEditor.vue'
 const editing = ref(false)
+const editingDish = ref<Dish | null>(null)
+const saving = ref(false)
+const saveError = ref('')
+const libraryOpen = ref(false)
+const summaryOpen = ref(false)
+const backupOpen = ref(false)
+const backup = ref<InstanceType<typeof BackupDialog> | null>(null)
+function restored() { selected.value = []; detailId.value = null; window.location.hash = 'main' }
+const library = ref<InstanceType<typeof LibraryDialog> | null>(null)
 const editor = ref<InstanceType<typeof DishEditor> | null>(null)
 function cancelEdit() { editing.value = false; void nextTick(() => document.getElementById('edit-dish-button')?.focus()) }
-function saveEdit(draft: DishEdit) {
-  const dish = detailDish.value
-  if (!dish || validateEdit(draft, ingredients.map(i => i.id))) return
-  const links = toLinks(dish.id, draft.rows)
-  Object.assign(dish, { image: draft.image, palette: draft.palette, cooking: draft.cooking, preparation: draft.preparation, ingredientIds: links.map(row => row.ingredientId) })
-  dishIngredients.splice(0, dishIngredients.length, ...dishIngredients.filter(row => row.dishId !== dish.id), ...links)
-  editing.value = false
-  notice.value = '修改已保存到本次预览，刷新后将恢复示例数据。'
-  void nextTick(() => document.getElementById('edit-dish-button')?.focus({ preventScroll: true }))
+function startEdit(dish?: Dish) {
+  if (!ready.value) return
+  editingDish.value = dish || { id: 0, name: '', category: null, categoryId: null, minutes: null, image: null, imageRef: null, palette: null, cooking: 1, preparation: 1, ingredientIds: [] }
+  saveError.value = ''; editing.value = true
+}
+async function saveEdit(draft: DishEdit) {
+  if (!editingDish.value || saving.value) return
+  const validation = validateEdit(draft, ingredients.map(i => i.id))
+  if (validation) { saveError.value = validation; return }
+  saving.value = true; saveError.value = ''
+  const creating = !editingDish.value.id
+  const input = { id: editingDish.value.id || null, name: draft.name, image: draft.image, cooking: draft.cooking, preparation: draft.preparation, minutes: draft.minutes.trim() ? Number(draft.minutes) : null, categoryId: draft.categoryId, rows: toLinks(0, draft.rows).map(({ dishId: _, ...row }) => row), allowDuplicate: false }
+  try {
+    try { await api.saveDish(input) } catch (error) {
+      if (!(error instanceof ApiError) || error.code !== 'duplicate_dish') throw error
+      if (!await confirmAction(error.message)) return
+      await api.saveDish({ ...input, allowDuplicate: true })
+    }
+    editing.value = false
+    if (creating) { detailId.value = null; window.location.hash = 'main' }
+    try { await reload(); notice.value = '菜品已保存。' } catch { notice.value = '菜品已保存，列表刷新失败，请重试加载。' }
+    await nextTick(); document.getElementById('edit-dish-button')?.focus({ preventScroll: true })
+  } catch (error) { saveError.value = messageOf(error) }
+  finally { saving.value = false }
+}
+async function deleteDish() {
+  const dish = editingDish.value
+  if (!dish?.id || saving.value || !await confirmAction(`删除「${dish.name}」及其食材关联？食材库条目会保留。`)) return
+  saving.value = true; saveError.value = ''
+  try {
+    await api.deleteDish(dish.id); editing.value = false; selected.value = selected.value.filter(id => id !== dish.id)
+    detailId.value = null; window.location.hash = 'main'
+    try { await reload(); notice.value = '菜品已删除。' } catch { notice.value = '菜品已删除，列表刷新失败，请重试加载。' }
+  } catch (error) { saveError.value = messageOf(error) }
+  finally { saving.value = false }
 }
 const detailId = ref<number | null>(null)
 const detailDish = computed(() => dishes.find(dish => dish.id === detailId.value))
@@ -27,7 +70,7 @@ let detailTrigger: HTMLElement | null = null
 let openedFromList = false
 async function syncDetail() {
   if (editing.value) {
-    if (!editor.value?.canLeave()) { window.history.replaceState(null, '', `#dish/${detailId.value}`); return }
+    if (!await editor.value?.canLeave()) { window.history.replaceState(null, '', detailId.value ? `#dish/${detailId.value}` : '#main'); return }
     editing.value = false
   }
   const match = window.location.hash.match(/^#dish\/(\d+)$/)
@@ -55,8 +98,22 @@ function closeDetail() {
   if (openedFromList) window.history.back()
   else window.location.hash = 'main'
 }
-onMounted(() => { window.addEventListener('hashchange', syncDetail); void syncDetail() })
-onUnmounted(() => window.removeEventListener('hashchange', syncDetail))
+let unlistenClose: (() => void) | undefined
+onMounted(async () => {
+  window.addEventListener('hashchange', syncDetail)
+  try { await reload() } catch { /* Visible connection error and retry entry. */ }
+  await syncDetail()
+  if (isTauri()) unlistenClose = await getCurrentWindow().onCloseRequested(async event => {
+    if (!editing.value && !libraryOpen.value && !backupOpen.value) return
+    event.preventDefault()
+    if (editing.value && !await editor.value?.canLeave()) return
+    if (libraryOpen.value && !await library.value?.canLeave()) return
+    if (backupOpen.value && !backup.value?.canLeave()) return
+    await getCurrentWindow().destroy()
+  })
+})
+onUnmounted(() => { window.removeEventListener('hashchange', syncDetail); unlistenClose?.() })
+async function retryLoad() { try { await reload(); await syncDetail() } catch { /* Error stays visible. */ } }
 const query = ref('')
 const searchType = ref('name')
 const matchMode = ref('all')
@@ -66,12 +123,16 @@ const preparation = ref(0)
 const selected = ref<number[]>([])
 const onlySelected = ref(false)
 const notice = ref('')
-const categories = ['全部', '荤菜', '素菜', '汤', '主食', '未分类']
+const categories = computed(() => [{ key: '全部', name: '全部' }, ...categoryRecords.map(c => ({ key: String(c.id), name: c.name })), { key: '未分类', name: '未分类' }])
+watch(() => dishes.map(d => d.id), ids => { selected.value = selected.value.filter(id => ids.includes(id)) })
+watch(() => categoryRecords.map(c => String(c.id)), ids => {
+  if (category.value !== '全部' && category.value !== '未分类' && !ids.includes(category.value)) category.value = '全部'
+})
 const selectedDishes = computed(() => dishes.filter(d => selected.value.includes(d.id)))
 const names = (ids: number[]) => ingredients.filter(i => ids.includes(i.id)).map(i => i.name).join(' · ')
 const visible = computed(() => dishes.filter(d => {
   if (onlySelected.value && !selected.value.includes(d.id)) return false
-  if (category.value !== '全部' && (d.category || '未分类') !== category.value) return false
+  if (category.value !== '全部' && (d.categoryId === null ? '未分类' : String(d.categoryId)) !== category.value) return false
   if (cooking.value && d.cooking > cooking.value) return false
   if (preparation.value && d.preparation > preparation.value) return false
   const q = query.value.trim().toLocaleLowerCase()
@@ -83,30 +144,36 @@ const visible = computed(() => dishes.filter(d => {
 }))
 function toggle(id: number) { selected.value = selected.value.includes(id) ? selected.value.filter(v => v !== id) : [...selected.value, id] }
 function reset() { query.value = ''; category.value = '全部'; cooking.value = 0; preparation.value = 0; onlySelected.value = false; matchMode.value = 'all' }
-function pending(feature: string) { notice.value = `${feature}暂未开放，当前可浏览、筛选和选择菜品。` }
 </script>
 <template>
   <div class="app-shell">
-    <header class="site-header"><a class="brand" href="#main"><span class="brand-icon" aria-hidden="true">⌂</span><span>家的菜单<small>SWEET HOME MENU</small></span></a><span class="header-note">把日常，做成喜欢的味道。</span><span class="preview-badge">设计预览 · 示例菜品</span></header>
-    <DishEditor v-if="editing && detailDish" ref="editor" :dish="detailDish" :links="dishIngredients.filter(row => row.dishId === detailDish?.id)" @cancel="cancelEdit" @save="saveEdit" />
+    <header class="site-header"><a class="brand" href="#main"><span class="brand-icon" aria-hidden="true">⌂</span><span>家的菜单<small>SWEET HOME MENU</small></span></a><span class="header-note">把日常，做成喜欢的味道。</span><span class="preview-badge">本地菜单 · 离线保存</span></header>
+    <DishEditor v-if="editing && editingDish" ref="editor" :dish="editingDish" :links="dishIngredients.filter(row => row.dishId === editingDish?.id)" :busy="saving" :save-error="saveError" @cancel="cancelEdit" @save="saveEdit" @delete="deleteDish" />
+    <LibraryDialog v-if="libraryOpen" ref="library" @close="libraryOpen = false" />
+    <SummaryDialog v-if="summaryOpen" :ids="selected" @close="summaryOpen = false" />
+    <BackupDialog v-if="backupOpen" ref="backup" @close="backupOpen = false" @restored="restored" />
+    <ConfirmDialog v-if="confirmation" />
     <main id="main" tabindex="-1">
-      <DishDetail v-if="detailDish" :key="detailDish.id" :dish="detailDish" :selected="selected.includes(detailDish.id)" :selected-count="selected.length" @back="closeDetail" @toggle="toggle" @edit="editing = true" />
+      <section v-if="loading || loadError" class="connection-state" role="status"><h2>{{ loading ? '正在读取本地菜单…' : '无法读取菜单' }}</h2><p v-if="loadError">{{ loadError }}</p><button v-if="!loading" class="primary" @click="retryLoad">重试加载</button></section>
+      <div v-if="ready">
+      <DishDetail v-if="detailDish" :key="detailDish.id" :dish="detailDish" :selected="selected.includes(detailDish.id)" :selected-count="selected.length" @back="closeDetail" @toggle="toggle" @edit="startEdit(detailDish)" />
       <section v-else-if="detailId !== null" class="empty-state"><h1 id="detail-title" tabindex="-1">没有找到这道菜</h1><p>这道菜可能已不存在，请返回菜品列表查看。</p><button class="primary" @click="closeDetail">返回菜品</button></section>
       <div v-show="detailId === null">
-      <section class="intro"><div><p class="eyebrow">OUR FAMILY COOKBOOK</p><h1>今天，想吃点什么？</h1><p class="subtitle">收藏家的味道，搭配一餐小美好。</p></div><button class="primary add-button" @click="pending('新增菜品')"><UiIcon name="plus" />新增菜品</button></section>
+      <section class="intro"><div><p class="eyebrow">OUR FAMILY COOKBOOK</p><h1>今天，想吃点什么？</h1><p class="subtitle">收藏家的味道，搭配一餐小美好。</p></div><div class="intro-actions"><button class="secondary" @click="backupOpen = true">备份与恢复</button><button class="secondary" @click="libraryOpen = true">食材与分类</button><button class="primary add-button" @click="startEdit()"><UiIcon name="plus" />新增菜品</button></div></section>
       <section class="filter-panel" aria-label="搜索和筛选菜品">
         <div class="search-row"><div class="search-box"><span aria-hidden="true" class="search-symbol">⌕</span><select v-model="searchType" aria-label="搜索方式"><option value="name">菜名</option><option value="ingredient">食材</option></select><input v-model="query" :placeholder="searchType === 'name' ? '找一道想吃的菜…' : '输入食材或别名，多种食材用逗号分隔'" :aria-label="searchType === 'name' ? '搜索菜名' : '搜索食材'" /><button v-if="query" class="clear-search icon-button" aria-label="清空搜索" @click="query = ''"><UiIcon name="close" /></button></div><div class="difficulty"><label>制作<select v-model.number="cooking"><option :value="0">不限难度</option><option v-for="n in 5" :key="n" :value="n">{{ n }} 星及以下</option></select></label><label>备料<select v-model.number="preparation"><option :value="0">不限难度</option><option v-for="n in 5" :key="n" :value="n">{{ n }} 星及以下</option></select></label></div></div>
         <div v-if="searchType === 'ingredient'" class="match-options"><span>多食材匹配</span><label><input v-model="matchMode" type="radio" value="all" /> 包含全部</label><label><input v-model="matchMode" type="radio" value="any" /> 包含任意一种</label></div>
-        <div class="category-row"><div class="category-tabs" aria-label="菜品分类"><button v-for="c in categories" :key="c" :class="{ active: category === c }" :aria-pressed="category === c" @click="category = c">{{ c }}<span v-if="c === '全部'">{{ dishes.length }}</span></button></div><button class="text-button reset" @click="reset">重置筛选</button></div>
+        <div class="category-row"><div class="category-tabs" aria-label="菜品分类"><button v-for="c in categories" :key="c.key" :class="{ active: category === c.key }" :aria-pressed="category === c.key" @click="category = c.key">{{ c.name }}<span v-if="c.key === '全部'">{{ dishes.length }}</span></button></div><button class="text-button reset" @click="reset">重置筛选</button></div>
       </section>
       <div class="collection-heading"><h2>{{ onlySelected ? '已选菜品' : '我的菜品' }} <span>{{ visible.length }} 道</span></h2><p>点选右上角 ＋，加入这一餐</p></div>
       <div v-if="visible.length" class="dish-grid"><DishCard v-for="dish in visible" :key="dish.id" :dish="dish" :selected="selected.includes(dish.id)" :ingredient-names="names(dish.ingredientIds)" @toggle="toggle" @detail="openDetail" /></div>
-      <section v-else class="empty-state"><span aria-hidden="true">⌕</span><h2>{{ onlySelected && !selected.length ? '还没有选菜' : dishes.length ? '没有找到合口味的结果' : '家的菜单，从第一道菜开始' }}</h2><p>{{ dishes.length ? '试试其他关键词，或清空筛选再看看。' : '添加一道拿手菜，留住熟悉的味道。' }}</p><button class="primary" @click="dishes.length ? reset() : pending('新增菜品')">{{ dishes.length ? '清空筛选' : '新增菜品' }}</button></section>
+      <section v-else class="empty-state"><span aria-hidden="true">⌕</span><h2>{{ onlySelected && !selected.length ? '还没有选菜' : dishes.length ? '没有找到合口味的结果' : '家的菜单，从第一道菜开始' }}</h2><p>{{ dishes.length ? '试试其他关键词，或清空筛选再看看。' : '添加一道拿手菜，留住熟悉的味道。' }}</p><button class="primary" @click="dishes.length ? reset() : startEdit()">{{ dishes.length ? '清空筛选' : '新增菜品' }}</button></section>
       <p class="collection-footer">一蔬一饭，都是家的味道 <span aria-hidden="true">✳</span></p>
       <section v-if="selected.length" class="selected-list" aria-label="已选菜品"><span>这一餐</span><button v-for="dish in selectedDishes" :key="dish.id" :aria-label="`取消选择${dish.name}`" @click="toggle(dish.id)">{{ dish.name }}<UiIcon name="close" /></button></section>
       </div>
+      </div>
     </main>
-    <footer v-if="detailId === null" class="selection-bar"><div class="selection-inner"><div class="selection-summary"><span class="selection-icon" aria-hidden="true">♧</span><div><strong>已选 <b>{{ selected.length }}</b> 道菜</strong><small>{{ selected.length ? '已选菜品会在切换筛选时保留' : '慢慢挑，选几道喜欢的菜' }}</small></div></div><div class="selection-actions"><button class="text-button" :disabled="!selected.length" @click="selected = []; onlySelected = false">清空</button><button class="secondary" :aria-pressed="onlySelected" @click="onlySelected = !onlySelected">{{ onlySelected ? '查看全部' : '查看已选' }}</button><button class="primary" :disabled="!selected.length" @click="pending('食材清单')">食材清单<UiIcon name="next" /></button></div></div></footer>
+    <footer v-if="ready && detailId === null" class="selection-bar"><div class="selection-inner"><div class="selection-summary"><span class="selection-icon" aria-hidden="true">♧</span><div><strong>已选 <b>{{ selected.length }}</b> 道菜</strong><small>{{ selected.length ? '已选菜品会在切换筛选时保留' : '慢慢挑，选几道喜欢的菜' }}</small></div></div><div class="selection-actions"><button class="text-button" :disabled="!selected.length" @click="selected = []; onlySelected = false">清空</button><button class="secondary" :aria-pressed="onlySelected" @click="onlySelected = !onlySelected">{{ onlySelected ? '查看全部' : '查看已选' }}</button><button class="primary" :disabled="!selected.length" @click="summaryOpen = true">食材清单<UiIcon name="next" /></button></div></div></footer>
     <div v-if="notice" class="notice" role="status"><span>{{ notice }}</span><button class="icon-button" aria-label="关闭提示" @click="notice = ''"><UiIcon name="close" /></button></div>
   </div>
 </template>

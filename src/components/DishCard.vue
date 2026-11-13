@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import type { Dish } from '../demo'
+import type { Dish } from '../models'
 import DishArt from './DishArt.vue'
 import DifficultyStars from './DifficultyStars.vue'
 const props = defineProps<{ dish: Dish; selected: boolean; ingredientNames: string }>()

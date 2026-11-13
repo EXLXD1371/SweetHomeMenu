@@ -1,0 +1,24 @@
+.editor-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 22px 0; }
+.form-grid label, .app-dialog label { display: block; color: #51634d; font-size: 14px; }
+.form-grid input, .form-grid select, .app-dialog input:not([type=file]), .app-dialog select, .app-dialog textarea { display: block; width: 100%; padding: 10px; margin: 8px 0 16px; border: 1px solid #d7dece; border-radius: 7px; background: #fffefa; color: #293b32; min-height: 44px; }
+.app-dialog { width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 48px); overflow: auto; padding: 24px; border: 1px solid var(--line); border-radius: 18px; color: #293b32; background: #fffefa; }
+.app-dialog::backdrop { background: #1c302b80; }
+.confirmation-dialog { width: min(440px, calc(100% - 32px)); }
+.dialog-actions, .dialog-tabs, .intro-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+.dialog-actions { justify-content: flex-end; }
+.library-dialog { width: min(1000px, calc(100% - 32px)); }
+.library-layout { display: grid; grid-template-columns: 220px 1fr; gap: 28px; }
+.library-items { max-height: 45vh; overflow: auto; margin-top: 12px; }
+.library-items button { display: flex; justify-content: space-between; gap: 12px; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 12px; text-align: left; color: inherit; }
+.library-items button[aria-pressed=true], .dialog-tabs [aria-pressed=true] { background: #e7eddf; }
+.merge-section { border-top: 1px solid var(--line); padding-top: 16px; }
+.merge-preview { background: #f1f3e9; padding: 16px; margin-top: 16px; border-radius: 12px; overflow-wrap: anywhere; }
+.image-controls { display: flex; align-items: center; gap: 12px; }
+.image-controls img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+.summary-text { height: 50vh; resize: vertical; line-height: 1.8; }
+.preserve-lines { white-space: pre-wrap; }
+.danger { color: #a04434; }
+.connection-state { padding: 36px; text-align: center; background: #fffefa; border: 1px solid var(--line); border-radius: 16px; margin: 24px 0; }
+.editor-footer { flex-wrap: wrap; }
+@media (max-width: 650px) { .library-layout { grid-template-columns: 1fr; } .library-items { max-height: 180px; } .app-dialog { padding: 18px; } }

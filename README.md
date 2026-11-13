@@ -1,30 +1,54 @@
 # SweetHomeMenu
 
-目标技术栈：Tauri 2 + Vue 3 + TypeScript + Rust + SQLite。当前检出目录实现 Vue 菜品列表与详情展示设计预览，未接入 Tauri、Rust 或数据库。
+家的菜单：Tauri 2 + Vue 3 + TypeScript + Rust + SQLite 本地应用。Vue 通过 IPC 调用 Rust 业务层，无需数据库服务器或 HTTP 后端。
 
-## 预览
+## Windows 开发启动
 
-使用 Node.js 22.12+ 或 24：
+需要 Node.js 22.12+ 或 24、Rust stable、Visual Studio C++ 构建工具和 Windows SDK，以及 WebView2 Runtime。
 
 ```powershell
 npm.cmd install
-npm.cmd run dev
+npm.cmd run desktop
 ```
 
-访问终端输出的本地地址。`npm.cmd run build` 执行 TypeScript 检查并构建至 `dist/`；`npm.cmd run preview` 预览构建结果。Vite 服务器仅用于开发预览，不是产品业务服务。
+`desktop` 自动识别项目内 `.tools/` Rust 工具链（如果存在），否则使用系统 PATH 中的 Rust。首次启动创建空菜单，预置 4 个分类、20 种食材、4 个别名，不写入示例菜品。
 
-## 本次范围
+桌面开发启动优先使用端口 5173；若该端口已被前端预览或其他程序占用，启动脚本自动选择可用端口，并同步设置 Vite 和桌面窗口地址。无需手动结束占用端口的进程。请使用 `npm.cmd run desktop` 启动，以启用这项处理。
 
-- 菜品列表，桌面四列、平板三或两列、手机两列布局。
-- 点击菜名进入详情，展示图片、分类、耗时、两项难度和必需／可选食材；支持返回列表以及加入／取消这一餐。详情使用 `#dish/1` 等地址，可直接打开或刷新，刷新后选择状态重置。
-- 菜名搜索、食材及别名搜索、多食材全部／任意匹配、分类、两项难度上限筛选。
-- 多选、已选总数、查看已选、逐项取消和清空；切换筛选保留选择。
-- 本地原创 SVG 示意插图、缺图默认图、搜索空状态和键盘焦点。
-- 详情右上角“修改”打开编辑弹窗：更换／移除图片、两项星级、增减／替换食材、数量、备注及可选标记；保存后关闭弹窗并留在当前详情，更新本次会话数据。
-- 新增、食材清单入口仅提示暂未开放；删除及其余编辑字段留待对应功能阶段实施。
+`npm.cmd run desktop:build` 构建可执行程序（暂不生成签名安装包）。签名、分发方案仍待确定。单独运行 `npm.cmd run dev` 只启动 Vite；浏览器无法连接本地数据库，完整功能请使用 Tauri 窗口。
 
-`src/demo.ts` 为初始示例，`src/preview-state.ts` 为会话内可编辑副本。刷新恢复初始状态，不持久化；本地上传图片也仅在本次预览内保留。无远程图片下载、业务汇总、IPC 命令或后端实现。示例插图仅用于设计预览。
+## 已连接功能
 
-设计说明见 [菜品展示页](docs/dish-display.md)，产品约束见 [需求](docs/requirements.md)，架构见 [技术方案](docs/architecture.md)。历史 Python 原型记录保留于文档，源码不在本次检出目录中。
+- 菜品列表、详情、全部字段新增／编辑、删除；同名二次确认，失败保留草稿，修改保存后留在详情。
+- 菜名／食材别名搜索、多食材全部／任意模式、分类／难度筛选；会话内选菜，删除后清理选择。
+- 食材与分类维护，别名冲突检查、引用展示、被引用食材的单位／删除保护。
+- 在菜品编辑中替换食材并重新填写用量；同单位合并先预览，再整体保存。
+- 从最新数据精确汇总必需／可选食材，保留未知用量及来源，预览并复制文字。
+- 图片校验、摘要命名、持久保存及未引用文件清理；缺图显示默认图。
+- 新版 `.shmenu` 格式 2 完整备份、校验预览、覆盖确认、自动恢复备份。不兼容历史 Python 原型。
 
-`npm.cmd run check:views` 检查列表与详情组件渲染、示例食材引用和用量显示。真实浏览器中的前进后退、键盘焦点及手机布局需另行验收。
+数据目录由 Tauri `app_local_data_dir()` 解析：Windows 为 `%LOCALAPPDATA%/com.sweethomemenu.client/`，包含 `menu.sqlite3`、`images/` 和 `recovery/`。卸载和设备损坏后的恢复依赖用户另外保存的完整备份。
+
+iOS 入口已配置，需要 Mac/Xcode 完成编译、签名、文件选择／分享及真机验证；本次 Windows 环境不能证明 iOS 验收通过。
+
+## 检查
+
+```powershell
+npm.cmd run build
+npm.cmd run check:views
+cargo test --workspace --locked
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+```
+
+若使用项目内 Rust，可先在当前 PowerShell 会话配置：
+
+```powershell
+$env:CARGO_HOME = Join-Path (Get-Location) '.tools/cargo'
+$env:RUSTUP_HOME = Join-Path (Get-Location) '.tools/rustup'
+$env:PATH = "$env:CARGO_HOME/bin;$env:PATH"
+```
+
+独立数据库示例：`cargo run -p sweethome-core --example init_db -- .runtime/database-dev`，不访问正式用户数据目录。
+
+`src/demo.ts` 只供视图测试，不是运行时数据来源。说明见 [需求](docs/requirements.md)、[架构](docs/architecture.md)、[数据库](docs/database.md)、[业务与 IPC](docs/business.md) 和 [开发记录](docs/development.md)。

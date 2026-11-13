@@ -6,7 +6,7 @@
 - 新版目标平台为 Windows 11 和 iOS，分别交付桌面应用和手机应用。
 - 已选定路线 A：Tauri 2 + Vue 3 + TypeScript + Rust + SQLite；架构与迁移约定见 [技术方案](docs/architecture.md)。前端通过 Tauri IPC 调用本地 Rust 业务接口，不直接操作数据库；无需云服务器或独立 HTTP 服务。
 - 第一阶段使用本地数据库，不要求用户启动数据库服务器，核心功能可离线使用。
-- 当前检出目录已实现 Vue 3 + TypeScript 菜品展示页设计预览，使用示例数据；Tauri 容器与后端业务层尚未实施。前端运行 `npm.cmd run dev`，类型检查与构建 `npm.cmd run build`，环境准备见 README.md。历史 Python + Tk/ttk + SQLite 原型源码未包含在当前检出目录。
+- 当前已实现 Rust 业务层、Tauri IPC 与 Vue 真实数据连接。使用 `npm.cmd run desktop` 启动桌面应用，`npm.cmd run build` 检查前端，`cargo test --workspace --locked` 检查 Rust；约定见 [数据库说明](docs/database.md) 与 [业务接口](docs/business.md)。用户已确认不保留历史原型兼容性，新版只支持格式 2 备份。
 
 ## 实现原则
 
