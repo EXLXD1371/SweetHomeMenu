@@ -1,0 +1,1229 @@
+{
+  "servings": 2,
+  "ingredients": [
+    {
+      "name": "五花肉",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "八角",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "冬瓜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "土豆",
+      "unit": "个",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "大米",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "姜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "山药",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "干木耳",
+      "unit": "克",
+      "note": "按泡发前干重计量。",
+      "aliases": [
+        "干黑木耳"
+      ]
+    },
+    {
+      "name": "干辣椒",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "排骨",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "料酒",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "杭白菜",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "杭州小白菜"
+      ]
+    },
+    {
+      "name": "水",
+      "unit": "毫升",
+      "note": "仅记录粥、汤、面糊中的主要用水，清洗和焯水不计入。",
+      "aliases": []
+    },
+    {
+      "name": "淀粉",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "生粉"
+      ]
+    },
+    {
+      "name": "猪肉",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "生抽",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "生菜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "番茄",
+      "unit": "个",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "盐",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "糖",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "老抽",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "胡椒粉",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "白胡椒粉"
+      ]
+    },
+    {
+      "name": "胡萝卜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "花椒粉",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "茄子",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "葱",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "蒜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "蒜苗",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "青蒜"
+      ]
+    },
+    {
+      "name": "虾皮",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "蚝油",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "西兰花",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "西葫芦",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "角瓜"
+      ]
+    },
+    {
+      "name": "豆瓣酱",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "郫县豆瓣酱"
+      ]
+    },
+    {
+      "name": "豆腐",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "豆豉",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "醋",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "青菜",
+      "unit": "克",
+      "note": "小青菜类叶菜，具体品种可按喜好选用。",
+      "aliases": [
+        "小青菜"
+      ]
+    },
+    {
+      "name": "面粉",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "食用油",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "香油",
+      "unit": "毫升",
+      "note": null,
+      "aliases": [
+        "芝麻油"
+      ]
+    },
+    {
+      "name": "鲜香菇",
+      "unit": "克",
+      "note": "鲜品重量，不与干香菇直接换算。",
+      "aliases": []
+    },
+    {
+      "name": "鸡腿肉",
+      "unit": "克",
+      "note": "去骨鸡腿肉，按生重计量。",
+      "aliases": []
+    },
+    {
+      "name": "鸡蛋",
+      "unit": "个",
+      "note": null,
+      "aliases": []
+    }
+  ],
+  "dishes": [
+    {
+      "name": "清炒杭白菜",
+      "image": "images/hangbaicai.png",
+      "category": "素菜",
+      "minutes": 15,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "杭白菜",
+          "quantity": "350",
+          "note": "两人份估算；择洗后生重",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "6",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "番茄炒蛋",
+      "image": "images/tomato-eggs.png",
+      "category": "素菜",
+      "minutes": 15,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "番茄",
+          "quantity": "2",
+          "note": "两人份估算；中等大小，合计约350克",
+          "optional": false
+        },
+        {
+          "name": "鸡蛋",
+          "quantity": "3",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "18",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "3",
+          "note": "两人份估算；按番茄酸度调整",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "红烧排骨",
+      "image": "images/braised-ribs.png",
+      "category": "荤菜",
+      "minutes": 60,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "排骨",
+          "quantity": "500",
+          "note": "两人份估算；带骨生重",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": "15",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": "15",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "老抽",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "八角",
+          "quantity": "1",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "1",
+          "note": "两人份估算；按酱油咸度酌减",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "豉汁排骨",
+      "image": "images/black-bean-ribs.png",
+      "category": "荤菜",
+      "minutes": 45,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "排骨",
+          "quantity": "450",
+          "note": "两人份估算；带骨生重，小块",
+          "optional": false
+        },
+        {
+          "name": "豆豉",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蚝油",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "淀粉",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "3",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": "0.3",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "西葫芦炒蛋",
+      "image": "images/zucchini-eggs.png",
+      "category": "素菜",
+      "minutes": 15,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "西葫芦",
+          "quantity": "350",
+          "note": "两人份估算；约1根，生重",
+          "optional": false
+        },
+        {
+          "name": "鸡蛋",
+          "quantity": "3",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "18",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "肉末茄子",
+      "image": "images/eggplant-pork.png",
+      "category": "荤菜",
+      "minutes": 25,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "茄子",
+          "quantity": "350",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "猪肉",
+          "quantity": "120",
+          "note": "两人份估算；绞成肉末，肥瘦相间",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "老抽",
+          "quantity": "3",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "3",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "淀粉",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "20",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "1",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "回锅肉",
+      "image": "images/twice-cooked-pork.png",
+      "category": "荤菜",
+      "minutes": 45,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "五花肉",
+          "quantity": "300",
+          "note": "两人份估算；带皮生重",
+          "optional": false
+        },
+        {
+          "name": "蒜苗",
+          "quantity": "150",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "6",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "豆瓣酱",
+          "quantity": "18",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "豆豉",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": "15",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "3",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "山药炒木耳",
+      "image": "images/yam-woodear.png",
+      "category": "素菜",
+      "minutes": 30,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "山药",
+          "quantity": "300",
+          "note": "两人份估算；去皮后生重",
+          "optional": false
+        },
+        {
+          "name": "干木耳",
+          "quantity": "10",
+          "note": "两人份估算；泡发前干重，泡发后约80—100克",
+          "optional": false
+        },
+        {
+          "name": "胡萝卜",
+          "quantity": "60",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "6",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "鸡蛋葱花饼",
+      "image": "images/egg-scallion-pancake.png",
+      "category": "主食",
+      "minutes": 25,
+      "cooking": 2,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "面粉",
+          "quantity": "160",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "鸡蛋",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": "25",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": "200",
+          "note": "两人份估算；面糊用水，按面粉吸水性调整",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "青菜瘦肉粥",
+      "image": "images/greens-pork-congee.png",
+      "category": "主食",
+      "minutes": 50,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "大米",
+          "quantity": "120",
+          "note": "两人份估算；未煮干米重量",
+          "optional": false
+        },
+        {
+          "name": "猪肉",
+          "quantity": "120",
+          "note": "两人份估算；选瘦肉，切丝",
+          "optional": false
+        },
+        {
+          "name": "青菜",
+          "quantity": "150",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": "1200",
+          "note": "两人份估算；煮粥用水，按稠度调整",
+          "optional": false
+        },
+        {
+          "name": "淀粉",
+          "quantity": "4",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": "0.3",
+          "note": "两人份估算；按喜好添加",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "凉拌西兰花",
+      "image": "images/broccoli-salad.png",
+      "category": "素菜",
+      "minutes": 15,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "西兰花",
+          "quantity": "350",
+          "note": "两人份估算；去粗梗后生重",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "醋",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "香油",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "1",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "2",
+          "note": "两人份估算；可省略",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "酸辣土豆丝",
+      "image": "images/sour-spicy-potato.png",
+      "category": "素菜",
+      "minutes": 20,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "土豆",
+          "quantity": "2",
+          "note": "两人份估算；中等大小，合计约400克",
+          "optional": false
+        },
+        {
+          "name": "干辣椒",
+          "quantity": "2",
+          "note": "两人份估算；按辣度调整",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "6",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "醋",
+          "quantity": "15",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "15",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "2",
+          "note": "两人份估算；可省略",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "蒜蓉生菜",
+      "image": "images/garlic-lettuce.png",
+      "category": "素菜",
+      "minutes": 15,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "生菜",
+          "quantity": "350",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "15",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "1",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "麻婆豆腐",
+      "image": "images/mapo-tofu.png",
+      "category": "荤菜",
+      "minutes": 25,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "豆腐",
+          "quantity": "400",
+          "note": "两人份估算；嫩豆腐或较嫩的北豆腐",
+          "optional": false
+        },
+        {
+          "name": "猪肉",
+          "quantity": "100",
+          "note": "两人份估算；绞成肉末；家常猪肉版",
+          "optional": false
+        },
+        {
+          "name": "豆瓣酱",
+          "quantity": "18",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "豆豉",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "花椒粉",
+          "quantity": "1",
+          "note": "两人份估算；按麻度调整",
+          "optional": false
+        },
+        {
+          "name": "淀粉",
+          "quantity": "6",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "15",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "2",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "香菇滑鸡",
+      "image": "images/shiitake-chicken.png",
+      "category": "荤菜",
+      "minutes": 35,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "鸡腿肉",
+          "quantity": "350",
+          "note": "两人份估算；去骨生重",
+          "optional": false
+        },
+        {
+          "name": "鲜香菇",
+          "quantity": "150",
+          "note": "两人份估算；鲜重",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": "6",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": "15",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "蚝油",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": "10",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "淀粉",
+          "quantity": "8",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": "3",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "冬瓜虾皮汤",
+      "image": "images/wintermelon-soup.png",
+      "category": "汤",
+      "minutes": 25,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "冬瓜",
+          "quantity": "400",
+          "note": "两人份估算；去皮去瓤后生重",
+          "optional": false
+        },
+        {
+          "name": "虾皮",
+          "quantity": "12",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": "800",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": "5",
+          "note": "两人份估算",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": "1",
+          "note": "两人份估算；按虾皮咸度酌减",
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": "0.3",
+          "note": "两人份估算；可省略",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

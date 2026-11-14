@@ -1,0 +1,1213 @@
+{
+  "servings": null,
+  "ingredients": [
+    {
+      "name": "五花肉",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "味精",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "土豆淀粉",
+      "unit": "克",
+      "note": "视频明确指定土豆淀粉，独立于通用淀粉。",
+      "aliases": []
+    },
+    {
+      "name": "姜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "干辣椒",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "心里美萝卜",
+      "unit": "克",
+      "note": "红心萝卜，不与白萝卜混用。",
+      "aliases": []
+    },
+    {
+      "name": "排骨",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "料酒",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "枸杞",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "水",
+      "unit": "毫升",
+      "note": "仅记录粥、汤、面糊中的主要用水，清洗和焯水不计入。",
+      "aliases": []
+    },
+    {
+      "name": "海带",
+      "unit": "克",
+      "note": "泡发或鲜海带，按湿重计。",
+      "aliases": []
+    },
+    {
+      "name": "淀粉",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "生粉"
+      ]
+    },
+    {
+      "name": "牛腩",
+      "unit": "克",
+      "note": "视频购买的带少量脂肪牛肉，可按菜品备注切片或剁末。",
+      "aliases": []
+    },
+    {
+      "name": "猪油",
+      "unit": "克",
+      "note": "动物油脂；醋溜白菜按视频使用。",
+      "aliases": []
+    },
+    {
+      "name": "猪肉",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "猪龙骨",
+      "unit": "克",
+      "note": "猪脊骨，按带骨生重计；视频标题称排骨汤，画面实际购买龙骨。",
+      "aliases": []
+    },
+    {
+      "name": "玉米",
+      "unit": "根",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "生抽",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "生菜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "番茄",
+      "unit": "个",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "白菜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "白萝卜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "白醋",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "盐",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "米酒",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "糖",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "红椒",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "老抽",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "胡椒粉",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "白胡椒粉"
+      ]
+    },
+    {
+      "name": "花椒",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "芹菜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "茄子",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "菠菜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "葱",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "蒜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "蒸鱼豉油",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "虾",
+      "unit": "克",
+      "note": "带头带壳鲜虾，不能与虾仁混用。",
+      "aliases": []
+    },
+    {
+      "name": "蛤蜊",
+      "unit": "克",
+      "note": "带壳鲜蛤蜊。",
+      "aliases": []
+    },
+    {
+      "name": "豆干",
+      "unit": "克",
+      "note": "视频购买的白色厚豆干，不与豆腐条目合并。",
+      "aliases": []
+    },
+    {
+      "name": "豆瓣酱",
+      "unit": "克",
+      "note": null,
+      "aliases": [
+        "郫县豆瓣酱"
+      ]
+    },
+    {
+      "name": "辣椒面",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "长豆角",
+      "unit": "克",
+      "note": "长豇豆，不与四季豆混用。",
+      "aliases": []
+    },
+    {
+      "name": "陈醋",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "青椒",
+      "unit": "个",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "食用油",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "鲈鱼",
+      "unit": "克",
+      "note": "鲜淡水鲈鱼，按整条带骨重量计。",
+      "aliases": []
+    },
+    {
+      "name": "鸡蛋",
+      "unit": "个",
+      "note": null,
+      "aliases": []
+    }
+  ],
+  "dishes": [
+    {
+      "name": "海带排骨汤",
+      "image": "images/kelp-pork-soup.png",
+      "category": "汤",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "猪龙骨",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；视频实际使用猪龙骨",
+          "optional": false
+        },
+        {
+          "name": "海带",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；洗净的湿海带",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；视频为三片，未换算克数",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "枸杞",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；少许；最后加入",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "蒜蓉大虾",
+      "image": "images/garlic-prawns.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "虾",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；蒜蓉",
+          "optional": false
+        },
+        {
+          "name": "蒸鱼豉油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "蛤蜊蒸蛋",
+      "image": "images/clam-eggs.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "蛤蜊",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "鸡蛋",
+          "quantity": "4",
+          "note": "视频明确用量；来源：B站第75期；原视频四个鸡蛋，未按两人份缩放",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；原视频半碗温水，碗容量未知，不换算毫升",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；一点点",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；葱花点缀",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "清蒸鲈鱼",
+      "image": "images/steamed-bass.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "鲈鱼",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；原视频整条，重量未给出",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；与葱姜一起切丝",
+          "optional": false
+        },
+        {
+          "name": "蒸鱼豉油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "清炒菠菜",
+      "image": "images/stir-fried-spinach.png",
+      "category": "素菜",
+      "minutes": null,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "菠菜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；焯水时加入",
+          "optional": false
+        },
+        {
+          "name": "味精",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第75期；少许",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "玉米蒸排骨",
+      "image": "images/corn-ribs.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "玉米",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "排骨",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "老抽",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "土豆淀粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；视频称多一点",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；成品画面点缀",
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；成品画面点缀",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "干煎豆干",
+      "image": "images/pan-fried-tofu.png",
+      "category": "素菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "豆干",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "蒸鱼豉油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；蒜末",
+          "optional": false
+        },
+        {
+          "name": "青椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；切末",
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；切末",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "葱姜焖开边虾",
+      "image": "images/ginger-scallion-prawns.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 3,
+      "rows": [
+        {
+          "name": "虾",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；带头带壳，对半开边",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "米酒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "蒸鱼豉油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "醋溜白菜",
+      "image": "images/vinegar-cabbage.png",
+      "category": "素菜",
+      "minutes": null,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "白菜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；青口白菜",
+          "optional": false
+        },
+        {
+          "name": "猪油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；按原视频使用；本菜并非纯素",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；锅中画面可见",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "白醋",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；少许",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "萝卜丝肉片汤",
+      "image": "images/radish-pork-soup.png",
+      "category": "汤",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "猪肉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；猪瘦肉片",
+          "optional": false
+        },
+        {
+          "name": "白萝卜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "土豆淀粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期；下萝卜前锅中可见姜片",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        },
+        {
+          "name": "芹菜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第72期",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "水煮牛肉",
+      "image": "images/spicy-beef.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "牛腩",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；视频用带少量脂肪的牛肉，切薄片",
+          "optional": false
+        },
+        {
+          "name": "生菜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；成品碗底垫菜",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "土豆淀粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；腌牛肉一勺，另有水淀粉；未换算克数",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "豆瓣酱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；一勺，未换算克数",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "陈醋",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "辣椒面",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "干辣椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "花椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "干煸长豆",
+      "image": "images/dry-fried-beans.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "长豆角",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "牛腩",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；剁牛肉末；非猪肉末",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "干辣椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "花椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "萝卜炒五花肉",
+      "image": "images/radish-pork-belly.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "心里美萝卜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；原视频取半个切片，重量未给出",
+          "optional": false
+        },
+        {
+          "name": "五花肉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "青椒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "鱼香茄子",
+      "image": "images/fish-fragrant-eggplant.png",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "茄子",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "牛腩",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；剁牛肉末；按视频，不套用常见猪肉配方",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "豆瓣酱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；一勺，未换算克数",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "老抽",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "陈醋",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "淀粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；原字幕仅称淀粉兑水勾薄芡",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "番茄肉片热汤",
+      "image": "images/tomato-pork-soup.png",
+      "category": "汤",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "番茄",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "猪肉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期；视频从五花肉中取偏瘦肉片，盐和土豆淀粉上浆",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        },
+        {
+          "name": "土豆淀粉",
+          "quantity": null,
+          "note": "视频未明确该食材的标准单位用量；来源：B站第52期",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "imageUpdates": [
+    {
+      "name": "蛋炒饭",
+      "image": "images/egg-fried-rice.png"
+    }
+  ]
+}

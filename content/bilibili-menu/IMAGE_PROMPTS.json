@@ -1,0 +1,69 @@
+{
+  "tool": "built-in image_gen",
+  "images": [
+    {
+      "slug": "kelp-pork-soup",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 海带排骨汤, clear pale broth with chunky pork spine bones with cooked meat, broad folded green kelp ribbons, ginger slices and a few red goji berries, in a round ivory ceramic bowl."
+    },
+    {
+      "slug": "garlic-prawns",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 蒜蓉大虾, whole orange-red head-on shell-on prawns pan fried with lots of finely minced golden garlic, a little ginger and scallion. Light brown soy glaze, single round ivory plate."
+    },
+    {
+      "slug": "clam-eggs",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 蛤蜊蒸蛋, silky smooth pale yellow steamed egg custard in a shallow round ivory bowl, six open clams with beige grey striped shells and delicate clam meat standing in the egg, a few scallion flecks. No dark sauce."
+    },
+    {
+      "slug": "steamed-bass",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 清蒸鲈鱼, one whole cooked freshwater bass with head and tail, pale silver grey skin and tender white flesh, lying in shallow amber soy sauce on a plain ivory oval plate, a fine nest of green scallion, ginger and red pepper threads on its back."
+    },
+    {
+      "slug": "stir-fried-spinach",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 清炒菠菜, tender long vivid dark green spinach leaves with thin green stems and a few smashed ivory garlic pieces, lightly glossy, on an ivory round plate."
+    },
+    {
+      "slug": "corn-ribs",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 玉米蒸排骨, succulent small steamed pork rib chunks with light brown soy glaze arranged on a ring of thick golden sweetcorn rounds, tiny chopped scallion and red pepper garnish, ivory round plate."
+    },
+    {
+      "slug": "pan-fried-tofu",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 干煎豆干, golden pan-fried thick rectangular firm white tofu slices, crisp golden surfaces, tender ivory centers, lightly glazed with soy sauce and tiny minced garlic, green and red pepper flecks, on a round ivory plate."
+    },
+    {
+      "slug": "ginger-scallion-prawns",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 葱姜焖开边虾, orange-red head-on shell-on prawns split lengthwise with ivory flesh exposed and arranged neatly in an overlapping fan, ginger slices and fine scallion and red pepper strips, a little amber sauce, on one ivory oval plate."
+    },
+    {
+      "slug": "vinegar-cabbage",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 醋溜白菜, Chinese napa cabbage stir-fry, irregular broad ivory cabbage stems and pale green wrinkled tender leaves, a few thin red fresh chili slices and minced garlic, lightly glossy clear sauce, ivory round plate."
+    },
+    {
+      "slug": "radish-pork-soup",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 萝卜丝肉片汤, clear pale broth filled with delicate fine white daikon radish shreds and tender pale cooked lean pork slices, several green Chinese celery stem segments, tiny ginger accents, in a round ivory bowl. No noodles, no mushrooms."
+    },
+    {
+      "slug": "spicy-beef",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 水煮牛肉, Sichuan poached thin beef slices in rich red chili broth, green curly lettuce underneath, minced garlic and scallions, dried red chili segments and Sichuan peppercorns floating on top, ivory broad round bowl, appetizing red and green color."
+    },
+    {
+      "slug": "dry-fried-beans",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 干煸长豆, dry-fried Chinese long beans cut into short slim green segments with slightly wrinkled blistered skins, browned minced beef, dry red chili segments, tiny Sichuan peppercorns, scallion and garlic, on a single ivory round plate."
+    },
+    {
+      "slug": "radish-pork-belly",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 萝卜炒五花肉, thin cooked watermelon radish slices with muted rose-purple centers and pale green edges, mixed with browned pork belly slices showing ivory fat layers, irregular green pepper pieces and smashed garlic, light brown soy glaze, ivory round plate. No white daikon."
+    },
+    {
+      "slug": "fish-fragrant-eggplant",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 鱼香茄子, tender irregular chunks of Chinese purple eggplant with purple skins and soft golden interiors in thick glossy reddish brown Sichuan garlic sauce, browned minced beef and finely chopped scallions, on ivory round plate. No actual fish."
+    },
+    {
+      "slug": "tomato-pork-soup",
+      "prompt": "One landscape 3:2 food menu illustration. Clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic plate (bowl for soup) centered three-quarter overhead view, full vessel visible, occupies 80% width, warm solid cream background #f4efe5, soft small shadow, sage green and natural food colors. No text, lettering, borders, utensils, hands, extra props or watermark. Not a photograph. Subject: 番茄肉片热汤, light red-orange tomato broth with soft red tomato chunks and thin pale cooked pork slices, small chopped green scallion accents, round ivory ceramic soup bowl. No egg, no noodles."
+    },
+    {
+      "slug": "egg-fried-rice",
+      "prompt": "One landscape 3:2 food menu illustration of 蛋炒饭, Chinese simple egg fried rice: separated ivory and golden rice grains, soft yellow scrambled egg pieces, tiny green scallion flecks, no meat, no shrimp. Match an existing cookbook series: clean hand-painted flat gouache shapes, delicate paper grain, restrained detail, no heavy black outlines. Single plain ivory ceramic round plate centered in three-quarter overhead view, full plate visible occupying about 80% width. Warm solid cream background #f4efe5 and very soft small shadow. Natural warm food colors, appetizing. No text, lettering, border, utensils, hands, props or watermark. Not a photograph."
+    }
+  ]
+}
