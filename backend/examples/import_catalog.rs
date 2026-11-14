@@ -11,17 +11,8 @@ use sweethome_core::{
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Catalog {
-    servings: Option<u32>,
     ingredients: Vec<IngredientSpec>,
     dishes: Vec<DishSpec>,
-    #[serde(default)]
-    image_updates: Vec<ImageUpdate>,
-}
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ImageUpdate {
-    name: String,
-    image: String,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -34,9 +25,9 @@ struct IngredientSpec {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct DishSpec {
+    id: i64,
     name: String,
-    image: String,
-    category: String,
+    category: Option<String>,
     minutes: Option<i64>,
     cooking: i64,
     preparation: i64,
@@ -47,7 +38,7 @@ struct DishSpec {
 struct Amount {
     name: String,
     quantity: Option<String>,
-    note: String,
+    note: Option<String>,
     optional: bool,
 }
 
@@ -60,9 +51,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let catalog_path = PathBuf::from(&args[1]);
     let report_dir = PathBuf::from(&args[2]);
     let catalog: Catalog = serde_json::from_slice(&fs::read(&catalog_path)?)?;
-    if catalog.servings.is_some_and(|servings| servings != 2) {
-        return Err("Expected two servings or null for unspecified source portions".into());
-    }
     let mut service = MenuService::open(&data_dir)?;
     let before = service.snapshot()?;
     // Resolve names and aliases without changing the user's existing ingredient units.
@@ -86,8 +74,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     let mut dish_names = BTreeSet::new();
+    let mut dish_ids = BTreeSet::new();
     let mut images = Vec::new();
     for dish in &catalog.dishes {
+        if dish.id <= 0 || !dish_ids.insert(dish.id) {
+            return Err(format!("Invalid or duplicate catalog dish ID: {}", dish.id).into());
+        }
         if !dish_names.insert(&dish.name) {
             return Err(format!("Duplicate dish: {}", dish.name).into());
         }
@@ -96,30 +88,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 return Err(format!("Missing ingredient: {}", row.name).into());
             }
         }
-        let bytes = fs::read(catalog_path.parent().unwrap().join(&dish.image))?;
+        let bytes = fs::read(
+            catalog_path
+                .parent()
+                .unwrap()
+                .join(format!("images/{}.png", dish.id)),
+        )?;
         images.push(format!("data:image/png;base64,{}", STANDARD.encode(bytes)));
-    }
-    let mut update_images = Vec::new();
-    let mut update_names = BTreeSet::new();
-    for update in &catalog.image_updates {
-        if !update_names.insert(&update.name) || dish_names.contains(&update.name) {
-            return Err(format!("Conflicting image update: {}", update.name).into());
-        }
-        if before
-            .dishes
-            .iter()
-            .filter(|d| d.name == update.name)
-            .count()
-            != 1
-        {
-            return Err(format!(
-                "Image update requires exactly one existing dish: {}",
-                update.name
-            )
-            .into());
-        }
-        let bytes = fs::read(catalog_path.parent().unwrap().join(&update.image))?;
-        update_images.push(format!("data:image/png;base64,{}", STANDARD.encode(bytes)));
     }
     fs::create_dir_all(&report_dir)?;
     let stamp = std::time::SystemTime::now()
@@ -155,14 +130,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             skipped_dishes.push(dish.name.clone());
             continue;
         }
-        let category_id =
-            if let Some(category) = categories.iter().find(|c| c.name == dish.category) {
-                category.id
-            } else {
-                let id = service.save_category(None, &dish.category)?;
-                categories = service.snapshot()?.categories;
-                id
-            };
+        let category_id = if let Some(name) = &dish.category {
+            Some(
+                if let Some(category) = categories.iter().find(|c| &c.name == name) {
+                    category.id
+                } else {
+                    let id = service.save_category(None, name)?;
+                    categories = service.snapshot()?.categories;
+                    id
+                },
+            )
+        } else {
+            None
+        };
         let rows = dish
             .rows
             .iter()
@@ -173,7 +153,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .unwrap()
                     .id,
                 quantity: row.quantity.clone(),
-                note: Some(row.note.clone()),
+                note: row.note.clone(),
                 optional: row.optional,
             })
             .collect();
@@ -184,62 +164,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             cooking: dish.cooking,
             preparation: dish.preparation,
             minutes: dish.minutes,
-            category_id: Some(category_id),
+            category_id,
             rows,
             allow_duplicate: false,
         })?;
         added_dishes.push(dish.name.clone());
-    }
-    let mut updated_images = Vec::new();
-    for (update, image) in catalog.image_updates.iter().zip(update_images) {
-        let dish = before
-            .dishes
-            .iter()
-            .find(|d| d.name == update.name)
-            .unwrap();
-        service.save_dish(DishInput {
-            id: Some(dish.id),
-            name: dish.name.clone(),
-            image: Some(image),
-            cooking: dish.cooking,
-            preparation: dish.preparation,
-            minutes: dish.minutes,
-            category_id: dish.category_id,
-            rows: before
-                .dish_ingredients
-                .iter()
-                .filter(|r| r.dish_id == dish.id)
-                .map(|r| RowInput {
-                    ingredient_id: r.ingredient_id,
-                    quantity: r.quantity.clone(),
-                    note: r.note.clone(),
-                    optional: r.optional,
-                })
-                .collect(),
-            allow_duplicate: false,
-        })?;
-        updated_images.push(dish.name.clone());
     }
     // Reopen to verify persistence, every referenced image, and all prior records.
     drop(service);
     let mut service = MenuService::open(&data_dir)?;
     let after = service.snapshot()?;
     for old in &before.dishes {
-        let mut expected = old.clone();
-        if updated_images.contains(&old.name) {
-            expected.image = after
-                .dishes
-                .iter()
-                .find(|d| d.id == old.id)
-                .unwrap()
-                .image
-                .clone();
-            assert!(expected.image.is_some(), "Requested image is missing");
-        }
-        assert!(
-            after.dishes.contains(&expected),
-            "Existing dish changed beyond requested image"
-        );
+        assert!(after.dishes.contains(old), "Existing dish changed");
     }
     for old in &before.ingredients {
         assert!(
@@ -286,7 +222,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             restored.read_image(image)?;
         }
     }
-    let report = serde_json::json!({ "addedDishes": added_dishes, "addedIngredients": added_ingredients, "skippedDishes": skipped_dishes, "updatedImages": updated_images, "totalDishes": after.dishes.len(), "totalIngredients": after.ingredients.len(), "beforeBackup": before_path, "afterBackup": after_path, "verified": ["existing records preserved except requested images", "reopen persistence", "image references", "summary", "backup restore round trip"] });
+    // Catalog IDs identify bundled images, never an existing device's database rows.
+    let dish_mapping: Vec<_> = catalog.dishes.iter().map(|dish| {
+        let database_ids: Vec<_> = after.dishes.iter().filter(|d| d.name == dish.name).map(|d| d.id).collect();
+        serde_json::json!({"catalogId": dish.id, "name": dish.name, "databaseIds": database_ids})
+    }).collect();
+    let report = serde_json::json!({ "addedDishes": added_dishes, "addedIngredients": added_ingredients, "skippedDishes": skipped_dishes, "dishMapping": dish_mapping, "totalDishes": after.dishes.len(), "totalIngredients": after.ingredients.len(), "beforeBackup": before_path, "afterBackup": after_path, "verified": ["existing records preserved", "reopen persistence", "image references", "summary", "backup restore round trip"] });
     fs::write(
         report_dir.join("import-report.json"),
         serde_json::to_vec_pretty(&report)?,

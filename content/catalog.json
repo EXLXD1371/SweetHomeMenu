@@ -1,5 +1,4 @@
 {
-  "servings": 2,
   "ingredients": [
     {
       "name": "五花肉",
@@ -20,9 +19,21 @@
       "aliases": []
     },
     {
+      "name": "味精",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
       "name": "土豆",
       "unit": "个",
       "note": null,
+      "aliases": []
+    },
+    {
+      "name": "土豆淀粉",
+      "unit": "克",
+      "note": "土豆淀粉，独立于通用淀粉。",
       "aliases": []
     },
     {
@@ -58,6 +69,12 @@
       "aliases": []
     },
     {
+      "name": "心里美萝卜",
+      "unit": "克",
+      "note": "红心萝卜，不与白萝卜混用。",
+      "aliases": []
+    },
+    {
       "name": "排骨",
       "unit": "克",
       "note": null,
@@ -78,9 +95,21 @@
       ]
     },
     {
+      "name": "枸杞",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
       "name": "水",
       "unit": "毫升",
       "note": "仅记录粥、汤、面糊中的主要用水，清洗和焯水不计入。",
+      "aliases": []
+    },
+    {
+      "name": "海带",
+      "unit": "克",
+      "note": "泡发或鲜海带，按湿重计。",
       "aliases": []
     },
     {
@@ -92,8 +121,32 @@
       ]
     },
     {
+      "name": "牛腩",
+      "unit": "克",
+      "note": "带少量脂肪的牛肉，可按菜品备注切片或剁末。",
+      "aliases": []
+    },
+    {
+      "name": "猪油",
+      "unit": "克",
+      "note": "动物油脂。",
+      "aliases": []
+    },
+    {
       "name": "猪肉",
       "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "猪龙骨",
+      "unit": "克",
+      "note": "猪脊骨，按带骨生重计。",
+      "aliases": []
+    },
+    {
+      "name": "玉米",
+      "unit": "根",
       "note": null,
       "aliases": []
     },
@@ -116,13 +169,43 @@
       "aliases": []
     },
     {
+      "name": "白菜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "白萝卜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "白醋",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
       "name": "盐",
       "unit": "克",
       "note": null,
       "aliases": []
     },
     {
+      "name": "米酒",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
       "name": "糖",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "红椒",
       "unit": "克",
       "note": null,
       "aliases": []
@@ -148,13 +231,31 @@
       "aliases": []
     },
     {
+      "name": "花椒",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
       "name": "花椒粉",
       "unit": "克",
       "note": null,
       "aliases": []
     },
     {
+      "name": "芹菜",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
       "name": "茄子",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "菠菜",
       "unit": "克",
       "note": null,
       "aliases": []
@@ -180,6 +281,18 @@
       ]
     },
     {
+      "name": "蒸鱼豉油",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "虾",
+      "unit": "克",
+      "note": "带头带壳鲜虾，不能与虾仁混用。",
+      "aliases": []
+    },
+    {
       "name": "虾皮",
       "unit": "克",
       "note": null,
@@ -189,6 +302,12 @@
       "name": "蚝油",
       "unit": "克",
       "note": null,
+      "aliases": []
+    },
+    {
+      "name": "蛤蜊",
+      "unit": "克",
+      "note": "带壳鲜蛤蜊。",
       "aliases": []
     },
     {
@@ -204,6 +323,12 @@
       "aliases": [
         "角瓜"
       ]
+    },
+    {
+      "name": "豆干",
+      "unit": "克",
+      "note": "白色厚豆干，不与豆腐条目合并。",
+      "aliases": []
     },
     {
       "name": "豆瓣酱",
@@ -226,8 +351,32 @@
       "aliases": []
     },
     {
+      "name": "辣椒面",
+      "unit": "克",
+      "note": null,
+      "aliases": []
+    },
+    {
       "name": "醋",
       "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "长豆角",
+      "unit": "克",
+      "note": "长豇豆，不与四季豆混用。",
+      "aliases": []
+    },
+    {
+      "name": "陈醋",
+      "unit": "毫升",
+      "note": null,
+      "aliases": []
+    },
+    {
+      "name": "青椒",
+      "unit": "个",
       "note": null,
       "aliases": []
     },
@@ -260,6 +409,12 @@
       ]
     },
     {
+      "name": "鲈鱼",
+      "unit": "克",
+      "note": "鲜淡水鲈鱼，按整条带骨重量计。",
+      "aliases": []
+    },
+    {
       "name": "鲜香菇",
       "unit": "克",
       "note": "鲜品重量，不与干香菇直接换算。",
@@ -280,8 +435,24 @@
   ],
   "dishes": [
     {
+      "id": 1,
+      "name": "蛋炒饭",
+      "category": null,
+      "minutes": null,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "鸡蛋",
+          "quantity": "2",
+          "note": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 2,
       "name": "清炒杭白菜",
-      "image": "images/hangbaicai.png",
       "category": "素菜",
       "minutes": 15,
       "cooking": 1,
@@ -314,8 +485,8 @@
       ]
     },
     {
+      "id": 3,
       "name": "番茄炒蛋",
-      "image": "images/tomato-eggs.png",
       "category": "素菜",
       "minutes": 15,
       "cooking": 1,
@@ -360,8 +531,8 @@
       ]
     },
     {
+      "id": 4,
       "name": "红烧排骨",
-      "image": "images/braised-ribs.png",
       "category": "荤菜",
       "minutes": 60,
       "cooking": 3,
@@ -436,8 +607,8 @@
       ]
     },
     {
+      "id": 5,
       "name": "豉汁排骨",
-      "image": "images/black-bean-ribs.png",
       "category": "荤菜",
       "minutes": 45,
       "cooking": 2,
@@ -518,8 +689,8 @@
       ]
     },
     {
+      "id": 6,
       "name": "西葫芦炒蛋",
-      "image": "images/zucchini-eggs.png",
       "category": "素菜",
       "minutes": 15,
       "cooking": 1,
@@ -558,8 +729,8 @@
       ]
     },
     {
+      "id": 7,
       "name": "肉末茄子",
-      "image": "images/eggplant-pork.png",
       "category": "荤菜",
       "minutes": 25,
       "cooking": 2,
@@ -640,8 +811,8 @@
       ]
     },
     {
+      "id": 8,
       "name": "回锅肉",
-      "image": "images/twice-cooked-pork.png",
       "category": "荤菜",
       "minutes": 45,
       "cooking": 3,
@@ -710,8 +881,8 @@
       ]
     },
     {
+      "id": 9,
       "name": "山药炒木耳",
-      "image": "images/yam-woodear.png",
       "category": "素菜",
       "minutes": 30,
       "cooking": 2,
@@ -756,8 +927,8 @@
       ]
     },
     {
+      "id": 10,
       "name": "鸡蛋葱花饼",
-      "image": "images/egg-scallion-pancake.png",
       "category": "主食",
       "minutes": 25,
       "cooking": 2,
@@ -802,8 +973,8 @@
       ]
     },
     {
+      "id": 11,
       "name": "青菜瘦肉粥",
-      "image": "images/greens-pork-congee.png",
       "category": "主食",
       "minutes": 50,
       "cooking": 2,
@@ -866,8 +1037,8 @@
       ]
     },
     {
+      "id": 12,
       "name": "凉拌西兰花",
-      "image": "images/broccoli-salad.png",
       "category": "素菜",
       "minutes": 15,
       "cooking": 1,
@@ -918,8 +1089,8 @@
       ]
     },
     {
+      "id": 13,
       "name": "酸辣土豆丝",
-      "image": "images/sour-spicy-potato.png",
       "category": "素菜",
       "minutes": 20,
       "cooking": 2,
@@ -970,8 +1141,8 @@
       ]
     },
     {
+      "id": 14,
       "name": "蒜蓉生菜",
-      "image": "images/garlic-lettuce.png",
       "category": "素菜",
       "minutes": 15,
       "cooking": 1,
@@ -1010,8 +1181,8 @@
       ]
     },
     {
+      "id": 15,
       "name": "麻婆豆腐",
-      "image": "images/mapo-tofu.png",
       "category": "荤菜",
       "minutes": 25,
       "cooking": 3,
@@ -1092,8 +1263,8 @@
       ]
     },
     {
+      "id": 16,
       "name": "香菇滑鸡",
-      "image": "images/shiitake-chicken.png",
       "category": "荤菜",
       "minutes": 35,
       "cooking": 2,
@@ -1168,8 +1339,8 @@
       ]
     },
     {
+      "id": 17,
       "name": "冬瓜虾皮汤",
-      "image": "images/wintermelon-soup.png",
       "category": "汤",
       "minutes": 25,
       "cooking": 1,
@@ -1222,6 +1393,918 @@
           "quantity": "0.3",
           "note": "两人份估算；可省略",
           "optional": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "海带排骨汤",
+      "category": "汤",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "猪龙骨",
+          "quantity": null,
+          "note": "猪龙骨",
+          "optional": false
+        },
+        {
+          "name": "海带",
+          "quantity": null,
+          "note": "洗净的湿海带",
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "三片，未换算克数",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "枸杞",
+          "quantity": null,
+          "note": "少许；最后加入",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "蒜蓉大虾",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "虾",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "蒜蓉",
+          "optional": false
+        },
+        {
+          "name": "蒸鱼豉油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "蛤蜊蒸蛋",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "蛤蜊",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "鸡蛋",
+          "quantity": "4",
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": "半碗温水，碗容量未知，不换算毫升",
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "一点点",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "葱花点缀",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "清蒸鲈鱼",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "鲈鱼",
+          "quantity": null,
+          "note": "整条；未换算克数",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": "与葱姜一起切丝",
+          "optional": false
+        },
+        {
+          "name": "蒸鱼豉油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "清炒菠菜",
+      "category": "素菜",
+      "minutes": null,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "菠菜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": "焯水时加入",
+          "optional": false
+        },
+        {
+          "name": "味精",
+          "quantity": null,
+          "note": "少许",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "玉米蒸排骨",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "玉米",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "排骨",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "老抽",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "土豆淀粉",
+          "quantity": null,
+          "note": "适量",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": "点缀",
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": "点缀",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "干煎豆干",
+      "category": "素菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "豆干",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒸鱼豉油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": "蒜末",
+          "optional": false
+        },
+        {
+          "name": "青椒",
+          "quantity": null,
+          "note": "切末",
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": "切末",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "葱姜焖开边虾",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 3,
+      "rows": [
+        {
+          "name": "虾",
+          "quantity": null,
+          "note": "带头带壳，对半开边",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "米酒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒸鱼豉油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "醋溜白菜",
+      "category": "素菜",
+      "minutes": null,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "白菜",
+          "quantity": null,
+          "note": "青口白菜",
+          "optional": false
+        },
+        {
+          "name": "猪油",
+          "quantity": null,
+          "note": "本菜并非纯素",
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "红椒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "白醋",
+          "quantity": null,
+          "note": "少许",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "萝卜丝肉片汤",
+      "category": "汤",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "猪肉",
+          "quantity": null,
+          "note": "猪瘦肉片",
+          "optional": false
+        },
+        {
+          "name": "白萝卜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "土豆淀粉",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": "姜片",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "芹菜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "水煮牛肉",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "牛腩",
+          "quantity": null,
+          "note": "带少量脂肪的牛肉，切薄片",
+          "optional": false
+        },
+        {
+          "name": "生菜",
+          "quantity": null,
+          "note": "碗底垫菜",
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "胡椒粉",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "土豆淀粉",
+          "quantity": null,
+          "note": "腌牛肉一勺，另有水淀粉；未换算克数",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "豆瓣酱",
+          "quantity": null,
+          "note": "一勺，未换算克数",
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "陈醋",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "辣椒面",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "干辣椒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "花椒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "干煸长豆",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "长豆角",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "牛腩",
+          "quantity": null,
+          "note": "剁牛肉末；非猪肉末",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "干辣椒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "花椒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "萝卜炒五花肉",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "心里美萝卜",
+          "quantity": null,
+          "note": "半个，切片；未换算克数",
+          "optional": false
+        },
+        {
+          "name": "五花肉",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "青椒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "鱼香茄子",
+      "category": "荤菜",
+      "minutes": null,
+      "cooking": 3,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "茄子",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "牛腩",
+          "quantity": null,
+          "note": "剁牛肉末",
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "蒜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "豆瓣酱",
+          "quantity": null,
+          "note": "一勺，未换算克数",
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "生抽",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "老抽",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "料酒",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "陈醋",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "淀粉",
+          "quantity": null,
+          "note": "淀粉兑水勾薄芡",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "番茄肉片热汤",
+      "category": "汤",
+      "minutes": null,
+      "cooking": 2,
+      "preparation": 2,
+      "rows": [
+        {
+          "name": "番茄",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "猪肉",
+          "quantity": null,
+          "note": "从五花肉中取偏瘦肉片，盐和土豆淀粉上浆",
+          "optional": false
+        },
+        {
+          "name": "葱",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "姜",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "食用油",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "水",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "盐",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "糖",
+          "quantity": null,
+          "note": null,
+          "optional": false
+        },
+        {
+          "name": "土豆淀粉",
+          "quantity": null,
+          "note": null,
+          "optional": false
         }
       ]
     }
