@@ -1,5 +1,17 @@
 use super::*;
 use crate::service::{DishInput, RowInput};
+
+#[test]
+fn high_resolution_catalog_budget_accepts_large_totals_but_rejects_overflow() {
+    assert_eq!(checked_total(512 * 1024 * 1024, 1).unwrap(), 536_870_913);
+    assert_eq!(
+        checked_total(3 * 1024 * 1024 * 1024, 1024 * 1024 * 1024).unwrap(),
+        MAX_TOTAL
+    );
+    assert!(checked_total(MAX_TOTAL, 1).is_err());
+    assert!(checked_total(0, MAX_TOTAL + 1).is_err());
+    assert!(checked_total(u64::MAX, 1).is_err());
+}
 fn add_dish(s: &mut MenuService) {
     s.save_dish(DishInput {
         id: None,

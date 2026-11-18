@@ -5,11 +5,13 @@ import type { Dish } from '../models'
 import { ingredients, dishIngredients } from '../menu-state'
 import DishArt from './DishArt.vue'
 import DifficultyStars from './DifficultyStars.vue'
+import { useMenuImage } from '../use-menu-image'
 
 const props = defineProps<{ dish: Dish; selected: boolean; selectedCount: number }>()
 defineEmits<{ back: []; toggle: [id: number]; edit: [] }>()
 const imageFailed = ref(false)
-watch(() => props.dish.image, () => { imageFailed.value = false })
+const imageUrl = useMenuImage(() => props.dish.imageRef ?? props.dish.image)
+watch(imageUrl, () => { imageFailed.value = false })
 const rows = computed(() => dishIngredients.filter(row => row.dishId === props.dish.id).map(row => ({
   ...row, ingredient: ingredients.find(ingredient => ingredient.id === row.ingredientId),
 })))
@@ -28,9 +30,9 @@ const groups = computed(() => [
 
     <section class="detail-hero" aria-labelledby="detail-title">
       <div class="detail-image" :class="`tone-${dish.id % 4}`">
-        <img v-if="dish.image && !imageFailed" :src="dish.image" :alt="dish.name" @error="imageFailed = true" />
+        <img v-if="imageUrl && !imageFailed" :src="imageUrl" :alt="dish.name" @error="imageFailed = true" />
         <DishArt v-else :palette="imageFailed ? null : dish.palette" />
-        <span class="detail-image-caption">{{ dish.image && !imageFailed ? '家的味道' : dish.palette && !imageFailed ? '菜品示意图' : '暂无图片' }}</span>
+        <span class="detail-image-caption">{{ imageUrl && !imageFailed ? '家的味道' : dish.palette && !imageFailed ? '菜品示意图' : '暂无图片' }}</span>
       </div>
       <div class="detail-overview">
         <p class="eyebrow">A TASTE OF HOME</p>

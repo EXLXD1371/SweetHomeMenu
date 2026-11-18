@@ -26,14 +26,7 @@ export async function reload() {
     const data = await api.snapshot()
     if (current !== generation) return
     applySnapshot(data); loadError.value = ''; ready.value = true
-    // A missing image must not prevent reading or editing the menu.
-    const cache = new Map<string, Promise<string | null>>()
-    for (const item of [...dishes, ...ingredients]) {
-      if (!item.imageRef) continue
-      let image = cache.get(item.imageRef)
-      if (!image) { image = api.image(item.imageRef).catch(() => null); cache.set(item.imageRef, image) }
-      void image.then(url => { if (current === generation) item.image = url })
-    }
+    // Images are read only by visible cards and open detail/editor dialogs.
   } catch (error) { if (current === generation) { loadError.value = messageOf(error); ready.value = false }; throw error }
   finally { if (current === generation) loading.value = false }
 }

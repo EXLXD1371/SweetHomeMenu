@@ -206,11 +206,22 @@ impl MenuService {
         Ok(data)
     }
     pub fn read_image(&self, reference: &str) -> Result<String> {
+        self.read_image_variant(reference, false)
+    }
+    pub fn read_thumbnail(&self, reference: &str) -> Result<String> {
+        self.read_image_variant(reference, true)
+    }
+    fn read_image_variant(&self, reference: &str, thumbnail: bool) -> Result<String> {
         let referenced: bool = self.db.connection.query_row("SELECT EXISTS(SELECT 1 FROM dishes WHERE image_ref=?1 UNION ALL SELECT 1 FROM ingredients WHERE image_ref=?1)", [reference], |r| r.get(0))?;
         if !referenced {
             return Err(business("not_found", "图片未被引用"));
         }
-        images::read(self.db.path().parent().unwrap(), reference)
+        let root = self.db.path().parent().unwrap();
+        if thumbnail {
+            images::thumbnail(root, reference)
+        } else {
+            images::read(root, reference)
+        }
     }
     pub fn save_dish(&mut self, input: DishInput) -> Result<i64> {
         let name = label(&input.name, "菜名")?;
@@ -392,6 +403,24 @@ impl MenuService {
                     && !used.contains(reference.as_str())
                 {
                     std::fs::remove_file(entry.path())?;
+                }
+            }
+            let thumbnails = root.join("thumbnails-v1");
+            if thumbnails.is_dir() {
+                let hashes: BTreeSet<_> = used
+                    .iter()
+                    .filter_map(|r| r.strip_prefix("images/")?.split('.').next())
+                    .collect();
+                for entry in std::fs::read_dir(thumbnails)? {
+                    let entry = entry?;
+                    let name = entry.file_name();
+                    let name = name.to_string_lossy();
+                    if entry.file_type()?.is_file()
+                        && name.ends_with(".jpg")
+                        && !hashes.contains(name.trim_end_matches(".jpg"))
+                    {
+                        std::fs::remove_file(entry.path())?;
+                    }
                 }
             }
             Ok(())

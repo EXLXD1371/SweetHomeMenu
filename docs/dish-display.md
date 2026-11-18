@@ -19,7 +19,7 @@
 
 ## 实现边界与后续
 
-`src/App.vue` 管理页面状态和轻量 hash 导航，`DishCard.vue` 展示卡片，`DishDetail.vue` 展示详情，`DishArt.vue` 提供默认图；`demo.ts` 仅供测试。`menu-state.ts` 从 Tauri IPC 获取真实快照，`api.ts` 封装请求与错误。食材名称和单位来自独立食材条目；关联只存菜品 ID、食材 ID、十进制数量字符串、备注及可选标记。持久化、事务、汇总和引用保护由 Rust 完成，详见 [业务接口](business.md)。
+`src/App.vue` 管理页面状态和轻量 hash 导航，`DishCard.vue` 展示卡片，`DishDetail.vue` 展示详情，`DishArt.vue` 提供默认图；`demo.ts` 仅供测试。`menu-state.ts` 从 Tauri IPC 获取真实快照，`api.ts` 封装请求与错误。`use-menu-image.ts` 仅在卡片接近可见区域或详情／编辑界面打开时读取图片，最多并发 3 个请求；卡片读取缩略图并在视口上下 800 像素预加载，移出范围跳过尚未执行的请求；24 MiB LRU 缓存复用近期缩略图。详情／编辑按需读取原图，详情请求优先排队，不将整个高清图集存入全局状态。食材名称和单位来自独立食材条目；关联只存菜品 ID、食材 ID、十进制数量字符串、备注及可选标记。持久化、事务、汇总和引用保护由 Rust 完成，详见 [业务接口](business.md)。
 
 ## 详情展示
 

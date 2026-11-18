@@ -12,7 +12,7 @@ Vue 负责显示、筛选和草稿；保存、引用保护、合并、汇总和�
 
 ## IPC 契约
 
-`menu_request({ request: { action, ... } })` 使用 snake_case 动作名，DTO 字段使用 camelCase。动作包含 `snapshot`、`save_dish`、`delete_dish`、`save_ingredient`、`delete_ingredient`、`save_category`、`delete_category`、`preview_merge`、`merge_ingredients`、`summarize`、`read_image`。
+`menu_request({ request: { action, ... } })` 使用 snake_case 动作名，DTO 字段使用 camelCase。动作包含 `snapshot`、`save_dish`、`delete_dish`、`save_ingredient`、`delete_ingredient`、`save_category`、`delete_category`、`preview_merge`、`merge_ingredients`、`summarize`、`read_image`、`read_thumbnail`。缩略图接口使用同一原图引用并检查引用权限，返回 JPEG data URL；缓存缺失时从原图生成。
 
 数量使用十进制字符串或 null，内部大整数不会进入 JavaScript Number。图片保存接受 data URL 或已有受管相对引用；数据库只存相对引用，读取只接受被菜品或食材引用的摘要路径，不向前端暴露任意文件访问。
 
@@ -34,7 +34,7 @@ Vue 负责显示、筛选和草稿；保存、引用保护、合并、汇总和�
 
 字段对应业务快照。数据库 schema 版本与备份版本独立。按用户 2026-11-13 的确认，不保留旧版兼容性、不导入版本 1。不包含密钥、设备配置或历史恢复备份。
 
-归档和实际解压总量上限 512 MB，清单 16 MB，单图 20 MB。恢复前校验版本、字段、整数 ID、业务约束、外键、非空菜品食材、重复文件、图片缺失／额外文件、路径和摘要，并在临时数据库中验证。预览指向已校验的临时副本，源文件变化不会替换已确认内容。
+归档和实际解压总量上限 4 GiB，清单 16 MB，单图 20 MB。恢复前校验版本、字段、整数 ID、业务约束、外键、非空菜品食材、重复文件、图片缺失／额外文件、路径和摘要，并在临时数据库中验证。预览指向已校验的临时副本，源文件变化不会替换已确认内容。
 
 导出先写同目录临时文件，同步成功后替换用户选择的目标。恢复先在 `recovery/` 创建当前完整备份，失败中止；准备图片后，在单一事务中覆盖数据库。失败不删除旧图片，不提交部分数据；成功后清理未引用图片并清空前端选菜。
 

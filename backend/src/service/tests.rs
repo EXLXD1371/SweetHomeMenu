@@ -298,6 +298,15 @@ fn images_persist_share_references_and_cleanup_only_unreferenced_files() {
     d.image = Some(data.clone());
     let id = s.save_dish(d).unwrap();
     let reference = s.snapshot().unwrap().dishes[0].image.clone().unwrap();
+    let thumb = s.read_thumbnail(&reference).unwrap();
+    assert!(thumb.starts_with("data:image/jpeg;base64,"));
+    assert_eq!(thumb, s.read_thumbnail(&reference).unwrap());
+    let decoded = base64::engine::general_purpose::STANDARD
+        .decode(thumb.split_once(',').unwrap().1)
+        .unwrap();
+    let small = image::load_from_memory(&decoded).unwrap();
+    assert!(small.width() <= 640 && small.height() <= 426);
+    assert!(s.read_thumbnail("images/../../secret").is_err());
     assert!(reference.starts_with("images/"));
     assert!(dir.0.join(&reference).is_file());
     let mut i = ingredient("图片食材", "克");
@@ -315,6 +324,11 @@ fn images_persist_share_references_and_cleanup_only_unreferenced_files() {
     s.delete_ingredient(iid).unwrap();
     s.cleanup_images().unwrap();
     assert!(!dir.0.join(&reference).exists());
+    assert!(s.read_thumbnail(&reference).is_err());
+    assert_eq!(
+        fs::read_dir(dir.0.join("thumbnails-v1")).unwrap().count(),
+        0
+    );
     assert!(s.read_image("images/../../secret").is_err());
     let mut invalid = dish("bad", vec![row(1, None, None, false)]);
     invalid.image = Some("data:image/png;base64,YmFk".into());

@@ -24,4 +24,5 @@ export const api = {
   merge: (preview: MergePreview) => request<void>('merge_ingredients', { preview }),
   summary: (ids: number[]) => request<{ text: string }>('summarize', { ids }),
   image: (reference: string) => request<string>('read_image', { reference }),
+  thumbnail: (reference: string) => request<string>('read_thumbnail', { reference }),
 }

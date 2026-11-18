@@ -18,7 +18,8 @@ use std::{
 use tempfile::{NamedTempFile, TempDir};
 use zip::{write::SimpleFileOptions, CompressionMethod, ZipArchive, ZipWriter};
 
-const MAX_TOTAL: u64 = 512 * 1024 * 1024;
+// Keep full-resolution catalog art; processing remains bounded to one image.
+const MAX_TOTAL: u64 = 4 * 1024 * 1024 * 1024;
 const MAX_MANIFEST: u64 = 16 * 1024 * 1024;
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -49,6 +50,13 @@ impl PreparedBackup {
 fn invalid(e: impl std::fmt::Display) -> Error {
     business("invalid_backup", format!("备份无效：{e}"))
 }
+fn checked_total(total: u64, size: u64) -> Result<u64> {
+    let total = total.checked_add(size).ok_or_else(|| invalid("大小溢出"))?;
+    if total > MAX_TOTAL {
+        return Err(invalid("归档或解压内容超过 4 GiB"));
+    }
+    Ok(total)
+}
 fn references(data: &Snapshot) -> BTreeSet<String> {
     data.dishes
         .iter()
@@ -69,19 +77,15 @@ fn image_data(bytes: &[u8]) -> String {
 }
 
 pub fn prepare(path: &Path) -> Result<PreparedBackup> {
-    if fs::metadata(path)?.len() > MAX_TOTAL {
-        return Err(invalid("归档超过 512 MB"));
-    }
+    checked_total(0, fs::metadata(path)?.len())?;
     let mut zip = ZipArchive::new(File::open(path)?).map_err(invalid)?;
     let mut total = 0_u64;
     let mut names = BTreeSet::new();
     for index in 0..zip.len() {
         let entry = zip.by_index(index).map_err(invalid)?;
-        total = total
-            .checked_add(entry.size())
-            .ok_or_else(|| invalid("大小溢出"))?;
-        if total > MAX_TOTAL || !names.insert(entry.name().to_owned()) {
-            return Err(invalid("内容过大或存在重名文件"));
+        total = checked_total(total, entry.size())?;
+        if !names.insert(entry.name().to_owned()) {
+            return Err(invalid("存在重名文件"));
         }
         if entry.name() != "manifest.json" && !images::valid_reference(entry.name()) {
             return Err(invalid("存在非法文件路径"));
@@ -127,10 +131,7 @@ pub fn prepare(path: &Path) -> Result<PreparedBackup> {
             zip.by_name(reference).map_err(invalid)?,
             images::MAX_IMAGE as u64,
         )?;
-        actual_total += bytes.len() as u64;
-        if actual_total > MAX_TOTAL {
-            return Err(invalid("实际解压内容超过 512 MB"));
-        }
+        actual_total = checked_total(actual_total, bytes.len() as u64)?;
         let stored = images::store(stage.path(), Some(&image_data(&bytes))).map_err(invalid)?;
         if stored.as_deref() != Some(reference) {
             return Err(invalid("图片名称与摘要或格式不符"));
@@ -194,18 +195,13 @@ fn write_archive(data: &Snapshot, root: &Path, destination: &Path) -> Result<()>
             if format!("{:x}", Sha256::digest(&bytes)) != hash {
                 return Err(invalid("图片内容已损坏"));
             }
-            total += bytes.len() as u64;
-            if total > MAX_TOTAL {
-                return Err(invalid("备份内容超过 512 MB"));
-            }
+            total = checked_total(total, bytes.len() as u64)?;
             zip.start_file(reference, options).map_err(invalid)?;
             zip.write_all(&bytes)?;
         }
         zip.finish().map_err(invalid)?;
     }
-    if temp.as_file().metadata()?.len() > MAX_TOTAL {
-        return Err(invalid("归档超过 512 MB"));
-    }
+    checked_total(0, temp.as_file().metadata()?.len())?;
     temp.as_file().sync_all()?;
     temp.persist(destination).map_err(|e| Error::Io(e.error))?;
     Ok(())

@@ -3,15 +3,18 @@ import { ref, watch } from 'vue'
 import type { Dish } from '../models'
 import DishArt from './DishArt.vue'
 import DifficultyStars from './DifficultyStars.vue'
+import { useMenuImage } from '../use-menu-image'
 const props = defineProps<{ dish: Dish; selected: boolean; ingredientNames: string }>()
 defineEmits<{ toggle: [id: number]; detail: [id: number] }>()
 const imageFailed = ref(false)
-watch(() => props.dish.image, () => { imageFailed.value = false })
+const imageTarget = ref<HTMLElement | null>(null)
+const imageUrl = useMenuImage(() => props.dish.imageRef ?? props.dish.image, imageTarget, true)
+watch(imageUrl, () => { imageFailed.value = false })
 </script>
 <template>
   <article class="dish-card" :class="{ selected }">
-    <div class="dish-image" :class="`tone-${dish.id % 4}`">
-      <img v-if="dish.image && !imageFailed" :src="dish.image" :alt="dish.name" @error="imageFailed = true" />
+    <div ref="imageTarget" class="dish-image" :class="`tone-${dish.id % 4}`">
+      <img v-if="imageUrl && !imageFailed" :src="imageUrl" :alt="dish.name" decoding="async" @error="imageFailed = true" />
       <DishArt v-else :palette="imageFailed ? null : dish.palette" />
       <div class="card-image-toolbar">
         <span class="category-label">{{ dish.category || '未分类' }}</span>
@@ -25,7 +28,7 @@ watch(() => props.dish.image, () => { imageFailed.value = false })
           </span>
         </label>
       </div>
-      <span v-if="!dish.palette && !dish.image" class="no-photo">暂无图片</span>
+      <span v-if="!dish.palette && !dish.image && !dish.imageRef" class="no-photo">暂无图片</span>
     </div>
     <div class="card-content">
       <div class="card-title"><h3><button @click="$emit('detail', dish.id)">{{ dish.name }}</button></h3><span class="time">{{ dish.minutes ? `${dish.minutes} 分钟` : '耗时未填写' }}</span></div>

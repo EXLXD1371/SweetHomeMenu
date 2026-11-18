@@ -7,6 +7,7 @@ import { confirmAction } from '../confirmation'
 import LibraryDialog from './LibraryDialog.vue'
 import { validateEdit, type DishEdit } from '../edit-draft'
 import DishArt from './DishArt.vue'
+import { useMenuImage } from '../use-menu-image'
 
 const props = defineProps<{ dish: Dish; links: DishIngredient[]; busy: boolean; saveError: string }>()
 const emit = defineEmits<{ cancel: []; save: [draft: DishEdit]; delete: [] }>()
@@ -15,7 +16,7 @@ const library = ref<InstanceType<typeof LibraryDialog> | null>(null)
 const dialog = ref<HTMLDialogElement | null>(null)
 const errorBox = ref<HTMLParagraphElement | null>(null)
 const draft = reactive<DishEdit>({ name: props.dish.name, categoryId: props.dish.categoryId ?? null, minutes: props.dish.minutes?.toString() || '', image: props.dish.imageRef ?? props.dish.image, palette: props.dish.palette, cooking: props.dish.cooking, preparation: props.dish.preparation, rows: props.links.map((row, key) => ({ key, ingredientId: row.ingredientId, quantity: row.quantity || '', note: row.note || '', optional: row.optional })) })
-const previewImage = computed(() => draft.image?.startsWith('data:') ? draft.image : draft.image ? props.dish.image : null)
+const previewImage = useMenuImage(() => draft.image)
 let nextKey = draft.rows.length
 const original = JSON.stringify(draft)
 const dirty = computed(() => JSON.stringify(draft) !== original)

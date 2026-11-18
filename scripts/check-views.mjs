@@ -84,6 +84,41 @@ try {
   assert.deepEqual(seen, { command: 'menu_request', payload: { request: { action: 'save_dish', input } } })
   mockIPC(() => { throw { code: 'duplicate_dish', message: '已有同名菜品' } })
   await assert.rejects(api.saveDish(input), error => error instanceof ApiError && error.code === 'duplicate_dish')
+  // Catalog reload must not eagerly transfer every full-resolution picture.
+  const imageSnapshot = { categories: [], ingredients: [], dishIngredients: [], dishes: Array.from({ length: 631 }, (_, id) => ({ id: id + 1, name: `菜${id}`, image: `images/${id}.png`, cooking: 1, preparation: 1, categoryId: null, minutes: 20 })) }
+  const requests = []
+  mockIPC((command, payload) => { requests.push(payload.request.action); return imageSnapshot })
+  await state.reload()
+  assert.deepEqual(requests, ['snapshot'])
+  assert.equal(state.dishes[630].image, null)
+  assert.equal(state.dishes[630].imageRef, 'images/630.png')
+  const { readVisibleImage } = await server.ssrLoadModule('/src/use-menu-image.ts')
+  let active = 0, peak = 0, imageCalls = 0
+  mockIPC(async () => {
+    imageCalls++; active++; peak = Math.max(peak, active)
+    await new Promise(resolve => setTimeout(resolve, 5))
+    active--
+    return 'data:image/png;base64,test'
+  })
+  let stillVisible = true
+  const loads = Array.from({ length: 30 }, (_, i) => readVisibleImage(`images/${i}.png`, () => i < 3 || stillVisible))
+  stillVisible = false
+  const loaded = await Promise.all(loads)
+  assert.equal(peak, 3, 'IPC image reads are bounded')
+  assert.equal(imageCalls, 3, 'Offscreen queued images are skipped')
+  assert.equal(loaded.filter(Boolean).length, 3)
+  mockIPC(() => { throw new Error('missing image') })
+  assert.equal(await readVisibleImage('images/missing.png', () => true), null)
+  const variants = []
+  mockIPC(async (_, payload) => {
+    variants.push(payload.request.action)
+    await new Promise(resolve => setTimeout(resolve, 5))
+    return payload.request.action === 'read_thumbnail' ? 'small' : 'original'
+  })
+  assert.deepEqual(await Promise.all([readVisibleImage('images/cache.png', () => true, true), readVisibleImage('images/cache.png', () => true, true)]), ['small', 'small'])
+  assert.equal(await readVisibleImage('images/cache.png', () => true, true), 'small')
+  assert.equal(await readVisibleImage('images/cache.png', () => true), 'original')
+  assert.deepEqual(variants, ['read_thumbnail', 'read_image'], 'Cards reuse thumbnails; detail independently reads the original')
   clearMocks(); delete globalThis.window; delete globalThis.isTauri
   console.log('PASS: live-store rendering, empty/error states, exact quantities, ingredient references, and edit validation.')
 } finally {

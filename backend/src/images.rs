@@ -95,3 +95,50 @@ pub fn read(root: &Path, reference: &str) -> Result<String> {
         STANDARD.encode(bytes)
     ))
 }
+
+// Disposable derived cache: originals remain the only backup/database references.
+pub fn thumbnail(root: &Path, reference: &str) -> Result<String> {
+    if !valid_reference(reference) {
+        return Err(invalid());
+    }
+    let hash = reference
+        .strip_prefix("images/")
+        .unwrap()
+        .split('.')
+        .next()
+        .unwrap();
+    let directory = root.join("thumbnails-v1");
+    let path = directory.join(format!("{hash}.jpg"));
+    let cached = fs::read(&path)
+        .ok()
+        .filter(|b| !b.is_empty() && b.len() <= MAX_IMAGE && b.starts_with(&[0xff, 0xd8]));
+    let bytes = if let Some(bytes) = cached {
+        bytes
+    } else {
+        let original = root.join(reference);
+        if fs::metadata(&original)?.len() > MAX_IMAGE as u64 {
+            return Err(invalid());
+        }
+        let mut reader = ImageReader::open(original)?.with_guessed_format()?;
+        let mut limits = Limits::default();
+        limits.max_image_width = Some(16384);
+        limits.max_image_height = Some(16384);
+        limits.max_alloc = Some(256 * 1024 * 1024);
+        reader.limits(limits);
+        let picture = reader
+            .decode()
+            .map_err(|_| invalid())?
+            .thumbnail(640, 426)
+            .to_rgb8();
+        let mut bytes = Vec::new();
+        image::codecs::jpeg::JpegEncoder::new_with_quality(&mut bytes, 82)
+            .encode_image(&picture)
+            .map_err(|_| invalid())?;
+        fs::create_dir_all(&directory)?;
+        let mut file = tempfile::NamedTempFile::new_in(&directory)?;
+        file.write_all(&bytes)?;
+        file.persist(&path).map_err(|e| Error::Io(e.error))?;
+        bytes
+    };
+    Ok(format!("data:image/jpeg;base64,{}", STANDARD.encode(bytes)))
+}

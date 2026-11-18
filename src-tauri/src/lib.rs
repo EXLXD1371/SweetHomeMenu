@@ -24,6 +24,7 @@ enum Request {
     MergeIngredients { preview: Box<MergePreview> },
     Summarize { ids: Vec<i64> },
     ReadImage { reference: String },
+    ReadThumbnail { reference: String },
 }
 
 #[derive(Debug, Serialize)]
@@ -81,6 +82,7 @@ fn dispatch(service: &mut MenuService, request: Request) -> Result<Value, Error>
         }
         Request::Summarize { ids } => json!(service.summarize(&ids)?),
         Request::ReadImage { reference } => json!(service.read_image(&reference)?),
+        Request::ReadThumbnail { reference } => json!(service.read_thumbnail(&reference)?),
     })
 }
 

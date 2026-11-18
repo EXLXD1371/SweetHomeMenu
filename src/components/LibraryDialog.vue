@@ -4,6 +4,7 @@ import { api, messageOf } from '../api'
 import { categoryRecords, ingredients, dishes, dishIngredients, reload } from '../menu-state'
 import { confirmAction } from '../confirmation'
 import type { Ingredient, IngredientInput, MergePreview } from '../models'
+import { useMenuImage } from '../use-menu-image'
 const emit = defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement | null>(null)
 const query = ref('')
@@ -85,7 +86,7 @@ async function chooseImage(e: Event) {
   if (file.size > 20 * 1024 * 1024) { error.value = '图片不能超过 20 MB。'; return }
   await run(async () => { draft.image = await new Promise<string>((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result)); r.onerror = () => reject(new Error('图片读取失败')); r.readAsDataURL(file) }) })
 }
-const imagePreview = computed(() => draft.image?.startsWith('data:') ? draft.image : ingredients.find(i => i.id === draft.id)?.image)
+const imagePreview = useMenuImage(() => draft.image)
 </script>
 <template>
 <dialog ref="dialog" class="app-dialog library-dialog" aria-labelledby="library-title" @cancel.prevent="close">
