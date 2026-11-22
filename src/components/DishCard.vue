@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { Dish } from '../models'
 import DishArt from './DishArt.vue'
 import DifficultyStars from './DifficultyStars.vue'
 import { useMenuImage } from '../use-menu-image'
 const props = defineProps<{ dish: Dish; selected: boolean; ingredientNames: string }>()
 defineEmits<{ toggle: [id: number]; detail: [id: number] }>()
+const showCookingInfo = computed(() => props.dish.category !== '水果')
 const imageFailed = ref(false)
 const imageTarget = ref<HTMLElement | null>(null)
 const imageUrl = useMenuImage(() => props.dish.imageRef ?? props.dish.image, imageTarget, true)
@@ -31,9 +32,9 @@ watch(imageUrl, () => { imageFailed.value = false })
       <span v-if="!dish.palette && !dish.image && !dish.imageRef" class="no-photo">暂无图片</span>
     </div>
     <div class="card-content">
-      <div class="card-title"><h3><button @click="$emit('detail', dish.id)">{{ dish.name }}</button></h3><span class="time">{{ dish.minutes ? `${dish.minutes} 分钟` : '耗时未填写' }}</span></div>
+      <div class="card-title"><h3><button @click="$emit('detail', dish.id)">{{ dish.name }}</button></h3><span v-if="showCookingInfo" class="time">{{ dish.minutes ? `${dish.minutes} 分钟` : '耗时未填写' }}</span></div>
       <p class="ingredients" :title="ingredientNames">{{ ingredientNames }}</p>
-      <div class="ratings">
+      <div v-if="showCookingInfo" class="ratings">
         <span>制作 <DifficultyStars :value="dish.cooking" label="制作难度" /></span>
         <span>备料 <DifficultyStars :value="dish.preparation" label="备料难度" /></span>
       </div>

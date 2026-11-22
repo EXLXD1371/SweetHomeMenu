@@ -67,6 +67,19 @@ try {
   for (const text of ['未分类', '暂无图片', '耗时未填写', '用量未指定', '这道菜没有可选食材']) assert.ok(missing.includes(text), text)
   const selected = await render(1, true)
   assert.ok(selected.includes('取消选择') && selected.includes('aria-pressed="true"'))
+  const { default: Card } = await server.ssrLoadModule('/src/components/DishCard.vue')
+  for (const category of ['水果', '荤菜', '素菜', '汤', '主食', null]) {
+    const dish = { ...state.dishes[0], category, minutes: 15 }
+    const card = await renderToString(createSSRApp(Card, { dish, selected: false, ingredientNames: '测试食材' }))
+    for (const label of ['15 分钟', '制作难度', '备料难度']) {
+      assert.equal(card.includes(label), category !== '水果')
+    }
+  }
+  const fruitDetail = await renderToString(createSSRApp(Detail, {
+    dish: { ...state.dishes[0], name: '水晶梨', category: '水果' }, selected: false, selectedCount: 0,
+  }))
+  for (const text of ['detail-image', '水果', '水晶梨', '熟悉的食材', '返回菜品', '修改', '加入这一餐']) assert.ok(fruitDetail.includes(text), text)
+  for (const text of ['预计耗时', '食材种类', '制作难度', '备料难度', '准备这些食材']) assert.ok(!fruitDetail.includes(text), text)
   const list = await renderToString(createSSRApp(App))
   assert.doesNotMatch(list, />未分类<\/button>/)
   assert.equal((list.match(/class="dish-card/g) || []).length, 8)
