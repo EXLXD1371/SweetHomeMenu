@@ -98,8 +98,17 @@ function closeDetail() {
   if (openedFromList) window.history.back()
   else window.location.hash = 'main'
 }
+const canScrollUp = ref(false)
+function updateScrollPosition() {
+  canScrollUp.value = window.scrollY > 0
+}
+function scrollToTop() {
+  window.scrollTo(0, 0)
+}
 let unlistenClose: (() => void) | undefined
 onMounted(async () => {
+  updateScrollPosition()
+  window.addEventListener('scroll', updateScrollPosition, { passive: true })
   window.addEventListener('hashchange', syncDetail)
   try { await reload() } catch { /* Visible connection error and retry entry. */ }
   await syncDetail()
@@ -112,7 +121,11 @@ onMounted(async () => {
     await getCurrentWindow().destroy()
   })
 })
-onUnmounted(() => { window.removeEventListener('hashchange', syncDetail); unlistenClose?.() })
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateScrollPosition)
+  window.removeEventListener('hashchange', syncDetail)
+  unlistenClose?.()
+})
 async function retryLoad() { try { await reload(); await syncDetail() } catch { /* Error stays visible. */ } }
 const query = ref('')
 const searchType = ref('name')
@@ -173,7 +186,9 @@ function reset() { query.value = ''; category.value = '全部'; cooking.value = 
       </div>
       </div>
     </main>
-    <footer v-if="ready && detailId === null" class="selection-bar"><div class="selection-inner"><div class="selection-summary"><span class="selection-icon" aria-hidden="true">♧</span><div><strong>已选 <b>{{ selected.length }}</b> 道菜</strong><small>{{ selected.length ? '已选菜品会在切换筛选时保留' : '慢慢挑，选几道喜欢的菜' }}</small></div></div><div class="selection-actions"><button class="text-button" :disabled="!selected.length" @click="selected = []; onlySelected = false">清空</button><button class="secondary" :aria-pressed="onlySelected" @click="onlySelected = !onlySelected">{{ onlySelected ? '查看全部' : '查看已选' }}</button><button class="primary" :disabled="!selected.length" @click="summaryOpen = true">食材清单<UiIcon name="next" /></button></div></div></footer>
+    <footer v-if="ready && detailId === null" class="selection-bar">
+      <button type="button" class="back-to-top" aria-label="回到顶部" title="回到顶部" :disabled="!canScrollUp" @click="scrollToTop"><UiIcon name="up" /></button>
+      <div class="selection-inner"><div class="selection-summary"><span class="selection-icon" aria-hidden="true">♧</span><div><strong>已选 <b>{{ selected.length }}</b> 道菜</strong><small>{{ selected.length ? '已选菜品会在切换筛选时保留' : '慢慢挑，选几道喜欢的菜' }}</small></div></div><div class="selection-actions"><button class="text-button" :disabled="!selected.length" @click="selected = []; onlySelected = false">清空</button><button class="secondary" :aria-pressed="onlySelected" @click="onlySelected = !onlySelected">{{ onlySelected ? '查看全部' : '查看已选' }}</button><button class="primary" :disabled="!selected.length" @click="summaryOpen = true">食材清单<UiIcon name="next" /></button></div></div></footer>
     <div v-if="notice" class="notice" role="status"><span>{{ notice }}</span><button class="icon-button" aria-label="关闭提示" @click="notice = ''"><UiIcon name="close" /></button></div>
   </div>
 </template>
