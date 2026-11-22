@@ -41,7 +41,7 @@ fn initialization_and_reopening_preserve_user_changes() {
     {
         let mut db = Database::open(&dir.0).unwrap();
         assert_eq!(db.status().unwrap().schema_version, SCHEMA_VERSION);
-        assert_eq!(count(&db, "categories"), 4);
+        assert_eq!(count(&db, "categories"), 5);
         assert_eq!(count(&db, "ingredients"), 20);
         assert_eq!(count(&db, "ingredient_aliases"), 4);
         assert_eq!(count(&db, "dishes"), 0);
@@ -57,7 +57,7 @@ fn initialization_and_reopening_preserve_user_changes() {
     }
     let db = Database::open(&dir.0).unwrap();
     assert_eq!(count(&db, "ingredients"), 19);
-    assert_eq!(count(&db, "categories"), 3);
+    assert_eq!(count(&db, "categories"), 4);
     assert_eq!(count(&db, "dishes"), 1);
     let name: String = db
         .connection
@@ -357,7 +357,7 @@ fn concurrent_initialization_seeds_once_and_enables_foreign_keys_on_each_connect
         handle.join().unwrap();
     }
     let db = Database::open(&dir.0).unwrap();
-    assert_eq!(count(&db, "categories"), 4);
+    assert_eq!(count(&db, "categories"), 5);
 }
 
 #[test]

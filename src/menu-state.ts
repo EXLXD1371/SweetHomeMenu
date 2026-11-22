@@ -9,6 +9,9 @@ export const categoryRecords = reactive<Category[]>([])
 export const loading = ref(true)
 export const loadError = ref('')
 export const ready = ref(false)
+export function isFruitCategory(id: number | null) {
+  return categoryRecords.some(category => category.id === id && category.name === '水果')
+}
 let generation = 0
 export function applySnapshot(data: Snapshot) {
   categoryRecords.splice(0, categoryRecords.length, ...data.categories)

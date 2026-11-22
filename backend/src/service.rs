@@ -193,7 +193,45 @@ pub(crate) fn snapshot(c: &Connection) -> Result<Snapshot> {
     })
 }
 
+fn fruit_ingredient(tx: &Connection, name: &str) -> Result<i64> {
+    if let Some(id) = tx
+        .query_row("SELECT id FROM ingredients WHERE name=?1", [name], |r| {
+            r.get(0)
+        })
+        .optional()?
+    {
+        return Ok(id);
+    }
+    if let Some(existing) = tx.query_row("SELECT i.name FROM ingredient_aliases a JOIN ingredients i ON i.id=a.ingredient_id WHERE a.name=?1", [name], |r| r.get::<_,String>(0)).optional()? {
+        return Err(business("name_conflict", format!("该名称是「{existing}」的别名，请使用食材的正式名称")));
+    }
+    tx.execute(
+        "INSERT INTO ingredients(name,unit) VALUES (?1,'个')",
+        [name],
+    )?;
+    Ok(tx.last_insert_rowid())
+}
+
 impl MenuService {
+    pub fn install_apple_example(&mut self) -> Result<()> {
+        let root = self.db.path().parent().unwrap().to_owned();
+        self.db.write(|tx| {
+            if tx.execute("DELETE FROM pending_examples WHERE name='苹果'", [])? == 0 {
+                return Ok(());
+            }
+            let existing: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dishes WHERE name='苹果' UNION ALL SELECT 1 FROM ingredient_aliases WHERE name='苹果')", [], |r| r.get(0))?;
+            if !existing {
+                let ingredient = fruit_ingredient(tx, "苹果")?;
+                let image = images::store_bytes(&root, include_bytes!("../../content/images/632.png"))?;
+                tx.execute("INSERT INTO dishes(name,image_ref,category_id) SELECT '苹果',?1,id FROM categories WHERE name='水果'", [image])?;
+                if tx.changes() == 1 {
+                    tx.execute("INSERT INTO dish_ingredients(dish_id,ingredient_id) VALUES (?1,?2)", params![tx.last_insert_rowid(), ingredient])?;
+                }
+            }
+            Ok(())
+        })
+    }
+
     pub fn open(directory: impl AsRef<Path>) -> Result<Self> {
         Ok(Self {
             db: Database::open(directory)?,
@@ -231,29 +269,34 @@ impl MenuService {
         {
             return Err(business("validation", "难度须为 1–5 星，耗时须为正整数"));
         }
-        if input.rows.is_empty() {
-            return Err(business("validation", "请至少添加一种食材"));
-        }
-        let mut used = BTreeSet::new();
-        let rows: Vec<_> = input
-            .rows
-            .iter()
-            .map(|row| {
-                if !used.insert(row.ingredient_id) {
-                    return Err(business("validation", "不能重复添加同一种食材"));
-                }
-                Ok((
-                    row.ingredient_id,
-                    quantity(row.quantity.as_deref())?,
-                    note(row.note.as_deref()),
-                    row.optional,
-                ))
-            })
-            .collect::<Result<_>>()?;
         let root = self.db.path().parent().unwrap().to_path_buf();
         self.db.write(|tx| {
             if let Some(id) = input.id { must_exist(tx, "dishes", id)?; }
             if let Some(id) = input.category_id { must_exist(tx, "categories", id)?; }
+            let fruit: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM categories WHERE id=?1 AND name='水果')", [input.category_id], |r| r.get(0))?;
+            let rows = if fruit {
+                vec![(fruit_ingredient(tx, &name)?, None, None, false)]
+            } else {
+                if input.rows.is_empty() {
+                    return Err(business("validation", "请至少添加一种食材"));
+                }
+                let mut used = BTreeSet::new();
+                input
+                    .rows
+                    .iter()
+                    .map(|row| {
+                        if !used.insert(row.ingredient_id) {
+                            return Err(business("validation", "不能重复添加同一种食材"));
+                        }
+                        Ok((
+                            row.ingredient_id,
+                            quantity(row.quantity.as_deref())?,
+                            note(row.note.as_deref()),
+                            row.optional,
+                        ))
+                    })
+                    .collect::<Result<Vec<_>>>()?
+            };
             for row in &rows { must_exist(tx, "ingredients", row.0)?; }
             let duplicate: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dishes WHERE name=?1 COLLATE NOCASE AND (?2 IS NULL OR id<>?2))", params![name, input.id], |r| r.get(0))?;
             if duplicate && !input.allow_duplicate { return Err(business("duplicate_dish", "已有同名菜品，仍然保存吗？")); }
@@ -290,6 +333,10 @@ impl MenuService {
             }
             if let Some(id) = id {
                 must_exist(tx, "categories", id)?;
+                if name == "水果" {
+                    let invalid: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dishes d JOIN dish_ingredients r ON r.dish_id=d.id JOIN ingredients i ON i.id=r.ingredient_id WHERE d.category_id=?1 AND i.name<>d.name)", [id], |r| r.get(0))?;
+                    if invalid { return Err(business("validation", "该分类含有其他食材，请先调整菜品再改名为水果")); }
+                }
                 tx.execute(
                     "UPDATE categories SET name=?1 WHERE id=?2",
                     params![name, id],
@@ -323,6 +370,8 @@ impl MenuService {
         self.db.write(|tx| {
             if let Some(id) = input.id {
                 must_exist(tx,"ingredients",id)?;
+                let conflicts: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dish_ingredients r JOIN dishes d ON d.id=r.dish_id JOIN categories c ON c.id=d.category_id WHERE r.ingredient_id=?1 AND c.name='水果' AND d.name<>?2 COLLATE NOCASE)", params![id,name], |r| r.get(0))?;
+                if conflicts { return Err(business("referenced", "请先在水果菜品中修改名称，再修改原食材")); }
                 let old: String = tx.query_row("SELECT unit FROM ingredients WHERE id=?1",[id],|r|r.get(0))?;
                 let used: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dish_ingredients WHERE ingredient_id=?1)",[id],|r|r.get(0))?;
                 if used && old != unit { return Err(business("referenced", "食材已被菜品引用，不能直接修改单位")); }
@@ -453,6 +502,23 @@ fn merge_preview(data: &Snapshot, source: i64, target: i64) -> Result<MergePrevi
         .filter(|r| r.ingredient_id == source.id)
         .map(|r| r.dish_id)
         .collect();
+    let fruit_id = data
+        .categories
+        .iter()
+        .find(|c| c.name == "水果")
+        .map(|c| c.id);
+    if fruit_id.is_some()
+        && data.dishes.iter().any(|d| {
+            affected.contains(&d.id)
+                && d.category_id == fruit_id
+                && !d.name.eq_ignore_ascii_case(&target.name)
+        })
+    {
+        return Err(business(
+            "referenced",
+            "水果菜品只能引用同名食材，不能合并到其他食材",
+        ));
+    }
     let before: Vec<_> = data
         .dish_ingredients
         .iter()

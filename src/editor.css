@@ -47,3 +47,10 @@
   .editor-footer > span { width: 100%; }
   .editor-footer button { flex: 1; }
 }
+
+.editor-details { display: flow-root; }
+.editor-reveal-enter-active { transition: opacity 160ms ease-out, transform 160ms ease-out; }
+.editor-reveal-enter-from { opacity: 0; transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) {
+  .editor-reveal-enter-active { transition: none; }
+}

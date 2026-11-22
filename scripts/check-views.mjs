@@ -14,12 +14,13 @@ try {
   const { default: Editor } = await server.ssrLoadModule('/src/components/DishEditor.vue')
   const state = await server.ssrLoadModule('/src/menu-state.ts')
   assert.equal(state.dishes.length, 0, 'No fixture fallback in the production store')
-  const categoryRecords = ['荤菜', '素菜', '汤', '主食'].map((name, index) => ({ id: index + 1, name }))
+  const categoryRecords = ['荤菜', '素菜', '汤', '主食', '水果'].map((name, index) => ({ id: index + 1, name }))
   state.applySnapshot({ categories: categoryRecords, ingredients, dishIngredients, dishes: dishes.map(d => ({ id: d.id, name: d.name, image: null, cooking: d.cooking, preparation: d.preparation, minutes: d.minutes, categoryId: categoryRecords.find(c => c.name === d.category)?.id ?? null })) })
   state.ready.value = true
   state.loading.value = false
-  const draft = { name: '测试菜', categoryId: null, minutes: '', image: null, palette: null, cooking: 2, preparation: 3, rows: [{ key: 0, ingredientId: 1, quantity: '1.500001', note: ' 中等大小 ', optional: true }] }
+  const draft = { name: '测试菜', categoryId: 1, minutes: '', image: null, palette: null, cooking: 2, preparation: 3, rows: [{ key: 0, ingredientId: 1, quantity: '1.500001', note: ' 中等大小 ', optional: true }] }
   const ids = ingredients.map(i => i.id)
+  assert.ok(validateEdit({ ...draft, categoryId: null }, ids))
   assert.equal(validateEdit(draft, ids), null)
   for (const invalid of ['0', '-1', '1.1234567', '1e3', '1000000000000.000001', 'abc']) {
     assert.ok(validateEdit({ ...draft, rows: [{ ...draft.rows[0], quantity: invalid }] }, ids), invalid)
@@ -34,8 +35,15 @@ try {
   assert.ok(validateEdit({ ...draft, rows: [draft.rows[0], { ...draft.rows[0], key: 1 }] }, ids))
   assert.ok(validateEdit({ ...draft, rows: [{ ...draft.rows[0], ingredientId: 999 }] }, ids))
   assert.deepEqual(toLinks(1, draft.rows), [{ dishId: 1, ingredientId: 1, quantity: '1.500001', note: '中等大小', optional: true }])
-  const editorHtml = await renderToString(createSSRApp(Editor, { dish: dishes[0], links: dishIngredients.filter(row => row.dishId === 1), busy: false, saveError: '' }))
+  const editorHtml = await renderToString(createSSRApp(Editor, { dish: state.dishes[0], links: dishIngredients.filter(row => row.dishId === 1), busy: false, saveError: '' }))
   for (const text of ['保存修改', '更换图片', '食材与用量', '备料难度（食材复杂度）', '取消']) assert.ok(editorHtml.includes(text), text)
+  const renderCategory = categoryId => renderToString(createSSRApp(Editor, { dish: { ...state.dishes[0], id: 0, categoryId }, links: [], busy: false, saveError: '' }))
+  const initial = await renderCategory(null)
+  assert.ok(initial.includes('请选择分类') && !initial.includes('未分类'))
+  assert.equal((initial.match(/<select\b/g) || []).length, 1)
+  assert.ok(!initial.includes('预计耗时') && !initial.includes('保存修改'))
+  const fruit = await renderCategory(5)
+  assert.ok(fruit.includes('预计耗时') && !fruit.includes('食材与用量'))
   for (const dish of dishes) {
     const rows = dishIngredients.filter(row => row.dishId === dish.id)
     assert.deepEqual(rows.map(row => row.ingredientId).sort(), [...dish.ingredientIds].sort())
@@ -60,6 +68,7 @@ try {
   const selected = await render(1, true)
   assert.ok(selected.includes('取消选择') && selected.includes('aria-pressed="true"'))
   const list = await renderToString(createSSRApp(App))
+  assert.doesNotMatch(list, />未分类<\/button>/)
   assert.equal((list.match(/class="dish-card/g) || []).length, 8)
   const originalCooking = dishes[0].cooking
   state.dishes[0].cooking = 4

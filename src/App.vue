@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import UiIcon from './components/UiIcon.vue'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { dishes, ingredients, dishIngredients, categoryRecords, reload, loading, ready, loadError } from './menu-state'
+import { dishes, ingredients, dishIngredients, categoryRecords, isFruitCategory, reload, loading, ready, loadError } from './menu-state'
 import { api, ApiError, messageOf } from './api'
 import { confirmation, confirmAction } from './confirmation'
 import type { Dish } from './models'
@@ -34,7 +34,7 @@ function startEdit(dish?: Dish) {
 }
 async function saveEdit(draft: DishEdit) {
   if (!editingDish.value || saving.value) return
-  const validation = validateEdit(draft, ingredients.map(i => i.id))
+  const validation = validateEdit(draft, ingredients.map(i => i.id), isFruitCategory(draft.categoryId))
   if (validation) { saveError.value = validation; return }
   saving.value = true; saveError.value = ''
   const creating = !editingDish.value.id
@@ -136,16 +136,16 @@ const preparation = ref(0)
 const selected = ref<number[]>([])
 const onlySelected = ref(false)
 const notice = ref('')
-const categories = computed(() => [{ key: '全部', name: '全部' }, ...categoryRecords.map(c => ({ key: String(c.id), name: c.name })), { key: '未分类', name: '未分类' }])
+const categories = computed(() => [{ key: '全部', name: '全部' }, ...categoryRecords.map(c => ({ key: String(c.id), name: c.name }))])
 watch(() => dishes.map(d => d.id), ids => { selected.value = selected.value.filter(id => ids.includes(id)) })
 watch(() => categoryRecords.map(c => String(c.id)), ids => {
-  if (category.value !== '全部' && category.value !== '未分类' && !ids.includes(category.value)) category.value = '全部'
+  if (category.value !== '全部' && !ids.includes(category.value)) category.value = '全部'
 })
 const selectedDishes = computed(() => dishes.filter(d => selected.value.includes(d.id)))
 const names = (ids: number[]) => ingredients.filter(i => ids.includes(i.id)).map(i => i.name).join(' · ')
 const visible = computed(() => dishes.filter(d => {
   if (onlySelected.value && !selected.value.includes(d.id)) return false
-  if (category.value !== '全部' && (d.categoryId === null ? '未分类' : String(d.categoryId)) !== category.value) return false
+  if (category.value !== '全部' && String(d.categoryId) !== category.value) return false
   if (cooking.value && d.cooking > cooking.value) return false
   if (preparation.value && d.preparation > preparation.value) return false
   const q = query.value.trim().toLocaleLowerCase()

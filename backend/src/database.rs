@@ -9,6 +9,7 @@ const APPLICATION_ID: i64 = 0x53484D4E; // SHMN; distinct from the historical Py
 const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/001_initial.sql"),
     include_str!("../migrations/002_seed.sql"),
+    include_str!("../migrations/003_fruit.sql"),
 ];
 pub const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 pub const DATABASE_FILENAME: &str = "menu.sqlite3";

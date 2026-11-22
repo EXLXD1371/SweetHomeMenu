@@ -204,7 +204,10 @@ pub fn run() {
             let directory = std::env::var_os("SWEETHOME_DATA_DIR")
                 .map(std::path::PathBuf::from)
                 .unwrap_or(directory);
-            match MenuService::open(directory) {
+            match MenuService::open(directory).and_then(|mut service| {
+                service.install_apple_example()?;
+                Ok(service)
+            }) {
                 Ok(service) => {
                     app.manage(AppState {
                         service: Arc::new(Mutex::new(service)),

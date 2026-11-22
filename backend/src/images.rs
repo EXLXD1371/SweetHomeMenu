@@ -41,6 +41,10 @@ pub fn store(root: &Path, value: Option<&str>) -> Result<Option<String>> {
         return Err(invalid());
     }
     let bytes = STANDARD.decode(payload).map_err(|_| invalid())?;
+    Ok(Some(store_bytes(root, &bytes)?))
+}
+
+pub fn store_bytes(root: &Path, bytes: &[u8]) -> Result<String> {
     if bytes.len() > MAX_IMAGE {
         return Err(invalid());
     }
@@ -76,7 +80,7 @@ pub fn store(root: &Path, value: Option<&str>) -> Result<Option<String>> {
         file.persist_noclobber(&path)
             .map_err(|e| Error::Io(e.error))?;
     }
-    Ok(Some(reference))
+    Ok(reference)
 }
 
 pub fn read(root: &Path, reference: &str) -> Result<String> {

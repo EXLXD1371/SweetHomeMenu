@@ -334,3 +334,55 @@ fn images_persist_share_references_and_cleanup_only_unreferenced_files() {
     invalid.image = Some("data:image/png;base64,YmFk".into());
     assert!(s.save_dish(invalid).is_err());
 }
+
+#[test]
+fn fruit_uses_its_own_ingredient_and_example_is_installed_once() {
+    let dir = Directory::new();
+    let mut service = MenuService::open(&dir.0).unwrap();
+    service.install_apple_example().unwrap();
+    let data = service.snapshot().unwrap();
+    let apple = &data.dishes[0];
+    assert_eq!(apple.name, "苹果");
+    assert!(service.read_image(apple.image.as_ref().unwrap()).is_ok());
+    let category = data.categories.iter().find(|c| c.name == "水果").unwrap();
+    assert_eq!(apple.category_id, Some(category.id));
+    let mut input = dish("梨", vec![row(1, None, None, false)]);
+    input.category_id = Some(category.id);
+    let pear = service.save_dish(input.clone()).unwrap();
+    let data = service.snapshot().unwrap();
+    let links: Vec<_> = data
+        .dish_ingredients
+        .iter()
+        .filter(|r| r.dish_id == pear)
+        .collect();
+    assert_eq!(links.len(), 1);
+    let ingredient = data
+        .ingredients
+        .iter()
+        .find(|i| i.id == links[0].ingredient_id)
+        .unwrap();
+    assert_eq!(ingredient.name, "梨");
+    assert!(service
+        .preview_merge(
+            ingredient.id,
+            data.dish_ingredients
+                .iter()
+                .find(|r| r.dish_id == apple.id)
+                .unwrap()
+                .ingredient_id
+        )
+        .is_err());
+    input.id = Some(pear);
+    input.name = "桃".into();
+    input.rows.clear();
+    service.save_dish(input).unwrap();
+    let data = service.snapshot().unwrap();
+    let peach = data.ingredients.iter().find(|i| i.name == "桃").unwrap();
+    assert!(data
+        .dish_ingredients
+        .iter()
+        .any(|r| r.dish_id == pear && r.ingredient_id == peach.id));
+    service.delete_dish(apple.id).unwrap();
+    service.install_apple_example().unwrap();
+    assert_eq!(service.snapshot().unwrap().dishes.len(), 1);
+}

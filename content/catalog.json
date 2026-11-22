@@ -1889,6 +1889,12 @@
       "unit": "克",
       "note": "大香芋，去皮后净生重；与按个计量的小芋头分开。",
       "aliases": []
+    },
+    {
+      "name": "苹果",
+      "unit": "个",
+      "note": null,
+      "aliases": []
     }
   ],
   "dishes": [
@@ -34274,6 +34280,22 @@
           "name": "食用油",
           "quantity": "8",
           "note": "两人份估算",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": 632,
+      "name": "苹果",
+      "category": "水果",
+      "minutes": null,
+      "cooking": 1,
+      "preparation": 1,
+      "rows": [
+        {
+          "name": "苹果",
+          "quantity": null,
+          "note": null,
           "optional": false
         }
       ]

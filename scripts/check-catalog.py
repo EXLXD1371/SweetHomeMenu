@@ -18,8 +18,9 @@ old_names = re.findall(r'^\| (\d+) \| ([^|]+) \|', review, re.M)
 expected = {int(idx): name.strip() for idx, name in old_names}
 expected.update({idx: name.strip() for idx, name in enumerate(new_names, 33)})
 assert len(expected) == 631
+expected[632] = "苹果"
 assert {d['id']: d['name'] for d in catalog['dishes']} == expected
-assert len(catalog['dishes']) == len({d['name'] for d in catalog['dishes']}) == 631
+assert len(catalog['dishes']) == len({d['name'] for d in catalog['dishes']}) == len(expected)
 ingredients = {i['name']: i for i in catalog['ingredients']}
 assert len(ingredients) == len(catalog['ingredients'])
 labels = [s.strip().casefold() for i in ingredients.values() for s in [i['name'], *i['aliases']]]
@@ -35,7 +36,7 @@ for dish in catalog['dishes']:
         if row['quantity'] is not None:
             assert re.fullmatch(r'\d+(?:\.\d{1,6})?', row['quantity'])
             assert 0 < Decimal(row['quantity']) <= 10**12
-        if dish['id'] > 32:
+        if 32 < dish['id'] <= 631:
             assert row['note'].startswith('两人份估算'), dish['name']
 missing = []
 total_bytes = 0
@@ -62,6 +63,6 @@ if args.refresh_status:
         row['image_ready'] = row['id'] not in missing
     path.write_text(json.dumps(status, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'PASS: {len(expected)} reviewed dishes, {len(ingredients)} ingredients, quantities and references.')
-print(f'Images: {631-len(missing)}/631; {len(missing)} pending; {total_bytes/1024**2:.1f} MiB.')
+print(f'Images: {len(expected)-len(missing)}/{len(expected)}; {len(missing)} pending; {total_bytes/1024**2:.1f} MiB.')
 if args.require_images and missing:
     raise SystemExit('Incomplete image set: ' + ', '.join(map(str, missing)))
