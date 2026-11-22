@@ -18,7 +18,15 @@ old_names = re.findall(r'^\| (\d+) \| ([^|]+) \|', review, re.M)
 expected = {int(idx): name.strip() for idx, name in old_names}
 expected.update({idx: name.strip() for idx, name in enumerate(new_names, 33)})
 assert len(expected) == 631
-expected[632] = "苹果"
+fruit_doc = (ROOT / 'docs/水果清单.md').read_text(encoding='utf-8')
+fruit_rows = [line for line in fruit_doc.splitlines() if line.startswith('| ')][2:]
+fruit_names = [name for line in fruit_rows for name in line.split('|')[2].strip().split('、')]
+assert len(set(fruit_names)) == len(fruit_names) == 32
+varieties = {"水晶梨": 662, "皇冠梨": 663, "秋月梨": 664}
+original_ids = iter([632, *range(634, 662)])
+for name in fruit_names:
+    idx = varieties[name] if name in varieties else next(original_ids)
+    expected[idx] = name
 assert {d['id']: d['name'] for d in catalog['dishes']} == expected
 assert len(catalog['dishes']) == len({d['name'] for d in catalog['dishes']}) == len(expected)
 ingredients = {i['name']: i for i in catalog['ingredients']}
@@ -30,6 +38,8 @@ for dish in catalog['dishes']:
     assert dish['rows'] and len(dish['rows']) == len({r['name'] for r in dish['rows']}), dish['name']
     assert 1 <= dish['cooking'] <= 5 and 1 <= dish['preparation'] <= 5
     assert dish['minutes'] is None or isinstance(dish['minutes'], int) and dish['minutes'] > 0
+    if dish['id'] >= 632:
+        assert dish['category'] == '水果' and [r['name'] for r in dish['rows']] == [dish['name']]
     for row in dish['rows']:
         assert set(row) == {'name', 'quantity', 'note', 'optional'}, (dish['name'], row)
         assert row['name'] in ingredients and isinstance(row['optional'], bool)

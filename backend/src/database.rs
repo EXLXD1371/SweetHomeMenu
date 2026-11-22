@@ -10,6 +10,8 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/001_initial.sql"),
     include_str!("../migrations/002_seed.sql"),
     include_str!("../migrations/003_fruit.sql"),
+    include_str!("../migrations/004_fruit_catalog.sql"),
+    include_str!("../migrations/005_pear_varieties.sql"),
 ];
 pub const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 pub const DATABASE_FILENAME: &str = "menu.sqlite3";

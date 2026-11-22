@@ -213,20 +213,33 @@ fn fruit_ingredient(tx: &Connection, name: &str) -> Result<i64> {
 }
 
 impl MenuService {
-    pub fn install_apple_example(&mut self) -> Result<()> {
+    pub fn install_fruit_catalog(&mut self) -> Result<()> {
         let root = self.db.path().parent().unwrap().to_owned();
+        let pending: bool = self.db.connection.query_row(
+            "SELECT EXISTS(SELECT 1 FROM pending_examples)",
+            [],
+            |r| r.get(0),
+        )?;
+        if !pending {
+            return Ok(());
+        }
         self.db.write(|tx| {
-            if tx.execute("DELETE FROM pending_examples WHERE name='苹果'", [])? == 0 {
-                return Ok(());
-            }
-            let existing: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dishes WHERE name='苹果' UNION ALL SELECT 1 FROM ingredient_aliases WHERE name='苹果')", [], |r| r.get(0))?;
-            if !existing {
-                let ingredient = fruit_ingredient(tx, "苹果")?;
-                let image = images::store_bytes(&root, include_bytes!("../../content/images/632.png"))?;
-                tx.execute("INSERT INTO dishes(name,image_ref,category_id) SELECT '苹果',?1,id FROM categories WHERE name='水果'", [image])?;
-                if tx.changes() == 1 {
-                    tx.execute("INSERT INTO dish_ingredients(dish_id,ingredient_id) VALUES (?1,?2)", params![tx.last_insert_rowid(), ingredient])?;
+            let category: Option<i64> = tx.query_row("SELECT id FROM categories WHERE name='水果'", [], |r| r.get(0)).optional()?;
+            for fruit in images::FRUIT_ART {
+                let name = fruit.name;
+                if tx.execute("DELETE FROM pending_examples WHERE name=?1", [name])? == 0 {
+                    continue;
                 }
+                let Some(category_id) = category else { continue };
+                let exists: bool = tx.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM dishes WHERE name=?1 UNION ALL SELECT 1 FROM ingredient_aliases WHERE name=?1)",
+                    [name], |r| r.get(0),
+                )?;
+                if exists { continue; }
+                let ingredient_id = fruit_ingredient(tx, name)?;
+                let image = images::store_bytes(&root, fruit.original)?;
+                tx.execute("INSERT INTO dishes(name,image_ref,category_id) VALUES (?1,?2,?3)", params![name,image,category_id])?;
+                tx.execute("INSERT INTO dish_ingredients(dish_id,ingredient_id) VALUES (?1,?2)", params![tx.last_insert_rowid(), ingredient_id])?;
             }
             Ok(())
         })

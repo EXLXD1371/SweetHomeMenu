@@ -339,14 +339,59 @@ fn images_persist_share_references_and_cleanup_only_unreferenced_files() {
 fn fruit_uses_its_own_ingredient_and_example_is_installed_once() {
     let dir = Directory::new();
     let mut service = MenuService::open(&dir.0).unwrap();
-    service.install_apple_example().unwrap();
+    service.install_fruit_catalog().unwrap();
     let data = service.snapshot().unwrap();
-    let apple = &data.dishes[0];
+    assert_eq!(data.dishes.len(), 32);
+    assert!(!data.dishes.iter().any(|dish| dish.name == "梨"));
+    for name in ["水晶梨", "皇冠梨", "秋月梨", "李子"] {
+        assert_eq!(
+            data.dishes.iter().filter(|dish| dish.name == name).count(),
+            1
+        );
+    }
+    for dish in &data.dishes {
+        let art = images::FRUIT_ART
+            .iter()
+            .find(|art| art.name == dish.name)
+            .unwrap();
+        let reference = dish.image.as_deref().unwrap();
+        assert_eq!(reference, art.reference);
+        assert_eq!(
+            service.read_thumbnail(reference).unwrap(),
+            format!(
+                "data:image/jpeg;base64,{}",
+                base64::engine::general_purpose::STANDARD.encode(art.thumbnail)
+            )
+        );
+        assert_eq!(
+            service.read_image(reference).unwrap(),
+            format!(
+                "data:image/png;base64,{}",
+                base64::engine::general_purpose::STANDARD.encode(art.original)
+            )
+        );
+        let jpeg = image::ImageReader::with_format(
+            std::io::Cursor::new(art.thumbnail),
+            image::ImageFormat::Jpeg,
+        );
+        assert_eq!(jpeg.into_dimensions().unwrap(), (1024, 682));
+        let links: Vec<_> = data
+            .dish_ingredients
+            .iter()
+            .filter(|r| r.dish_id == dish.id)
+            .collect();
+        assert_eq!(links.len(), 1);
+        assert!(data
+            .ingredients
+            .iter()
+            .any(|i| i.id == links[0].ingredient_id && i.name == dish.name));
+    }
+    let apple = data.dishes.iter().find(|d| d.name == "苹果").unwrap();
     assert_eq!(apple.name, "苹果");
     assert!(service.read_image(apple.image.as_ref().unwrap()).is_ok());
     let category = data.categories.iter().find(|c| c.name == "水果").unwrap();
     assert_eq!(apple.category_id, Some(category.id));
-    let mut input = dish("梨", vec![row(1, None, None, false)]);
+    let mut input = dish("雪梨", vec![row(1, None, None, false)]);
     input.category_id = Some(category.id);
     let pear = service.save_dish(input.clone()).unwrap();
     let data = service.snapshot().unwrap();
@@ -361,7 +406,7 @@ fn fruit_uses_its_own_ingredient_and_example_is_installed_once() {
         .iter()
         .find(|i| i.id == links[0].ingredient_id)
         .unwrap();
-    assert_eq!(ingredient.name, "梨");
+    assert_eq!(ingredient.name, "雪梨");
     assert!(service
         .preview_merge(
             ingredient.id,
@@ -373,16 +418,16 @@ fn fruit_uses_its_own_ingredient_and_example_is_installed_once() {
         )
         .is_err());
     input.id = Some(pear);
-    input.name = "桃".into();
+    input.name = "黄桃".into();
     input.rows.clear();
     service.save_dish(input).unwrap();
     let data = service.snapshot().unwrap();
-    let peach = data.ingredients.iter().find(|i| i.name == "桃").unwrap();
+    let peach = data.ingredients.iter().find(|i| i.name == "黄桃").unwrap();
     assert!(data
         .dish_ingredients
         .iter()
         .any(|r| r.dish_id == pear && r.ingredient_id == peach.id));
     service.delete_dish(apple.id).unwrap();
-    service.install_apple_example().unwrap();
-    assert_eq!(service.snapshot().unwrap().dishes.len(), 1);
+    service.install_fruit_catalog().unwrap();
+    assert_eq!(service.snapshot().unwrap().dishes.len(), 32);
 }

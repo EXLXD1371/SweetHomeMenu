@@ -8,6 +8,15 @@ use std::{
     path::Path,
 };
 
+pub(crate) struct FruitArt {
+    pub name: &'static str,
+    pub reference: &'static str,
+    pub original: &'static [u8],
+    pub thumbnail: &'static [u8],
+}
+
+pub(crate) const FRUIT_ART: &[FruitArt] = include!(concat!(env!("OUT_DIR"), "/fruit_art.rs"));
+
 pub const MAX_IMAGE: usize = 20 * 1024 * 1024;
 fn invalid() -> Error {
     Error::Business(
@@ -104,6 +113,12 @@ pub fn read(root: &Path, reference: &str) -> Result<String> {
 pub fn thumbnail(root: &Path, reference: &str) -> Result<String> {
     if !valid_reference(reference) {
         return Err(invalid());
+    }
+    if let Some(art) = FRUIT_ART.iter().find(|art| art.reference == reference) {
+        return Ok(format!(
+            "data:image/jpeg;base64,{}",
+            STANDARD.encode(art.thumbnail)
+        ));
     }
     let hash = reference
         .strip_prefix("images/")
