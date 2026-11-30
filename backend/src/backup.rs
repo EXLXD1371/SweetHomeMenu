@@ -39,6 +39,7 @@ pub struct BackupPreview {
     pub categories: usize,
     pub dish_groups: usize,
     pub ingredient_groups: usize,
+    pub meal_records: usize,
     pub images: usize,
 }
 pub struct PreparedBackup {
@@ -173,8 +174,23 @@ pub fn prepare(path: &Path) -> Result<PreparedBackup> {
             return Err(invalid("ID 超出有效整数范围"));
         }
     }
-    if manifest.data_version > 1 {
+    if manifest.data_version > 2 {
         return Err(invalid("此备份包含更新的数据结构，请升级应用"));
+    }
+    if manifest.data_version < 2 && raw["data"].get("mealRecords").is_some() {
+        return Err(invalid("用餐记录缺少数据版本 2 标记"));
+    }
+    if manifest.data_version == 2 && !raw["data"]["mealRecords"].is_array() {
+        return Err(invalid("缺少用餐记录数据"));
+    }
+    if raw["data"]["mealRecords"].as_array().is_some_and(|rows| {
+        rows.iter().any(|r| {
+            ["id", "date", "dishId", "name", "position"]
+                .iter()
+                .any(|field| r.get(*field).is_none())
+        })
+    }) {
+        return Err(invalid("用餐记录字段不完整"));
     }
     if manifest.data_version == 0 {
         if raw["data"].get("dishGroups").is_some()
@@ -267,6 +283,7 @@ pub fn prepare(path: &Path) -> Result<PreparedBackup> {
         categories: data.categories.len(),
         dish_groups: data.dish_groups.len(),
         ingredient_groups: data.ingredient_groups.len(),
+        meal_records: data.meal_records.len(),
         images: refs.len(),
     };
     Ok(PreparedBackup {
@@ -286,7 +303,7 @@ fn write_archive(data: &Snapshot, root: &Path, destination: &Path) -> Result<()>
     let bytes = serde_json::to_vec(&Manifest {
         format: "SweetHomeMenu".into(),
         version: 2,
-        data_version: 1,
+        data_version: 2,
         data: data.clone(),
     })
     .map_err(invalid)?;
@@ -330,7 +347,7 @@ fn write_archive(data: &Snapshot, root: &Path, destination: &Path) -> Result<()>
 }
 
 fn replace(tx: &Transaction<'_>, data: &Snapshot) -> Result<()> {
-    tx.execute_batch("DELETE FROM dishes; DELETE FROM ingredients; DELETE FROM categories; DELETE FROM dish_groups; DELETE FROM ingredient_groups; DELETE FROM pending_examples;")?;
+    tx.execute_batch("DELETE FROM meal_records; DELETE FROM dishes; DELETE FROM ingredients; DELETE FROM categories; DELETE FROM dish_groups; DELETE FROM ingredient_groups; DELETE FROM pending_examples;")?;
     for g in &data.dish_groups {
         tx.execute(
             "INSERT INTO dish_groups(id,name,position,fruit_default) VALUES (?1,?2,?3,?4)",
@@ -376,6 +393,12 @@ fn replace(tx: &Transaction<'_>, data: &Snapshot) -> Result<()> {
         tx.execute(
             "INSERT INTO dish_ingredients VALUES (?1,?2,?3,?4,?5)",
             params![r.dish_id, r.ingredient_id, amount, r.note, r.optional],
+        )?;
+    }
+    for r in &data.meal_records {
+        tx.execute(
+            "INSERT INTO meal_records(id,date,dish_id,name,position) VALUES (?1,?2,?3,?4,?5)",
+            params![r.id, r.date, r.dish_id, r.name, r.position],
         )?;
     }
     Ok(())

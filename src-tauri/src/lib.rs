@@ -3,6 +3,7 @@ use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
 use sweethome_core::backup::{self, BackupPreview, PreparedBackup};
 use sweethome_core::management::{Entity, ManagementPreview, Operation};
+use sweethome_core::records::{self, ExportFormat, MealEntry};
 use sweethome_core::{
     database::Error,
     service::{DishInput, IngredientInput, MenuService, MergePreview},
@@ -15,6 +16,15 @@ use tauri_plugin_dialog::DialogExt;
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 enum Request {
     Snapshot,
+    MealRecords {
+        start: String,
+        end: String,
+    },
+    MealDates,
+    SaveMealRecord {
+        date: String,
+        entries: Vec<MealEntry>,
+    },
     SaveDish {
         input: DishInput,
     },
@@ -102,6 +112,11 @@ fn unavailable() -> CommandError {
 fn dispatch(service: &mut MenuService, request: Request) -> Result<Value, Error> {
     Ok(match request {
         Request::Snapshot => json!(service.snapshot()?),
+        Request::MealRecords { start, end } => json!(service.meal_records(&start, &end)?),
+        Request::MealDates => json!(service.meal_dates()?),
+        Request::SaveMealRecord { date, entries } => {
+            json!(service.save_meal_record(&date, &entries)?)
+        }
         Request::SaveDish { input } => json!(service.save_dish(input)?),
         Request::DeleteDish { id } => {
             service.delete_dish(id)?;
@@ -159,6 +174,39 @@ async fn menu_request(
             let _ = service.cleanup_images();
         }
         result
+    })
+    .await
+    .map_err(|_| unavailable())?
+}
+
+#[tauri::command]
+async fn export_meal_records(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, AppState>,
+    start: String,
+    end: String,
+    format: ExportFormat,
+) -> Result<Option<String>, CommandError> {
+    let service = state.service.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        // Capture saved data before opening the dialog; release the service lock during selection.
+        let bytes = service
+            .lock()
+            .map_err(|_| unavailable())?
+            .meal_export(&start, &end, format)
+            .map_err(CommandError::from)?;
+        let Some(path) = app
+            .dialog()
+            .file()
+            .add_filter("用餐记录", &[format.extension()])
+            .set_file_name(format!("用餐记录_{start}_{end}.{}", format.extension()))
+            .blocking_save_file()
+        else {
+            return Ok(None);
+        };
+        let path = path.into_path().map_err(|_| unavailable())?;
+        records::write_export(&path, &bytes, format).map_err(CommandError::from)?;
+        Ok(Some(path.to_string_lossy().into_owned()))
     })
     .await
     .map_err(|_| unavailable())?
@@ -278,6 +326,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             menu_request,
+            export_meal_records,
             export_backup,
             inspect_backup,
             restore_backup,
@@ -368,7 +417,22 @@ mod tests {
         );
         let summary = call(json!({"action":"summarize","ids":[id.clone(),id.clone()]})).unwrap();
         assert!(summary["text"].as_str().unwrap().contains("0.123456 个"));
+        let recorded = call(json!({"action":"save_meal_record","date":"2026-11-30","entries":[{"id":null,"dishId":id}]})).unwrap();
+        assert_eq!(recorded[0]["name"], "IPC 菜品");
+        assert_eq!(
+            call(json!({"action":"meal_dates"})).unwrap(),
+            json!(["2026-11-30"])
+        );
+        assert_eq!(
+            call(json!({"action":"save_meal_record","date":"2026-02-29","entries":[]}))
+                .unwrap_err()["code"],
+            "validation"
+        );
         call(json!({"action":"delete_dish","id":id})).unwrap();
+        let history =
+            call(json!({"action":"meal_records","start":"2026-11-30","end":"2026-11-30"})).unwrap();
+        assert_eq!(history[0]["name"], "IPC 菜品");
+        assert!(history[0]["dishId"].is_null());
         assert!(call(json!({"action":"snapshot"})).unwrap()["dishes"]
             .as_array()
             .unwrap()

@@ -4,6 +4,8 @@
 
 ## Windows EXE 直接运行
 
+当前发布版本为 **0.1.4**：新增按日期记录用餐及 TXT／Markdown／CSV／XLSX 导出，更新压缩后的列表缩略图。版本说明见 [0.1.4 发布说明](docs/releases/0.1.4.md)。
+
 打包产物位于 `release/SweetHomeMenu.exe`，面向 Windows 11 x64。双击即可运行，前端资源和 SQLite 已内置，不需要 Node.js、Rust、源码或数据库服务器。运行依赖系统的 Microsoft Edge WebView2 Runtime；若系统缺失，请安装 [微软官方 WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。本次 EXE 未进行代码签名，不是安装程序。
 
 数据保存在 `%LOCALAPPDATA%/com.sweethomemenu.client/`，不会随 EXE 移动。换电脑时请先在应用中导出 `.shmenu` 完整备份，再在另一台电脑恢复。替换 EXE 升级前先退出应用，保留数据目录。
@@ -33,6 +35,7 @@ npm.cmd run desktop
 - 在菜品编辑中替换食材并重新填写用量；同单位合并先预览，再整体保存。
 - 从最新数据精确汇总必需／可选食材，保留未知用量及来源，预览并复制文字。
 - 图片校验、摘要命名、持久保存及未引用文件清理；缺图显示默认图。
+- 按日期记录吃过的菜，仅允许选择菜品库已有菜品，输入部分菜名即时匹配；按单日或日期范围导出 TXT、Markdown、CSV、XLSX。
 - 新版 `.shmenu` 格式 2 完整备份、校验预览、覆盖确认、自动恢复备份。不兼容历史 Python 原型。
 
 数据目录由 Tauri `app_local_data_dir()` 解析：Windows 为 `%LOCALAPPDATA%/com.sweethomemenu.client/`，包含 `menu.sqlite3`、`images/` 和 `recovery/`。卸载和设备损坏后的恢复依赖用户另外保存的完整备份。

@@ -68,6 +68,8 @@ pub struct Link {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Snapshot {
     #[serde(default)]
+    pub meal_records: Vec<crate::records::MealRecord>,
+    #[serde(default)]
     pub dish_groups: Vec<Group>,
     #[serde(default)]
     pub ingredient_groups: Vec<Group>,
@@ -214,6 +216,7 @@ pub(crate) fn snapshot(c: &Connection) -> Result<Snapshot> {
     let dishes = c.prepare("SELECT id,name,image_ref,cooking_difficulty,preparation_difficulty,estimated_minutes,category_id,fruit FROM dishes ORDER BY id DESC")?.query_map([], |r| Ok(Dish {id:r.get(0)?,name:r.get(1)?,image:r.get(2)?,cooking:r.get(3)?,preparation:r.get(4)?,minutes:r.get(5)?,category_id:r.get(6)?,fruit:r.get(7)?}))?.collect::<rusqlite::Result<_>>()?;
     let dish_ingredients = c.prepare("SELECT dish_id,ingredient_id,quantity_micros,note,optional FROM dish_ingredients ORDER BY dish_id,ingredient_id")?.query_map([], |r| Ok(Link {dish_id:r.get(0)?,ingredient_id:r.get(1)?,quantity:r.get::<_,Option<i64>>(2)?.map(|v| decimal(i128::from(v))),note:r.get(3)?,optional:r.get(4)?}))?.collect::<rusqlite::Result<_>>()?;
     Ok(Snapshot {
+        meal_records: crate::records::records(c, "0001-01-01", "9999-12-31")?,
         dish_groups: crate::management::groups(c, "dish_groups")?,
         ingredient_groups: crate::management::groups(c, "ingredient_groups")?,
         categories,

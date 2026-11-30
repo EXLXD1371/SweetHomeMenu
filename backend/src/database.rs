@@ -13,6 +13,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/004_fruit_catalog.sql"),
     include_str!("../migrations/005_pear_varieties.sql"),
     include_str!("../migrations/006_settings_groups.sql"),
+    include_str!("../migrations/007_meal_records.sql"),
 ];
 pub const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 pub const DATABASE_FILENAME: &str = "menu.sqlite3";
@@ -138,6 +139,9 @@ fn configure(connection: &Connection) -> Result<()> {
     connection.create_scalar_function("valid_label", 1, flags, |ctx| {
         let value = ctx.get::<String>(0)?;
         Ok(!value.is_empty() && value.trim() == value && !value.contains('\0'))
+    })?;
+    connection.create_scalar_function("valid_meal_date", 1, flags, |ctx| {
+        Ok(crate::records::valid_date(&ctx.get::<String>(0)?))
     })?;
     connection.create_scalar_function("valid_image_ref", 1, flags, |ctx| {
         let value = ctx.get::<String>(0)?;

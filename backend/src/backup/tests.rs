@@ -145,7 +145,7 @@ fn legacy_format_two_backups_upgrade_without_losing_links_and_extended_backups_a
     let mut extended = serde_json::to_value(Manifest {
         format: "SweetHomeMenu".into(),
         version: 2,
-        data_version: 1,
+        data_version: 2,
         data: prepared.data,
     })
     .unwrap();
@@ -155,10 +155,10 @@ fn legacy_format_two_backups_upgrade_without_losing_links_and_extended_backups_a
     write(&extended);
     assert!(prepare(&file).is_err());
     extended["data"]["categories"][0]["groupId"] = json!(1);
-    extended["dataVersion"] = json!(2);
+    extended["dataVersion"] = json!(3);
     write(&extended);
     assert!(prepare(&file).is_err());
-    extended["dataVersion"] = json!(1);
+    extended["dataVersion"] = json!(2);
     extended["data"]["dishes"][0]
         .as_object_mut()
         .unwrap()
@@ -170,6 +170,73 @@ fn legacy_format_two_backups_upgrade_without_losing_links_and_extended_backups_a
     assert!(prepare(&file).is_err());
 }
 #[test]
+fn record_backup_fields_dates_and_references_are_checked_and_older_data_is_supported() {
+    use serde_json::json;
+    let dir = tempfile::tempdir().unwrap();
+    let file = dir.path().join("history.shmenu");
+    let mut service = MenuService::open(dir.path().join("source")).unwrap();
+    let mut raw = json!({"format":"SweetHomeMenu", "version":2, "dataVersion":2, "data":service.snapshot().unwrap()});
+    let write = |raw: &serde_json::Value| {
+        let mut zip = ZipWriter::new(File::create(&file).unwrap());
+        zip.start_file("manifest.json", SimpleFileOptions::default())
+            .unwrap();
+        zip.write_all(&serde_json::to_vec(raw).unwrap()).unwrap();
+        zip.finish().unwrap();
+    };
+    raw["data"]["mealRecords"] =
+        json!([{"id":1,"date":"2026-11-30","dishId":null,"name":"历史菜名","position":0}]);
+    write(&raw);
+    let prepared = prepare(&file).unwrap();
+    assert_eq!(prepared.preview().meal_records, 1);
+    service
+        .restore_backup(&prepared, &prepared.preview.token)
+        .unwrap();
+    let before = service.snapshot().unwrap();
+    for (field, value) in [
+        ("date", json!("2026-02-29")),
+        ("dishId", json!(999)),
+        ("name", json!("")),
+        ("position", json!(-1)),
+        ("id", json!(9_007_199_254_740_992_i64)),
+    ] {
+        let mut bad = raw.clone();
+        bad["data"]["mealRecords"][0][field] = value;
+        write(&bad);
+        assert!(prepare(&file).is_err(), "{field}");
+    }
+    let mut missing = raw.clone();
+    missing["data"]["mealRecords"][0]
+        .as_object_mut()
+        .unwrap()
+        .remove("dishId");
+    write(&missing);
+    assert!(prepare(&file).is_err());
+    missing["data"]
+        .as_object_mut()
+        .unwrap()
+        .remove("mealRecords");
+    write(&missing);
+    assert!(prepare(&file).is_err());
+    assert_eq!(service.snapshot().unwrap(), before);
+    // Earlier format-2/dataVersion-1 archives had no records collection.
+    missing["dataVersion"] = json!(1);
+    write(&missing);
+    let legacy = prepare(&file).unwrap();
+    assert_eq!(legacy.preview().meal_records, 0);
+    let recovery = service
+        .restore_backup(&legacy, &legacy.preview.token)
+        .unwrap();
+    assert!(service.snapshot().unwrap().meal_records.is_empty());
+    assert_eq!(prepare(Path::new(&recovery)).unwrap().data, before);
+    raw["dataVersion"] = json!(1);
+    write(&raw);
+    assert!(
+        prepare(&file).is_err(),
+        "Records must not be silently accepted without the new data version"
+    );
+}
+
+#[test]
 fn invalid_backup_references_versions_paths_and_images_are_rejected_without_live_changes() {
     let dir = tempfile::tempdir().unwrap();
     let out = tempfile::tempdir().unwrap();
@@ -180,7 +247,7 @@ fn invalid_backup_references_versions_paths_and_images_are_rejected_without_live
     let mut m = Manifest {
         format: "SweetHomeMenu".into(),
         version: 2,
-        data_version: 1,
+        data_version: 2,
         data: before.clone(),
     };
     archive(&file, &m, &[]);

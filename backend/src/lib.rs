@@ -4,4 +4,5 @@ pub mod database;
 mod images;
 pub mod management;
 pub mod quantity;
+pub mod records;
 pub mod service;

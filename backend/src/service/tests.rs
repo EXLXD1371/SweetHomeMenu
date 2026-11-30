@@ -376,7 +376,7 @@ fn fruit_uses_its_own_ingredient_and_example_is_installed_once() {
             std::io::Cursor::new(art.thumbnail),
             image::ImageFormat::Jpeg,
         );
-        assert_eq!(jpeg.into_dimensions().unwrap(), (1024, 682));
+        assert_eq!(jpeg.into_dimensions().unwrap(), (640, 426));
         let links: Vec<_> = data
             .dish_ingredients
             .iter()

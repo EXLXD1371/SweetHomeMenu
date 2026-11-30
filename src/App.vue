@@ -11,6 +11,7 @@ import ConfirmDialog from './components/ConfirmDialog.vue'
 import SettingsDialog from './components/SettingsDialog.vue'
 import SummaryDialog from './components/SummaryDialog.vue'
 import BackupDialog from './components/BackupDialog.vue'
+import RecordsDialog from './components/RecordsDialog.vue'
 import { toLinks, validateEdit, type DishEdit } from './edit-draft'
 import DishCard from './components/DishCard.vue'
 import DishDetail from './components/DishDetail.vue'
@@ -22,6 +23,8 @@ const saveError = ref('')
 const libraryOpen = ref(false)
 const summaryOpen = ref(false)
 const backupOpen = ref(false)
+const recordsOpen = ref(false)
+const records = ref<InstanceType<typeof RecordsDialog> | null>(null)
 const backup = ref<InstanceType<typeof BackupDialog> | null>(null)
 function restored() { selected.value = []; detailId.value = null; window.location.hash = 'main' }
 const library = ref<InstanceType<typeof SettingsDialog> | null>(null)
@@ -114,11 +117,12 @@ onMounted(async () => {
   try { await reload() } catch { /* Visible connection error and retry entry. */ }
   await syncDetail()
   if (isTauri()) unlistenClose = await getCurrentWindow().onCloseRequested(async event => {
-    if (!editing.value && !libraryOpen.value && !backupOpen.value) return
+    if (!editing.value && !libraryOpen.value && !backupOpen.value && !recordsOpen.value) return
     event.preventDefault()
     if (editing.value && !await editor.value?.canLeave()) return
     if (libraryOpen.value && !await library.value?.canLeave()) return
     if (backupOpen.value && !backup.value?.canLeave()) return
+    if (recordsOpen.value && !await records.value?.canLeave()) return
     await getCurrentWindow().destroy()
   })
 })
@@ -171,6 +175,7 @@ function reset() { query.value = ''; category.value = '全部'; subcategory.valu
     <SettingsDialog v-if="libraryOpen" ref="library" @close="libraryOpen = false" />
     <SummaryDialog v-if="summaryOpen" :ids="selected" @close="summaryOpen = false" />
     <BackupDialog v-if="backupOpen" ref="backup" @close="backupOpen = false" @restored="restored" />
+    <RecordsDialog v-if="recordsOpen" ref="records" @close="recordsOpen = false" />
     <ConfirmDialog v-if="confirmation" />
     <main id="main" tabindex="-1">
       <section v-if="loading || loadError" class="connection-state" role="status"><h2>{{ loading ? '正在读取本地菜单…' : '无法读取菜单' }}</h2><p v-if="loadError">{{ loadError }}</p><button v-if="!loading" class="primary" @click="retryLoad">重试加载</button></section>
@@ -178,7 +183,7 @@ function reset() { query.value = ''; category.value = '全部'; subcategory.valu
       <DishDetail v-if="detailDish" :key="detailDish.id" :dish="detailDish" :selected="selected.includes(detailDish.id)" :selected-count="selected.length" @back="closeDetail" @toggle="toggle" @edit="startEdit(detailDish)" />
       <section v-else-if="detailId !== null" class="empty-state"><h1 id="detail-title" tabindex="-1">没有找到这道菜</h1><p>这道菜可能已不存在，请返回菜品列表查看。</p><button class="primary" @click="closeDetail">返回菜品</button></section>
       <div v-show="detailId === null">
-      <section class="intro"><div><p class="eyebrow">OUR FAMILY COOKBOOK</p><h1>今天，想吃点什么？</h1><p class="subtitle">收藏家的味道，搭配一餐小美好。</p></div><div class="intro-actions"><button class="secondary" @click="backupOpen = true">备份与恢复</button><button class="secondary" @click="libraryOpen = true">设置</button><button class="primary add-button" @click="startEdit()"><UiIcon name="plus" />新增菜品</button></div></section>
+      <section class="intro"><div><p class="eyebrow">OUR FAMILY COOKBOOK</p><h1>今天，想吃点什么？</h1><p class="subtitle">收藏家的味道，搭配一餐小美好。</p></div><div class="intro-actions"><button class="secondary" @click="recordsOpen = true">记录</button><button class="secondary" @click="backupOpen = true">备份与恢复</button><button class="secondary" @click="libraryOpen = true">设置</button><button class="primary add-button" @click="startEdit()"><UiIcon name="plus" />新增菜品</button></div></section>
       <section class="filter-panel" aria-label="搜索和筛选菜品">
         <div class="search-row"><div class="search-box"><span aria-hidden="true" class="search-symbol">⌕</span><select v-model="searchType" aria-label="搜索方式"><option value="name">菜名</option><option value="ingredient">食材</option></select><input v-model="query" :placeholder="searchType === 'name' ? '找一道想吃的菜…' : '输入食材或别名，多种食材用逗号分隔'" :aria-label="searchType === 'name' ? '搜索菜名' : '搜索食材'" /><button v-if="query" class="clear-search icon-button" aria-label="清空搜索" @click="query = ''"><UiIcon name="close" /></button></div><div class="difficulty"><label>制作<select v-model.number="cooking"><option :value="0">不限难度</option><option v-for="n in 5" :key="n" :value="n">{{ n }} 星及以下</option></select></label><label>备料<select v-model.number="preparation"><option :value="0">不限难度</option><option v-for="n in 5" :key="n" :value="n">{{ n }} 星及以下</option></select></label></div></div>
         <div v-if="searchType === 'ingredient'" class="match-options"><span>多食材匹配</span><label><input v-model="matchMode" type="radio" value="all" /> 包含全部</label><label><input v-model="matchMode" type="radio" value="any" /> 包含任意一种</label></div>

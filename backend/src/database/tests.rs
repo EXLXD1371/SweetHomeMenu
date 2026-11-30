@@ -332,6 +332,48 @@ fn groups_migration_preserves_existing_ids_quantities_images_and_custom_categori
 }
 
 #[test]
+fn meal_records_migration_preserves_version_six_catalog_and_enforces_constraints() {
+    let dir = Directory::new();
+    fs::create_dir_all(&dir.0).unwrap();
+    let mut c = Connection::open(dir.0.join(DATABASE_FILENAME)).unwrap();
+    configure(&c).unwrap();
+    migrate(&mut c, &MIGRATIONS[..6]).unwrap();
+    c.execute_batch("INSERT INTO dishes(id,name,image_ref,category_id) VALUES (99,'旧菜','images/dish.png',1); INSERT INTO dish_ingredients VALUES (99,1,123456,'适量',1);").unwrap();
+    drop(c);
+    let mut db = Database::open(&dir.0).unwrap();
+    let data = crate::service::snapshot(&db.connection).unwrap();
+    assert_eq!(data.dishes[0].id, 99);
+    assert_eq!(data.dishes[0].image.as_deref(), Some("images/dish.png"));
+    assert_eq!(
+        data.dish_ingredients[0].quantity.as_deref(),
+        Some("0.123456")
+    );
+    assert!(data.meal_records.is_empty());
+    for sql in [
+        "INSERT INTO meal_records(date,dish_id,name,position) VALUES ('2026-02-29',99,'旧菜',0)",
+        "INSERT INTO meal_records(date,dish_id,name,position) VALUES ('2026-11-30',100,'不存在',0)",
+        "INSERT INTO meal_records(date,dish_id,name,position) VALUES ('2026-11-30',99,'',0)",
+    ] {
+        assert!(db
+            .write(|tx| {
+                tx.execute_batch(sql)?;
+                Ok(())
+            })
+            .is_err());
+    }
+    db.write(|tx| { tx.execute_batch("INSERT INTO meal_records(date,dish_id,name,position) VALUES ('2026-11-30',99,'旧菜',0)")?; Ok(()) }).unwrap();
+    assert!(db.write(|tx| { tx.execute_batch("INSERT INTO meal_records(date,dish_id,name,position) VALUES ('2026-11-30',99,'旧菜',1)")?; Ok(()) }).is_err());
+    drop(db);
+    assert_eq!(
+        crate::service::snapshot(&Database::open(&dir.0).unwrap().connection)
+            .unwrap()
+            .meal_records
+            .len(),
+        1
+    );
+}
+
+#[test]
 fn refuses_newer_or_foreign_database_without_overwriting_it() {
     let dir = Directory::new();
     let db = Database::open(&dir.0).unwrap();

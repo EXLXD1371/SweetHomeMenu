@@ -15,7 +15,7 @@
 
 ## 导入
 
-水果卡片按原图摘要读取随应用打包的 1024 × 682 JPEG，详情和编辑使用高清 PNG。其他菜品目录也使用缩略图。已压缩的 `images-s/<ID>~1.jpg` 可用 `python scripts/install-thumbnails.py DATA_DIR` 安装到应用缓存（需要 Pillow）；脚本按原图 SHA-256 匹配实际引用，保留数据库和原图。未预装缓存的图片由应用首次读取时自动生成。缓存不进入备份，恢复后可以重建。
+水果卡片按原图摘要读取随应用打包的 640 × 426 渐进式 JPEG，详情和编辑使用高清 PNG。其他菜品目录也使用缩略图。`images-s/<ID>~1.jpg` 使用质量参数 82、优化编码和 4:2:0 色度采样，可用 `python scripts/install-thumbnails.py DATA_DIR` 安装到应用缓存（需要 Pillow）；脚本按原图 SHA-256 匹配实际引用，保留数据库和原图。未预装缓存的图片由应用首次读取时自动生成。缓存不进入备份，恢复后可以重建。
 
 ```powershell
 cargo build -p sweethome-core --example import_catalog --locked

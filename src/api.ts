@@ -1,5 +1,5 @@
 import { invoke, isTauri } from '@tauri-apps/api/core'
-import type { DishInput, IngredientInput, MergePreview, Snapshot, Entity, ManagementOperation, ManagementPreview } from './models'
+import type { DishInput, IngredientInput, MergePreview, Snapshot, Entity, ManagementOperation, ManagementPreview, MealRecord, MealEntry, RecordExportFormat } from './models'
 export class ApiError extends Error {
   constructor(public code: string, message: string) { super(message) }
 }
@@ -14,6 +14,13 @@ export async function request<T>(action: string, args: object = {}): Promise<T> 
 }
 export const api = {
   snapshot: () => request<Snapshot>('snapshot'),
+  mealRecords: (start: string, end: string) => request<MealRecord[]>('meal_records', { start, end }),
+  mealDates: () => request<string[]>('meal_dates'),
+  saveMealRecord: (date: string, entries: MealEntry[]) => request<MealRecord[]>('save_meal_record', { date, entries }),
+  exportMealRecords: async (start: string, end: string, format: RecordExportFormat) => {
+    try { return await invoke<string | null>('export_meal_records', { start, end, format }) }
+    catch (error) { const e = error as { code?: string; message?: string }; throw new ApiError(e?.code || 'export', e?.message || String(error)) }
+  },
   saveGroup: (entity: Entity, id: number | null, name: string) => request<number>('save_group', { entity, id, name }),
   saveSubcategory: (id: number | null, name: string, groupId: number) => request<number>('save_subcategory', { id, name, groupId }),
   previewManagement: (operation: ManagementOperation) => request<ManagementPreview>('preview_management', { operation }),
