@@ -1,5 +1,5 @@
 import { invoke, isTauri } from '@tauri-apps/api/core'
-import type { DishInput, IngredientInput, MergePreview, Snapshot } from './models'
+import type { DishInput, IngredientInput, MergePreview, Snapshot, Entity, ManagementOperation, ManagementPreview } from './models'
 export class ApiError extends Error {
   constructor(public code: string, message: string) { super(message) }
 }
@@ -14,6 +14,10 @@ export async function request<T>(action: string, args: object = {}): Promise<T> 
 }
 export const api = {
   snapshot: () => request<Snapshot>('snapshot'),
+  saveGroup: (entity: Entity, id: number | null, name: string) => request<number>('save_group', { entity, id, name }),
+  saveSubcategory: (id: number | null, name: string, groupId: number) => request<number>('save_subcategory', { id, name, groupId }),
+  previewManagement: (operation: ManagementOperation) => request<ManagementPreview>('preview_management', { operation }),
+  executeManagement: (preview: ManagementPreview) => request<void>('execute_management', { preview }),
   saveDish: (input: DishInput) => request<number>('save_dish', { input }),
   deleteDish: (id: number) => request<void>('delete_dish', { id }),
   saveIngredient: (input: IngredientInput) => request<number>('save_ingredient', { input }),

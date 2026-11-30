@@ -12,6 +12,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/003_fruit.sql"),
     include_str!("../migrations/004_fruit_catalog.sql"),
     include_str!("../migrations/005_pear_varieties.sql"),
+    include_str!("../migrations/006_settings_groups.sql"),
 ];
 pub const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 pub const DATABASE_FILENAME: &str = "menu.sqlite3";
@@ -188,7 +189,7 @@ fn migrate(connection: &mut Connection, migrations: &[&str]) -> Result<()> {
     Ok(())
 }
 
-fn validate_dishes(connection: &Connection) -> Result<()> {
+pub(crate) fn validate_dishes(connection: &Connection) -> Result<()> {
     let mut statement = connection.prepare(
         "SELECT id FROM dishes WHERE NOT EXISTS
          (SELECT 1 FROM dish_ingredients WHERE dish_id = dishes.id) LIMIT 1",
@@ -196,6 +197,20 @@ fn validate_dishes(connection: &Connection) -> Result<()> {
     let mut rows = statement.query([])?;
     if let Some(row) = rows.next()? {
         return Err(Error::DishWithoutIngredients(row.get(0)?));
+    }
+    let has_fruit: bool = connection.query_row(
+        "SELECT EXISTS(SELECT 1 FROM pragma_table_info('dishes') WHERE name='fruit')",
+        [],
+        |r| r.get(0),
+    )?;
+    if has_fruit {
+        let invalid: bool = connection.query_row("SELECT EXISTS(SELECT 1 FROM dishes d WHERE d.fruit=1 AND ((SELECT COUNT(*) FROM dish_ingredients WHERE dish_id=d.id)<>1 OR EXISTS(SELECT 1 FROM dish_ingredients r JOIN ingredients i ON i.id=r.ingredient_id WHERE r.dish_id=d.id AND i.name<>d.name COLLATE NOCASE)))", [], |r| r.get(0))?;
+        if invalid {
+            return Err(Error::Business(
+                "validation",
+                "水果条目必须仅关联同名食材，请在条目编辑中调整".into(),
+            ));
+        }
     }
     Ok(())
 }

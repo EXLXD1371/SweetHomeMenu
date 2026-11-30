@@ -11,6 +11,7 @@ use sweethome_core::{
 
 fn preserve_dish(dish: &Dish, snapshot: &Snapshot) -> DishInput {
     DishInput {
+        fruit: Some(dish.fruit),
         id: Some(dish.id),
         name: dish.name.clone(),
         image: dish.image.clone(),
@@ -205,6 +206,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .any(|i| i.name == spec.name || i.aliases.contains(&spec.name))
         {
             service.save_ingredient(IngredientInput {
+                group_id: None,
                 id: None,
                 name: spec.name.clone(),
                 unit: spec.unit.clone(),
@@ -260,11 +262,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             continue;
         }
         let category_id = if let Some(name) = &dish.category {
+            let snapshot = service.snapshot()?;
+            let parent = if let Some(group) = snapshot.dish_groups.iter().find(|g| &g.name == name)
+            {
+                group.id
+            } else {
+                service.save_group(sweethome_core::management::Entity::DishGroup, None, name)?
+            };
+            let child_name = if name == "水果" {
+                "水果"
+            } else {
+                "未细分"
+            };
             Some(
-                if let Some(category) = categories.iter().find(|c| &c.name == name) {
-                    category.id
+                if let Some(child) = categories
+                    .iter()
+                    .find(|c| c.group_id == parent && c.name == child_name)
+                {
+                    child.id
                 } else {
-                    let id = service.save_category(None, name)?;
+                    let id = service.save_subcategory(None, child_name, parent)?;
                     categories = service.snapshot()?.categories;
                     id
                 },
@@ -287,6 +304,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             })
             .collect();
         service.save_dish(DishInput {
+            fruit: None,
             id: None,
             name: dish.name.clone(),
             image: image_path.as_deref().map(read_picture).transpose()?,

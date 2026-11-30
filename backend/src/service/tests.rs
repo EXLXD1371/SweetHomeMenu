@@ -31,6 +31,7 @@ fn row(id: i64, amount: Option<&str>, note: Option<&str>, optional: bool) -> Row
 }
 fn dish(name: &str, rows: Vec<RowInput>) -> DishInput {
     DishInput {
+        fruit: None,
         id: None,
         name: name.into(),
         image: None,
@@ -44,6 +45,7 @@ fn dish(name: &str, rows: Vec<RowInput>) -> DishInput {
 }
 fn ingredient(name: &str, unit: &str) -> IngredientInput {
     IngredientInput {
+        group_id: None,
         id: None,
         name: name.into(),
         unit: unit.into(),

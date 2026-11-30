@@ -1,7 +1,7 @@
 import type { DishIngredient } from './models'
 
 export interface EditRow { key: number; ingredientId: number; quantity: string; note: string; optional: boolean }
-export interface DishEdit { name: string; categoryId: number | null; minutes: string; image: string | null; palette: string[] | null; cooking: number; preparation: number; rows: EditRow[] }
+export interface DishEdit { name: string; categoryId: number | null; fruit: boolean; minutes: string; image: string | null; palette: string[] | null; cooking: number; preparation: number; rows: EditRow[] }
 
 export function validateEdit(draft: DishEdit, ingredientIds: number[], fruit = false): string | null {
   if (draft.categoryId === null) return '请选择分类。'

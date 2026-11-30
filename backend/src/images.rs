@@ -57,7 +57,7 @@ pub fn store_bytes(root: &Path, bytes: &[u8]) -> Result<String> {
     if bytes.len() > MAX_IMAGE {
         return Err(invalid());
     }
-    let format = image::guess_format(&bytes).map_err(|_| invalid())?;
+    let format = image::guess_format(bytes).map_err(|_| invalid())?;
     let ext = match format {
         ImageFormat::Png => "png",
         ImageFormat::Jpeg => "jpg",
@@ -66,14 +66,14 @@ pub fn store_bytes(root: &Path, bytes: &[u8]) -> Result<String> {
         ImageFormat::WebP => "webp",
         _ => return Err(invalid()),
     };
-    let mut reader = ImageReader::with_format(Cursor::new(&bytes), format);
+    let mut reader = ImageReader::with_format(Cursor::new(bytes), format);
     let mut limits = Limits::default();
     limits.max_image_width = Some(16384);
     limits.max_image_height = Some(16384);
     limits.max_alloc = Some(256 * 1024 * 1024);
     reader.limits(limits);
     reader.decode().map_err(|_| invalid())?;
-    let hash = format!("{:x}", Sha256::digest(&bytes));
+    let hash = format!("{:x}", Sha256::digest(bytes));
     let reference = format!("images/{hash}.{ext}");
     let path = root.join(&reference);
     if path.exists() {
@@ -84,7 +84,7 @@ pub fn store_bytes(root: &Path, bytes: &[u8]) -> Result<String> {
         // Publish the digest filename only after the entire image is durable.
         // A failed/interrupted write cannot leave a partial file at that name.
         let mut file = tempfile::NamedTempFile::new_in(root.join("images"))?;
-        file.write_all(&bytes)?;
+        file.write_all(bytes)?;
         file.as_file().sync_all()?;
         file.persist_noclobber(&path)
             .map_err(|e| Error::Io(e.error))?;

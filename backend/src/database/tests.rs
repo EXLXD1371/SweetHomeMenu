@@ -41,7 +41,8 @@ fn initialization_and_reopening_preserve_user_changes() {
     {
         let mut db = Database::open(&dir.0).unwrap();
         assert_eq!(db.status().unwrap().schema_version, SCHEMA_VERSION);
-        assert_eq!(count(&db, "categories"), 5);
+        assert_eq!(count(&db, "categories"), 21);
+        assert_eq!(count(&db, "dish_groups"), 5);
         assert_eq!(count(&db, "ingredients"), 20);
         assert_eq!(count(&db, "ingredient_aliases"), 4);
         assert_eq!(count(&db, "dishes"), 0);
@@ -50,14 +51,14 @@ fn initialization_and_reopening_preserve_user_changes() {
         db.write(|tx| {
             tx.execute("UPDATE ingredients SET name = '小番茄' WHERE id = 1", [])?;
             tx.execute("DELETE FROM ingredients WHERE name = '面粉'", [])?;
-            tx.execute("DELETE FROM categories WHERE name = '汤'", [])?;
+            tx.execute("DELETE FROM categories WHERE id = 3", [])?;
             Ok(())
         })
         .unwrap();
     }
     let db = Database::open(&dir.0).unwrap();
     assert_eq!(count(&db, "ingredients"), 19);
-    assert_eq!(count(&db, "categories"), 4);
+    assert_eq!(count(&db, "categories"), 20);
     assert_eq!(count(&db, "dishes"), 1);
     let name: String = db
         .connection
@@ -282,6 +283,55 @@ fn migration_upgrades_existing_data_and_rolls_back_failures() {
 }
 
 #[test]
+fn groups_migration_preserves_existing_ids_quantities_images_and_custom_categories() {
+    let dir = Directory::new();
+    fs::create_dir_all(&dir.0).unwrap();
+    let mut c = Connection::open(dir.0.join(DATABASE_FILENAME)).unwrap();
+    configure(&c).unwrap();
+    migrate(&mut c, &MIGRATIONS[..5]).unwrap();
+    c.execute_batch("INSERT INTO categories(id,name) VALUES (99,'自定义大组'); INSERT INTO ingredients(id,name,unit,image_ref) VALUES (99,'特殊水果','盒','images/fruit.png'); INSERT INTO dishes(id,name,image_ref,category_id) VALUES (99,'旧菜','images/dish.png',99),(100,'特殊水果',NULL,5); INSERT INTO dish_ingredients VALUES (99,1,123456,'适量',1),(100,99,2000000,'两盒',0);").unwrap();
+    drop(c);
+    let mut db = Database::open(&dir.0).unwrap();
+    let data = crate::service::snapshot(&db.connection).unwrap();
+    assert!(data
+        .dish_groups
+        .iter()
+        .any(|g| g.id == 99 && g.name == "自定义大组"));
+    assert!(data
+        .categories
+        .iter()
+        .any(|g| g.id == 99 && g.group_id == 99 && g.name == "未细分"));
+    assert!(data
+        .dishes
+        .iter()
+        .any(|d| d.id == 99 && d.image.as_deref() == Some("images/dish.png") && !d.fruit));
+    assert!(data.dishes.iter().any(|d| d.id == 100 && d.fruit));
+    assert!(data
+        .dish_ingredients
+        .iter()
+        .any(|r| r.dish_id == 99 && r.quantity.as_deref() == Some("0.123456") && r.optional));
+    assert!(data
+        .dish_ingredients
+        .iter()
+        .any(|r| r.dish_id == 100 && r.quantity.as_deref() == Some("2")));
+    assert!(data
+        .ingredients
+        .iter()
+        .any(|i| i.id == 99 && i.unit == "盒" && i.group_id.is_none()));
+    assert!(db
+        .write(|tx| {
+            tx.execute("UPDATE ingredients SET unit='克' WHERE id=99", [])?;
+            Ok(())
+        })
+        .is_err());
+    drop(db);
+    assert_eq!(
+        data,
+        crate::service::snapshot(&Database::open(&dir.0).unwrap().connection).unwrap()
+    );
+}
+
+#[test]
 fn refuses_newer_or_foreign_database_without_overwriting_it() {
     let dir = Directory::new();
     let db = Database::open(&dir.0).unwrap();
@@ -357,7 +407,7 @@ fn concurrent_initialization_seeds_once_and_enables_foreign_keys_on_each_connect
         handle.join().unwrap();
     }
     let db = Database::open(&dir.0).unwrap();
-    assert_eq!(count(&db, "categories"), 5);
+    assert_eq!(count(&db, "categories"), 21);
 }
 
 #[test]

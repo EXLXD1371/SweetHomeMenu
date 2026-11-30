@@ -6,7 +6,7 @@ import DifficultyStars from './DifficultyStars.vue'
 import { useMenuImage } from '../use-menu-image'
 const props = defineProps<{ dish: Dish; selected: boolean; ingredientNames: string }>()
 defineEmits<{ toggle: [id: number]; detail: [id: number] }>()
-const showCookingInfo = computed(() => props.dish.category !== '水果')
+const showCookingInfo = computed(() => !props.dish.fruit)
 const imageFailed = ref(false)
 const imageTarget = ref<HTMLElement | null>(null)
 const imageUrl = useMenuImage(() => props.dish.imageRef ?? props.dish.image, imageTarget, true)

@@ -16,10 +16,25 @@ use std::{
 pub struct Category {
     pub id: i64,
     pub name: String,
+    #[serde(default)]
+    pub group_id: i64,
+    #[serde(default)]
+    pub position: i64,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Group {
+    pub id: i64,
+    pub name: String,
+    pub position: i64,
+    #[serde(default)]
+    pub fruit_default: bool,
 }
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Ingredient {
+    #[serde(default)]
+    pub group_id: Option<i64>,
     pub id: i64,
     pub name: String,
     pub unit: String,
@@ -30,6 +45,8 @@ pub struct Ingredient {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Dish {
+    #[serde(default)]
+    pub fruit: bool,
     pub id: i64,
     pub name: String,
     pub image: Option<String>,
@@ -50,6 +67,10 @@ pub struct Link {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Snapshot {
+    #[serde(default)]
+    pub dish_groups: Vec<Group>,
+    #[serde(default)]
+    pub ingredient_groups: Vec<Group>,
     pub categories: Vec<Category>,
     pub ingredients: Vec<Ingredient>,
     pub dishes: Vec<Dish>,
@@ -58,6 +79,8 @@ pub struct Snapshot {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct DishInput {
+    #[serde(default)]
+    pub fruit: Option<bool>,
     pub id: Option<i64>,
     pub name: String,
     pub image: Option<String>,
@@ -80,6 +103,8 @@ pub struct RowInput {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct IngredientInput {
+    #[serde(default)]
+    pub group_id: Option<i64>,
     pub id: Option<i64>,
     pub name: String,
     pub unit: String,
@@ -109,7 +134,7 @@ pub struct MenuService {
 pub(crate) fn business(code: &'static str, message: impl Into<String>) -> Error {
     Error::Business(code, message.into())
 }
-fn label(value: &str, field: &str) -> Result<String> {
+pub(crate) fn label(value: &str, field: &str) -> Result<String> {
     let value = value.trim();
     if value.is_empty() || value.contains('\0') {
         return Err(business("validation", format!("{field}不能为空")));
@@ -141,7 +166,7 @@ fn decimal(value: i128) -> String {
         format!("{whole}.{}", format!("{fraction:06}").trim_end_matches('0'))
     }
 }
-fn must_exist(c: &Connection, table: &str, id: i64) -> Result<()> {
+pub(crate) fn must_exist(c: &Connection, table: &str, id: i64) -> Result<()> {
     if id <= 0
         || !c.query_row(
             &format!("SELECT EXISTS(SELECT 1 FROM {table} WHERE id=?1)"),
@@ -156,16 +181,18 @@ fn must_exist(c: &Connection, table: &str, id: i64) -> Result<()> {
 
 pub(crate) fn snapshot(c: &Connection) -> Result<Snapshot> {
     let categories = c
-        .prepare("SELECT id,name FROM categories ORDER BY id")?
+        .prepare("SELECT id,name,group_id,position FROM categories ORDER BY position,id")?
         .query_map([], |r| {
             Ok(Category {
                 id: r.get(0)?,
                 name: r.get(1)?,
+                group_id: r.get(2)?,
+                position: r.get(3)?,
             })
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let mut ingredients = c
-        .prepare("SELECT id,name,unit,image_ref,note FROM ingredients ORDER BY id")?
+        .prepare("SELECT id,name,unit,image_ref,note,group_id FROM ingredients ORDER BY name,id")?
         .query_map([], |r| {
             Ok(Ingredient {
                 id: r.get(0)?,
@@ -174,6 +201,7 @@ pub(crate) fn snapshot(c: &Connection) -> Result<Snapshot> {
                 image: r.get(3)?,
                 note: r.get(4)?,
                 aliases: vec![],
+                group_id: r.get(5)?,
             })
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
@@ -183,9 +211,11 @@ pub(crate) fn snapshot(c: &Connection) -> Result<Snapshot> {
             .query_map([ingredient.id], |r| r.get(0))?
             .collect::<rusqlite::Result<_>>()?;
     }
-    let dishes = c.prepare("SELECT id,name,image_ref,cooking_difficulty,preparation_difficulty,estimated_minutes,category_id FROM dishes ORDER BY id DESC")?.query_map([], |r| Ok(Dish {id:r.get(0)?,name:r.get(1)?,image:r.get(2)?,cooking:r.get(3)?,preparation:r.get(4)?,minutes:r.get(5)?,category_id:r.get(6)?}))?.collect::<rusqlite::Result<_>>()?;
+    let dishes = c.prepare("SELECT id,name,image_ref,cooking_difficulty,preparation_difficulty,estimated_minutes,category_id,fruit FROM dishes ORDER BY id DESC")?.query_map([], |r| Ok(Dish {id:r.get(0)?,name:r.get(1)?,image:r.get(2)?,cooking:r.get(3)?,preparation:r.get(4)?,minutes:r.get(5)?,category_id:r.get(6)?,fruit:r.get(7)?}))?.collect::<rusqlite::Result<_>>()?;
     let dish_ingredients = c.prepare("SELECT dish_id,ingredient_id,quantity_micros,note,optional FROM dish_ingredients ORDER BY dish_id,ingredient_id")?.query_map([], |r| Ok(Link {dish_id:r.get(0)?,ingredient_id:r.get(1)?,quantity:r.get::<_,Option<i64>>(2)?.map(|v| decimal(i128::from(v))),note:r.get(3)?,optional:r.get(4)?}))?.collect::<rusqlite::Result<_>>()?;
     Ok(Snapshot {
+        dish_groups: crate::management::groups(c, "dish_groups")?,
+        ingredient_groups: crate::management::groups(c, "ingredient_groups")?,
         categories,
         ingredients,
         dishes,
@@ -224,7 +254,7 @@ impl MenuService {
             return Ok(());
         }
         self.db.write(|tx| {
-            let category: Option<i64> = tx.query_row("SELECT id FROM categories WHERE name='水果'", [], |r| r.get(0)).optional()?;
+            let category: Option<i64> = tx.query_row("SELECT c.id FROM categories c JOIN dish_groups g ON g.id=c.group_id WHERE g.fruit_default=1 ORDER BY c.position,c.id LIMIT 1", [], |r| r.get(0)).optional()?;
             for fruit in images::FRUIT_ART {
                 let name = fruit.name;
                 if tx.execute("DELETE FROM pending_examples WHERE name=?1", [name])? == 0 {
@@ -238,7 +268,7 @@ impl MenuService {
                 if exists { continue; }
                 let ingredient_id = fruit_ingredient(tx, name)?;
                 let image = images::store_bytes(&root, fruit.original)?;
-                tx.execute("INSERT INTO dishes(name,image_ref,category_id) VALUES (?1,?2,?3)", params![name,image,category_id])?;
+                tx.execute("INSERT INTO dishes(name,image_ref,category_id,fruit) VALUES (?1,?2,?3,1)", params![name,image,category_id])?;
                 tx.execute("INSERT INTO dish_ingredients(dish_id,ingredient_id) VALUES (?1,?2)", params![tx.last_insert_rowid(), ingredient_id])?;
             }
             Ok(())
@@ -286,9 +316,12 @@ impl MenuService {
         self.db.write(|tx| {
             if let Some(id) = input.id { must_exist(tx, "dishes", id)?; }
             if let Some(id) = input.category_id { must_exist(tx, "categories", id)?; }
-            let fruit: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM categories WHERE id=?1 AND name='水果')", [input.category_id], |r| r.get(0))?;
+            let fruit = if let Some(fruit) = input.fruit { fruit } else if let Some(id) = input.id { tx.query_row("SELECT fruit FROM dishes WHERE id=?1", [id], |r| r.get(0))? } else { tx.query_row("SELECT EXISTS(SELECT 1 FROM categories c JOIN dish_groups g ON g.id=c.group_id WHERE c.id=?1 AND g.fruit_default=1)", [input.category_id], |r| r.get(0))? };
             let rows = if fruit {
-                vec![(fruit_ingredient(tx, &name)?, None, None, false)]
+                let preserved = if let Some(id)=input.id {
+                    tx.query_row("SELECT r.ingredient_id,r.quantity_micros,r.note,r.optional FROM dishes d JOIN dish_ingredients r ON r.dish_id=d.id WHERE d.id=?1 AND d.fruit=1 AND d.name=?2 COLLATE NOCASE",params![id,name],|r|Ok((r.get::<_,i64>(0)?,r.get::<_,Option<i64>>(1)?,r.get::<_,Option<String>>(2)?,r.get::<_,bool>(3)?))).optional()?
+                } else {None};
+                vec![if let Some(row)=preserved {row} else {(fruit_ingredient(tx, &name)?, None, None, false)}]
             } else {
                 if input.rows.is_empty() {
                     return Err(business("validation", "请至少添加一种食材"));
@@ -315,10 +348,10 @@ impl MenuService {
             if duplicate && !input.allow_duplicate { return Err(business("duplicate_dish", "已有同名菜品，仍然保存吗？")); }
             let image = images::store(&root, input.image.as_deref())?;
             let id = if let Some(id) = input.id {
-                tx.execute("UPDATE dishes SET name=?1,image_ref=?2,cooking_difficulty=?3,preparation_difficulty=?4,estimated_minutes=?5,category_id=?6 WHERE id=?7", params![name,image,input.cooking,input.preparation,input.minutes,input.category_id,id])?;
+                tx.execute("UPDATE dishes SET name=?1,image_ref=?2,cooking_difficulty=?3,preparation_difficulty=?4,estimated_minutes=?5,category_id=?6,fruit=?8 WHERE id=?7", params![name,image,input.cooking,input.preparation,input.minutes,input.category_id,id,fruit])?;
                 tx.execute("DELETE FROM dish_ingredients WHERE dish_id=?1", [id])?; id
             } else {
-                tx.execute("INSERT INTO dishes(name,image_ref,cooking_difficulty,preparation_difficulty,estimated_minutes,category_id) VALUES (?1,?2,?3,?4,?5,?6)", params![name,image,input.cooking,input.preparation,input.minutes,input.category_id])?; tx.last_insert_rowid()
+                tx.execute("INSERT INTO dishes(name,image_ref,cooking_difficulty,preparation_difficulty,estimated_minutes,category_id,fruit) VALUES (?1,?2,?3,?4,?5,?6,?7)", params![name,image,input.cooking,input.preparation,input.minutes,input.category_id,fruit])?; tx.last_insert_rowid()
             };
             for (ingredient_id, quantity, note, optional) in rows {
                 tx.execute("INSERT INTO dish_ingredients VALUES (?1,?2,?3,?4,?5)", params![id,ingredient_id,quantity,note,optional])?;
@@ -334,32 +367,29 @@ impl MenuService {
         })
     }
     pub fn save_category(&mut self, id: Option<i64>, name: &str) -> Result<i64> {
-        let name = label(name, "分类名称")?;
-        self.db.write(|tx| {
-            let duplicate: bool = tx.query_row(
-                "SELECT EXISTS(SELECT 1 FROM categories WHERE name=?1 AND (?2 IS NULL OR id<>?2))",
-                params![name, id],
+        let parent = if let Some(id) = id {
+            self.db.connection.query_row(
+                "SELECT group_id FROM categories WHERE id=?1",
+                [id],
                 |r| r.get(0),
-            )?;
-            if duplicate {
-                return Err(business("name_conflict", "分类名称已存在"));
-            }
-            if let Some(id) = id {
-                must_exist(tx, "categories", id)?;
-                if name == "水果" {
-                    let invalid: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dishes d JOIN dish_ingredients r ON r.dish_id=d.id JOIN ingredients i ON i.id=r.ingredient_id WHERE d.category_id=?1 AND i.name<>d.name)", [id], |r| r.get(0))?;
-                    if invalid { return Err(business("validation", "该分类含有其他食材，请先调整菜品再改名为水果")); }
-                }
-                tx.execute(
-                    "UPDATE categories SET name=?1 WHERE id=?2",
-                    params![name, id],
-                )?;
-                Ok(id)
+            )?
+        } else {
+            let existing: Option<i64> = self
+                .db
+                .connection
+                .query_row(
+                    "SELECT id FROM dish_groups WHERE name=?1",
+                    [name.trim()],
+                    |r| r.get(0),
+                )
+                .optional()?;
+            if let Some(parent) = existing {
+                parent
             } else {
-                tx.execute("INSERT INTO categories(name) VALUES (?1)", [name])?;
-                Ok(tx.last_insert_rowid())
+                self.save_group(crate::management::Entity::DishGroup, None, name)?
             }
-        })
+        };
+        self.save_subcategory(id, name, parent)
     }
     pub fn delete_category(&mut self, id: i64) -> Result<()> {
         self.db.write(|tx| {
@@ -371,6 +401,9 @@ impl MenuService {
     pub fn save_ingredient(&mut self, input: IngredientInput) -> Result<i64> {
         let name = label(&input.name, "食材名称")?;
         let unit = label(&input.unit, "单位")?;
+        if let Some(id) = input.group_id {
+            must_exist(&self.db.connection, "ingredient_groups", id)?;
+        }
         let mut names = BTreeSet::from([name.to_ascii_lowercase()]);
         let mut aliases = vec![];
         for alias in &input.aliases {
@@ -383,7 +416,7 @@ impl MenuService {
         self.db.write(|tx| {
             if let Some(id) = input.id {
                 must_exist(tx,"ingredients",id)?;
-                let conflicts: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dish_ingredients r JOIN dishes d ON d.id=r.dish_id JOIN categories c ON c.id=d.category_id WHERE r.ingredient_id=?1 AND c.name='水果' AND d.name<>?2 COLLATE NOCASE)", params![id,name], |r| r.get(0))?;
+                let conflicts: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dish_ingredients r JOIN dishes d ON d.id=r.dish_id WHERE r.ingredient_id=?1 AND d.fruit=1 AND d.name<>?2 COLLATE NOCASE)", params![id,name], |r| r.get(0))?;
                 if conflicts { return Err(business("referenced", "请先在水果菜品中修改名称，再修改原食材")); }
                 let old: String = tx.query_row("SELECT unit FROM ingredients WHERE id=?1",[id],|r|r.get(0))?;
                 let used: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM dish_ingredients WHERE ingredient_id=?1)",[id],|r|r.get(0))?;
@@ -397,9 +430,9 @@ impl MenuService {
             let note = note(input.note.as_deref());
             let id = if let Some(id) = input.id {
                 tx.execute("DELETE FROM ingredient_aliases WHERE ingredient_id=?1",[id])?;
-                tx.execute("UPDATE ingredients SET name=?1,unit=?2,image_ref=?3,note=?4 WHERE id=?5",params![name,unit,image,note,id])?; id
+                tx.execute("UPDATE ingredients SET name=?1,unit=?2,image_ref=?3,note=?4,group_id=?6 WHERE id=?5",params![name,unit,image,note,id,input.group_id])?; id
             } else {
-                tx.execute("INSERT INTO ingredients(name,unit,image_ref,note) VALUES (?1,?2,?3,?4)",params![name,unit,image,note])?; tx.last_insert_rowid()
+                tx.execute("INSERT INTO ingredients(name,unit,image_ref,note,group_id) VALUES (?1,?2,?3,?4,?5)",params![name,unit,image,note,input.group_id])?; tx.last_insert_rowid()
             };
             for alias in aliases { tx.execute("INSERT INTO ingredient_aliases(ingredient_id,name) VALUES (?1,?2)",params![id,alias])?; }
             Ok(id)
@@ -515,18 +548,14 @@ fn merge_preview(data: &Snapshot, source: i64, target: i64) -> Result<MergePrevi
         .filter(|r| r.ingredient_id == source.id)
         .map(|r| r.dish_id)
         .collect();
-    let fruit_id = data
-        .categories
-        .iter()
-        .find(|c| c.name == "水果")
-        .map(|c| c.id);
-    if fruit_id.is_some()
-        && data.dishes.iter().any(|d| {
-            affected.contains(&d.id)
-                && d.category_id == fruit_id
-                && !d.name.eq_ignore_ascii_case(&target.name)
-        })
-    {
+    if data.dishes.iter().any(|d| {
+        d.fruit
+            && d.name != target.name
+            && data
+                .dish_ingredients
+                .iter()
+                .any(|r| r.dish_id == d.id && r.ingredient_id == source.id)
+    }) {
         return Err(business(
             "referenced",
             "水果菜品只能引用同名食材，不能合并到其他食材",
@@ -583,6 +612,8 @@ fn merge_preview(data: &Snapshot, source: i64, target: i64) -> Result<MergePrevi
         .map(|d| Category {
             id: d.id,
             name: d.name.clone(),
+            group_id: 0,
+            position: 0,
         })
         .collect();
     Ok(MergePreview {

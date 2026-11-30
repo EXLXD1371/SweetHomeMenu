@@ -26,6 +26,8 @@ const MAX_MANIFEST: u64 = 16 * 1024 * 1024;
 struct Manifest {
     format: String,
     version: u32,
+    #[serde(default, rename = "dataVersion")]
+    data_version: u32,
     data: Snapshot,
 }
 #[derive(Clone, Serialize)]
@@ -35,6 +37,8 @@ pub struct BackupPreview {
     pub dishes: usize,
     pub ingredients: usize,
     pub categories: usize,
+    pub dish_groups: usize,
+    pub ingredient_groups: usize,
     pub images: usize,
 }
 pub struct PreparedBackup {
@@ -76,6 +80,65 @@ fn image_data(bytes: &[u8]) -> String {
     format!("data:image/png;base64,{}", STANDARD.encode(bytes))
 }
 
+fn upgrade_legacy(data: &mut Snapshot) {
+    use crate::service::{Category, Group};
+    data.dish_groups = data
+        .categories
+        .iter()
+        .map(|c| Group {
+            id: c.id,
+            name: c.name.clone(),
+            position: c.id,
+            fruit_default: c.name == "水果",
+        })
+        .collect();
+    for d in &mut data.dishes {
+        d.fruit = data
+            .dish_groups
+            .iter()
+            .any(|g| Some(g.id) == d.category_id && g.fruit_default);
+    }
+    for c in &mut data.categories {
+        c.group_id = c.id;
+        c.position = 0;
+        if c.name != "水果" {
+            c.name = "未细分".into();
+        }
+    }
+    let mut next_id = data.categories.iter().map(|c| c.id).max().unwrap_or(0) + 1;
+    for (name, children) in [
+        (
+            "荤菜",
+            &["禽类", "猪肉类", "牛肉类", "羊肉类", "海鲜类", "综合荤菜"][..],
+        ),
+        ("素菜", &["叶菜类", "根茎类", "菌菇类", "豆制品类"][..]),
+        ("汤", &["肉汤", "蔬菜汤", "海鲜汤"][..]),
+        ("主食", &["米饭类", "面食类", "粥类"][..]),
+    ] {
+        if let Some(g) = data.dish_groups.iter().find(|g| g.name == name) {
+            for (position, name) in children.iter().enumerate() {
+                data.categories.push(Category {
+                    id: next_id,
+                    name: (*name).into(),
+                    group_id: g.id,
+                    position: position as i64 + 1,
+                });
+                next_id += 1;
+            }
+        }
+    }
+    data.ingredient_groups = ["蔬菜", "肉禽", "水产", "蛋奶", "粮油", "调味品", "水果"]
+        .iter()
+        .enumerate()
+        .map(|(n, name)| Group {
+            id: n as i64 + 1,
+            name: (*name).into(),
+            position: n as i64,
+            fruit_default: false,
+        })
+        .collect();
+}
+
 pub fn prepare(path: &Path) -> Result<PreparedBackup> {
     checked_total(0, fs::metadata(path)?.len())?;
     let mut zip = ZipArchive::new(File::open(path)?).map_err(invalid)?;
@@ -93,9 +156,63 @@ pub fn prepare(path: &Path) -> Result<PreparedBackup> {
     }
     let manifest_bytes =
         read_bounded(zip.by_name("manifest.json").map_err(invalid)?, MAX_MANIFEST)?;
-    let manifest: Manifest = serde_json::from_slice(&manifest_bytes).map_err(invalid)?;
+    let raw: serde_json::Value = serde_json::from_slice(&manifest_bytes).map_err(invalid)?;
+    let mut manifest: Manifest = serde_json::from_value(raw.clone()).map_err(invalid)?;
     if manifest.format != "SweetHomeMenu" || manifest.version != 2 {
         return Err(invalid("仅支持新版格式 2，不导入历史原型备份"));
+    }
+    for id in manifest
+        .data
+        .categories
+        .iter()
+        .map(|c| c.id)
+        .chain(manifest.data.ingredients.iter().map(|i| i.id))
+        .chain(manifest.data.dishes.iter().map(|d| d.id))
+    {
+        if !(1..=9_007_199_254_740_991).contains(&id) {
+            return Err(invalid("ID 超出有效整数范围"));
+        }
+    }
+    if manifest.data_version > 1 {
+        return Err(invalid("此备份包含更新的数据结构，请升级应用"));
+    }
+    if manifest.data_version == 0 {
+        if raw["data"].get("dishGroups").is_some()
+            || raw["data"].get("ingredientGroups").is_some()
+            || raw["data"]["categories"].as_array().is_some_and(|v| {
+                v.iter()
+                    .any(|c| c.get("groupId").is_some() || c.get("position").is_some())
+            })
+            || raw["data"]["ingredients"]
+                .as_array()
+                .is_some_and(|v| v.iter().any(|i| i.get("groupId").is_some()))
+            || raw["data"]["dishes"]
+                .as_array()
+                .is_some_and(|v| v.iter().any(|d| d.get("fruit").is_some()))
+        {
+            return Err(invalid("扩展数据缺少数据版本标记"));
+        }
+        upgrade_legacy(&mut manifest.data);
+    } else {
+        for field in ["dishGroups", "ingredientGroups"] {
+            if !raw["data"][field].is_array() {
+                return Err(invalid("缺少分组数据"));
+            }
+        }
+        for (collection, fields) in [
+            ("categories", &["groupId", "position"][..]),
+            ("ingredients", &["groupId"][..]),
+            ("dishes", &["fruit"][..]),
+            ("dishGroups", &["fruitDefault"][..]),
+        ] {
+            if raw["data"][collection].as_array().is_some_and(|items| {
+                items
+                    .iter()
+                    .any(|item| fields.iter().any(|field| item.get(*field).is_none()))
+            }) {
+                return Err(invalid("缺少分组或录入方式字段"));
+            }
+        }
     }
     let refs = references(&manifest.data);
     let expected: BTreeSet<_> = std::iter::once("manifest.json".to_owned())
@@ -114,6 +231,8 @@ pub fn prepare(path: &Path) -> Result<PreparedBackup> {
         .map(|d| d.id)
         .chain(manifest.data.ingredients.iter().map(|i| i.id))
         .chain(manifest.data.categories.iter().map(|c| c.id))
+        .chain(manifest.data.dish_groups.iter().map(|g| g.id))
+        .chain(manifest.data.ingredient_groups.iter().map(|g| g.id))
     {
         if !(1..=9_007_199_254_740_991).contains(&id) {
             return Err(invalid("ID 超出有效整数范围"));
@@ -146,6 +265,8 @@ pub fn prepare(path: &Path) -> Result<PreparedBackup> {
         dishes: data.dishes.len(),
         ingredients: data.ingredients.len(),
         categories: data.categories.len(),
+        dish_groups: data.dish_groups.len(),
+        ingredient_groups: data.ingredient_groups.len(),
         images: refs.len(),
     };
     Ok(PreparedBackup {
@@ -165,6 +286,7 @@ fn write_archive(data: &Snapshot, root: &Path, destination: &Path) -> Result<()>
     let bytes = serde_json::to_vec(&Manifest {
         format: "SweetHomeMenu".into(),
         version: 2,
+        data_version: 1,
         data: data.clone(),
     })
     .map_err(invalid)?;
@@ -208,17 +330,32 @@ fn write_archive(data: &Snapshot, root: &Path, destination: &Path) -> Result<()>
 }
 
 fn replace(tx: &Transaction<'_>, data: &Snapshot) -> Result<()> {
-    tx.execute_batch("DELETE FROM dishes; DELETE FROM ingredients; DELETE FROM categories;")?;
+    tx.execute_batch("DELETE FROM dishes; DELETE FROM ingredients; DELETE FROM categories; DELETE FROM dish_groups; DELETE FROM ingredient_groups; DELETE FROM pending_examples;")?;
+    for g in &data.dish_groups {
+        tx.execute(
+            "INSERT INTO dish_groups(id,name,position,fruit_default) VALUES (?1,?2,?3,?4)",
+            params![g.id, g.name, g.position, g.fruit_default],
+        )?;
+    }
+    for g in &data.ingredient_groups {
+        if g.fruit_default {
+            return Err(invalid("食材组不应包含水果录入标记"));
+        }
+        tx.execute(
+            "INSERT INTO ingredient_groups(id,name,position) VALUES (?1,?2,?3)",
+            params![g.id, g.name, g.position],
+        )?;
+    }
     for c in &data.categories {
         tx.execute(
-            "INSERT INTO categories(id,name) VALUES (?1,?2)",
-            params![c.id, c.name],
+            "INSERT INTO categories(id,name,group_id,position) VALUES (?1,?2,?3,?4)",
+            params![c.id, c.name, c.group_id, c.position],
         )?;
     }
     for i in &data.ingredients {
         tx.execute(
-            "INSERT INTO ingredients(id,name,unit,image_ref,note) VALUES (?1,?2,?3,?4,?5)",
-            params![i.id, i.name, i.unit, i.image, i.note],
+            "INSERT INTO ingredients(id,name,unit,image_ref,note,group_id) VALUES (?1,?2,?3,?4,?5,?6)",
+            params![i.id, i.name, i.unit, i.image, i.note, i.group_id],
         )?;
         for alias in &i.aliases {
             tx.execute(
@@ -228,7 +365,7 @@ fn replace(tx: &Transaction<'_>, data: &Snapshot) -> Result<()> {
         }
     }
     for d in &data.dishes {
-        tx.execute("INSERT INTO dishes(id,name,image_ref,cooking_difficulty,preparation_difficulty,estimated_minutes,category_id) VALUES (?1,?2,?3,?4,?5,?6,?7)",params![d.id,d.name,d.image,d.cooking,d.preparation,d.minutes,d.category_id])?;
+        tx.execute("INSERT INTO dishes(id,name,image_ref,cooking_difficulty,preparation_difficulty,estimated_minutes,category_id,fruit) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",params![d.id,d.name,d.image,d.cooking,d.preparation,d.minutes,d.category_id,d.fruit])?;
     }
     for r in &data.dish_ingredients {
         let amount = r

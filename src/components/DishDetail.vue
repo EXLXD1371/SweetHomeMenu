@@ -9,7 +9,7 @@ import { useMenuImage } from '../use-menu-image'
 
 const props = defineProps<{ dish: Dish; selected: boolean; selectedCount: number }>()
 defineEmits<{ back: []; toggle: [id: number]; edit: [] }>()
-const isFruit = computed(() => props.dish.category === '水果')
+const isFruit = computed(() => !!props.dish.fruit)
 const imageFailed = ref(false)
 const imageUrl = useMenuImage(() => props.dish.imageRef ?? props.dish.image)
 watch(imageUrl, () => { imageFailed.value = false })

@@ -14,6 +14,7 @@ fn high_resolution_catalog_budget_accepts_large_totals_but_rejects_overflow() {
 }
 fn add_dish(s: &mut MenuService) {
     s.save_dish(DishInput {
+        fruit: None,
         id: None,
         name: "备份菜".into(),
         image: Some(image_data(include_bytes!(
@@ -40,6 +41,30 @@ fn full_backup_restores_data_images_and_saves_recovery_snapshot() {
     let out = tempfile::tempdir().unwrap();
     let mut s = MenuService::open(source.path()).unwrap();
     add_dish(&mut s);
+    let group = s
+        .save_group(crate::management::Entity::DishGroup, None, "备份大组")
+        .unwrap();
+    let child = s.save_subcategory(None, "备份子分类", group).unwrap();
+    let preview = s
+        .preview_management(crate::management::Operation {
+            entity: crate::management::Entity::Dish,
+            action: crate::management::Action::Move,
+            ids: vec![s.snapshot().unwrap().dishes[0].id],
+            target_id: Some(child),
+            merge_matching: false,
+        })
+        .unwrap();
+    s.execute_management(preview).unwrap();
+    let preview = s
+        .preview_management(crate::management::Operation {
+            entity: crate::management::Entity::Ingredient,
+            action: crate::management::Action::Move,
+            ids: vec![1],
+            target_id: Some(4),
+            merge_matching: false,
+        })
+        .unwrap();
+    s.execute_management(preview).unwrap();
     let original = s.snapshot().unwrap();
     let file = out.path().join("menu.shmenu");
     s.export_backup(&file).unwrap();
@@ -77,6 +102,73 @@ fn archive(path: &Path, manifest: &Manifest, extra: &[(&str, &[u8])]) {
     }
     zip.finish().unwrap();
 }
+
+#[test]
+fn legacy_format_two_backups_upgrade_without_losing_links_and_extended_backups_are_strict() {
+    use serde_json::json;
+    let out = tempfile::tempdir().unwrap();
+    let file = out.path().join("legacy.shmenu");
+    let mut raw = json!({"format":"SweetHomeMenu","version":2,"data":{
+        "categories":[{"id":1,"name":"荤菜"},{"id":5,"name":"水果"},{"id":99,"name":"自定义"}],
+        "ingredients":[{"id":1,"name":"苹果","unit":"盒","image":null,"note":null,"aliases":[]}],
+        "dishes":[{"id":10,"name":"苹果","image":null,"cooking":1,"preparation":1,"minutes":null,"categoryId":5}],
+        "dishIngredients":[{"dishId":10,"ingredientId":1,"quantity":"1.000001","note":"原备注","optional":true}]
+    }});
+    let write = |raw: &serde_json::Value| {
+        let mut zip = ZipWriter::new(File::create(&file).unwrap());
+        zip.start_file("manifest.json", SimpleFileOptions::default())
+            .unwrap();
+        zip.write_all(&serde_json::to_vec(raw).unwrap()).unwrap();
+        zip.finish().unwrap();
+    };
+    write(&raw);
+    let prepared = prepare(&file).unwrap();
+    assert!(prepared.data.dishes[0].fruit);
+    assert_eq!(
+        prepared.data.dish_ingredients[0].quantity.as_deref(),
+        Some("1.000001")
+    );
+    assert_eq!(prepared.data.ingredients[0].unit, "盒");
+    assert!(prepared
+        .data
+        .categories
+        .iter()
+        .any(|c| c.group_id == 99 && c.name == "未细分"));
+    assert!(prepared
+        .data
+        .categories
+        .iter()
+        .any(|c| c.group_id == 1 && c.name == "禽类"));
+    raw["data"]["categories"][0]["id"] = json!(i64::MAX);
+    write(&raw);
+    assert!(prepare(&file).is_err());
+    let mut extended = serde_json::to_value(Manifest {
+        format: "SweetHomeMenu".into(),
+        version: 2,
+        data_version: 1,
+        data: prepared.data,
+    })
+    .unwrap();
+    write(&extended);
+    assert!(prepare(&file).is_ok());
+    extended["data"]["categories"][0]["groupId"] = json!(999999);
+    write(&extended);
+    assert!(prepare(&file).is_err());
+    extended["data"]["categories"][0]["groupId"] = json!(1);
+    extended["dataVersion"] = json!(2);
+    write(&extended);
+    assert!(prepare(&file).is_err());
+    extended["dataVersion"] = json!(1);
+    extended["data"]["dishes"][0]
+        .as_object_mut()
+        .unwrap()
+        .remove("fruit");
+    write(&extended);
+    assert!(prepare(&file).is_err());
+    extended.as_object_mut().unwrap().remove("dataVersion");
+    write(&extended);
+    assert!(prepare(&file).is_err());
+}
 #[test]
 fn invalid_backup_references_versions_paths_and_images_are_rejected_without_live_changes() {
     let dir = tempfile::tempdir().unwrap();
@@ -88,6 +180,7 @@ fn invalid_backup_references_versions_paths_and_images_are_rejected_without_live
     let mut m = Manifest {
         format: "SweetHomeMenu".into(),
         version: 2,
+        data_version: 1,
         data: before.clone(),
     };
     archive(&file, &m, &[]);

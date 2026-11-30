@@ -3,6 +3,7 @@
 ## 分层
 
 - `backend/src/service.rs`：不依赖 Tauri 的业务服务与 DTO。管理菜品、食材、分类、合并预览和执行、精确清单汇总。
+- `backend/src/management.rs`：大组、子分类、食材组，成员批量移动／删除、容器合并及排序，带快照校验的事务影响预览。
 - `backend/src/images.rs`：图片格式／解码／大小检查、SHA-256 命名、持久保存与受控读取。
 - `backend/src/backup.rs`：新版归档导出、临时区域完整校验和覆盖恢复。
 - `src-tauri/`：平台数据目录、窗口、原生文件选择、应用状态和 IPC。业务服务由互斥锁串行访问，阻塞 I/O 在后台任务执行。
@@ -13,6 +14,10 @@ Vue 负责显示、筛选和草稿；保存、引用保护、合并、汇总和�
 ## IPC 契约
 
 `menu_request({ request: { action, ... } })` 使用 snake_case 动作名，DTO 字段使用 camelCase。动作包含 `snapshot`、`save_dish`、`delete_dish`、`save_ingredient`、`delete_ingredient`、`save_category`、`delete_category`、`preview_merge`、`merge_ingredients`、`summarize`、`read_image`、`read_thumbnail`。缩略图接口使用同一原图引用并检查引用权限，返回 JPEG data URL；缓存缺失时从原图生成。
+
+设置页新增 `save_group({entity,id,name})`、`save_subcategory({id,name,groupId})`、`preview_management({operation})`、`execute_management({preview})`。`entity` 为 `dish_group`、`category`、`ingredient_group`、`dish` 或 `ingredient`；操作包含 `action`（`move`／`delete`／`merge`／`reorder`）、`ids`、`targetId` 和 `mergeMatching`。预览返回完整操作、校验标记和逐项影响；提交时数据变化或预览被改变均拒绝。设置界面不使用旧的单层分类保存入口。
+
+快照增加 `dishGroups`、`ingredientGroups`；子分类含 `groupId`／`position`，食材含可空 `groupId`，菜品含 `fruit`。大组中的 `fruitDefault` 仅决定新建空白条目的默认录入方式，已有菜品以自身 `fruit` 为准。移动分类只改变归属，不重建配料；原水果条目不改名保存时保留既有用量。
 
 数量使用十进制字符串或 null，内部大整数不会进入 JavaScript Number。图片保存接受 data URL 或已有受管相对引用；数据库只存相对引用，读取只接受被菜品或食材引用的摘要路径，不向前端暴露任意文件访问。
 
@@ -29,10 +34,12 @@ Vue 负责显示、筛选和草稿；保存、引用保护、合并、汇总和�
 扩展名 `.shmenu`，版本 2。ZIP 包含 `manifest.json` 和被引用的 `images/<sha256>.<extension>`；清单结构为：
 
 ```json
-{ "format": "SweetHomeMenu", "version": 2, "data": { "categories": [], "ingredients": [], "dishes": [], "dishIngredients": [] } }
+{ "format": "SweetHomeMenu", "version": 2, "dataVersion": 1, "data": { "dishGroups": [], "ingredientGroups": [], "categories": [], "ingredients": [], "dishes": [], "dishIngredients": [] } }
 ```
 
 字段对应业务快照。数据库 schema 版本与备份版本独立。按用户 2026-11-13 的确认，不保留旧版兼容性、不导入版本 1。不包含密钥、设备配置或历史恢复备份。
+
+仍支持改版前的格式 2 备份：缺少 `dataVersion` 且不带扩展字段时按旧分类生成大组、默认子分类、食材组和水果录入标记。扩展备份必须为 `dataVersion: 1`，更高数据版本、缺少必需新字段、非法组引用均拒绝；不能把损坏的新结构当作旧备份补齐。旧应用使用严格字段反序列化，会拒绝此扩展备份。恢复同时清空待安装的预置记录，避免恢复后首次启动额外插入菜品。
 
 归档和实际解压总量上限 4 GiB，清单 16 MB，单图 20 MB。恢复前校验版本、字段、整数 ID、业务约束、外键、非空菜品食材、重复文件、图片缺失／额外文件、路径和摘要，并在临时数据库中验证。预览指向已校验的临时副本，源文件变化不会替换已确认内容。
 
@@ -46,6 +53,6 @@ Vue 负责显示、筛选和草稿；保存、引用保护、合并、汇总和�
 
 Rust 测试使用真实 SQLite 验证持久化、校验与回滚、合并、汇总、图片和完整备份恢复。视图检查显式注入测试快照，检查渲染、空状态、错误状态和表单校验，不代替原生窗口点击、缩放或 iOS 真机验收。
 
-另有 Tauri MockRuntime 的 IPC 测试，经过真实命令处理器及 SQLite 服务；前端测试验证请求格式和结构化错误适配。Windows 实际窗口已启动并读取预置数据，但自动化工具因目标窗口权限级别较高无法操作，完整交互仍待人工验收。开发版可用 `SWEETHOME_DATA_DIR` 指定隔离测试目录，发布版忽略此变量。
+另有 Tauri MockRuntime 的 IPC 测试，经过真实命令处理器及 SQLite 服务，包括新分组、子分类、影响预览及执行；前端测试验证请求格式和结构化错误适配。Windows 原生交互验证范围见[开发记录](development.md)，不等同于 iOS 真机验收。开发版可用 `SWEETHOME_DATA_DIR` 指定隔离测试目录，发布版忽略此变量。
 
 接口依据 Tauri 官方 [Rust 调用文档](https://v2.tauri.app/develop/calling-rust/) 和 [文件对话框文档](https://docs.rs/tauri-plugin-dialog/latest/tauri_plugin_dialog/struct.FileDialogBuilder.html)。

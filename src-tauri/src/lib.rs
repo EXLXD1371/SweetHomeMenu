@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
 use sweethome_core::backup::{self, BackupPreview, PreparedBackup};
+use sweethome_core::management::{Entity, ManagementPreview, Operation};
 use sweethome_core::{
     database::Error,
     service::{DishInput, IngredientInput, MenuService, MergePreview},
@@ -14,17 +15,58 @@ use tauri_plugin_dialog::DialogExt;
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 enum Request {
     Snapshot,
-    SaveDish { input: DishInput },
-    DeleteDish { id: i64 },
-    SaveIngredient { input: IngredientInput },
-    DeleteIngredient { id: i64 },
-    SaveCategory { id: Option<i64>, name: String },
-    DeleteCategory { id: i64 },
-    PreviewMerge { source: i64, target: i64 },
-    MergeIngredients { preview: Box<MergePreview> },
-    Summarize { ids: Vec<i64> },
-    ReadImage { reference: String },
-    ReadThumbnail { reference: String },
+    SaveDish {
+        input: DishInput,
+    },
+    DeleteDish {
+        id: i64,
+    },
+    SaveIngredient {
+        input: IngredientInput,
+    },
+    DeleteIngredient {
+        id: i64,
+    },
+    SaveCategory {
+        id: Option<i64>,
+        name: String,
+    },
+    SaveSubcategory {
+        id: Option<i64>,
+        name: String,
+        #[serde(rename = "groupId")]
+        group_id: i64,
+    },
+    SaveGroup {
+        entity: Entity,
+        id: Option<i64>,
+        name: String,
+    },
+    PreviewManagement {
+        operation: Operation,
+    },
+    ExecuteManagement {
+        preview: ManagementPreview,
+    },
+    DeleteCategory {
+        id: i64,
+    },
+    PreviewMerge {
+        source: i64,
+        target: i64,
+    },
+    MergeIngredients {
+        preview: Box<MergePreview>,
+    },
+    Summarize {
+        ids: Vec<i64>,
+    },
+    ReadImage {
+        reference: String,
+    },
+    ReadThumbnail {
+        reference: String,
+    },
 }
 
 #[derive(Debug, Serialize)]
@@ -71,6 +113,15 @@ fn dispatch(service: &mut MenuService, request: Request) -> Result<Value, Error>
             Value::Null
         }
         Request::SaveCategory { id, name } => json!(service.save_category(id, &name)?),
+        Request::SaveSubcategory { id, name, group_id } => {
+            json!(service.save_subcategory(id, &name, group_id)?)
+        }
+        Request::SaveGroup { entity, id, name } => json!(service.save_group(entity, id, &name)?),
+        Request::PreviewManagement { operation } => json!(service.preview_management(operation)?),
+        Request::ExecuteManagement { preview } => {
+            service.execute_management(preview)?;
+            Value::Null
+        }
         Request::DeleteCategory { id } => {
             service.delete_category(id)?;
             Value::Null
@@ -101,6 +152,7 @@ async fn menu_request(
                 | Request::SaveIngredient { .. }
                 | Request::DeleteIngredient { .. }
                 | Request::MergeIngredients { .. }
+                | Request::ExecuteManagement { .. }
         );
         let result = dispatch(&mut service, request).map_err(CommandError::from);
         if mutation && result.is_ok() {
@@ -294,6 +346,20 @@ mod tests {
             .snapshot()
             .unwrap();
         assert_eq!(persisted.dishes[0].name, "IPC 菜品");
+        let group =
+            call(json!({"action":"save_group","entity":"dish_group","id":null,"name":"IPC 大组"}))
+                .unwrap();
+        let child = call(
+            json!({"action":"save_subcategory","id":null,"name":"IPC 子分类","groupId":group}),
+        )
+        .unwrap();
+        let preview = call(json!({"action":"preview_management","operation":{"entity":"dish","action":"move","ids":[id.clone()],"targetId":child,"mergeMatching":false}})).unwrap();
+        assert!(call(json!({"action":"snapshot"})).unwrap()["dishes"][0]["categoryId"].is_null());
+        call(json!({"action":"execute_management","preview":preview})).unwrap();
+        assert_eq!(
+            call(json!({"action":"snapshot"})).unwrap()["dishes"][0]["categoryId"],
+            child
+        );
         let mut invalid = input.clone();
         invalid["rows"][0]["quantity"] = json!("0");
         assert_eq!(
