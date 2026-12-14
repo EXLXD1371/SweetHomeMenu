@@ -17,7 +17,7 @@ used = {r[0] for r in db.execute('SELECT image_ref FROM dishes UNION SELECT imag
 jobs = []
 for dish in catalog['dishes']:
     number = dish['id']
-    original = project / f'content/images/{number}.png'
+    original = project / f'content/images/{number}.jpg'
     candidates = list((project / 'content/images-s').glob(f'{number}~*.jpg'))
     plain = project / f'content/images-s/{number}.jpg'
     if plain.exists(): candidates.append(plain)
@@ -28,7 +28,7 @@ for dish in catalog['dishes']:
         image.verify()
     assert 0 < small.stat().st_size <= 20 * 1024 * 1024
     digest = hashlib.sha256(original.read_bytes()).hexdigest()
-    if f'images/{digest}.png' in used: jobs.append((small, digest))
+    if f'images/{digest}.jpg' in used: jobs.append((small, digest))
 cache = args.data_dir / 'thumbnails-v1'
 cache.mkdir(exist_ok=True)
 for source, digest in jobs:

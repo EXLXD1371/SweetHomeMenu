@@ -36,7 +36,7 @@ fn preserve_dish(dish: &Dish, snapshot: &Snapshot) -> DishInput {
 
 fn read_picture(path: &std::path::Path) -> Result<String, Box<dyn std::error::Error>> {
     let bytes = fs::read(path)?;
-    Ok(format!("data:image/png;base64,{}", STANDARD.encode(bytes)))
+    Ok(format!("data:image/jpeg;base64,{}", STANDARD.encode(bytes)))
 }
 
 #[derive(Deserialize)]
@@ -173,7 +173,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let image_path = catalog_path
             .parent()
             .unwrap()
-            .join(format!("images/{}.png", dish.id));
+            .join(format!("images/{}.jpg", dish.id));
         match fs::metadata(&image_path) {
             Ok(meta) if meta.is_file() && meta.len() <= 20 * 1024 * 1024 => {
                 images.push(Some(image_path))

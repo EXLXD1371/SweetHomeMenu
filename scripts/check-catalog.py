@@ -2,7 +2,7 @@
 import argparse
 import json
 import re
-import struct
+from PIL import Image
 from decimal import Decimal
 from pathlib import Path
 
@@ -51,17 +51,15 @@ for dish in catalog['dishes']:
 missing = []
 total_bytes = 0
 for idx, name in expected.items():
-    path = ROOT / f'content/images/{idx}.png'
+    path = ROOT / f'content/images/{idx}.jpg'
     if not path.exists():
         missing.append(idx)
         continue
     size = path.stat().st_size
-    assert 0 < size <= 20 * 1024**2, name
-    with path.open('rb') as image:
-        header = image.read(24)
-    assert header[:8] == b'\x89PNG\r\n\x1a\n', name
-    width, height = struct.unpack('>II', header[16:24])
-    assert 0 < width <= 16384 and 0 < height <= 16384, name
+    assert 0 < size <= 500_000, name
+    with Image.open(path) as image:
+        assert image.format == 'JPEG' and image.size == (1536, 1024), name
+        image.load()
     total_bytes += size
 assert total_bytes + (ROOT / 'content/catalog.json').stat().st_size < 4 * 1024**3
 if args.refresh_status:

@@ -101,6 +101,7 @@ impl From<Error> for CommandError {
 struct AppState {
     service: Arc<Mutex<MenuService>>,
     pending: Arc<Mutex<Option<PreparedBackup>>>,
+    builtin_source: Option<std::path::PathBuf>,
 }
 fn unavailable() -> CommandError {
     CommandError {
@@ -158,8 +159,14 @@ async fn menu_request(
     request: Request,
 ) -> Result<Value, CommandError> {
     let service = state.service.clone();
+    let builtin_source = state.builtin_source.clone();
     tauri::async_runtime::spawn_blocking(move || {
         let mut service = service.lock().map_err(|_| unavailable())?;
+        if let Some(source) = builtin_source {
+            service
+                .install_builtin_catalog(&source)
+                .map_err(CommandError::from)?;
+        }
         let mutation = matches!(
             &request,
             Request::SaveDish { .. }
@@ -304,14 +311,17 @@ pub fn run() {
             let directory = std::env::var_os("SWEETHOME_DATA_DIR")
                 .map(std::path::PathBuf::from)
                 .unwrap_or(directory);
-            match MenuService::open(directory).and_then(|mut service| {
-                service.install_fruit_catalog()?;
-                Ok(service)
-            }) {
+            #[cfg(debug_assertions)]
+            let builtin_source =
+                std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../content/images");
+            #[cfg(not(debug_assertions))]
+            let builtin_source = std::env::current_exe()?;
+            match MenuService::open(directory) {
                 Ok(service) => {
                     app.manage(AppState {
                         service: Arc::new(Mutex::new(service)),
                         pending: Arc::new(Mutex::new(None)),
+                        builtin_source: Some(builtin_source),
                     });
                 }
                 Err(error) => {
@@ -355,6 +365,7 @@ mod tests {
             .manage(AppState {
                 service: service.clone(),
                 pending: Arc::new(Mutex::new(None)),
+                builtin_source: None,
             })
             .invoke_handler(tauri::generate_handler![menu_request])
             .build(tauri::test::mock_context(tauri::test::noop_assets()))

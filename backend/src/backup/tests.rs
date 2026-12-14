@@ -1,5 +1,10 @@
 use super::*;
 use crate::service::{DishInput, RowInput};
+use base64::{engine::general_purpose::STANDARD, Engine};
+
+fn image_data(bytes: &[u8]) -> String {
+    format!("data:image/png;base64,{}", STANDARD.encode(bytes))
+}
 
 #[test]
 fn high_resolution_catalog_budget_accepts_large_totals_but_rejects_overflow() {

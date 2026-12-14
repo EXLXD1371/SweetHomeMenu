@@ -12,10 +12,19 @@ pub(crate) struct FruitArt {
     pub name: &'static str,
     pub reference: &'static str,
     pub original: &'static [u8],
-    pub thumbnail: &'static [u8],
 }
 
-pub(crate) const FRUIT_ART: &[FruitArt] = include!(concat!(env!("OUT_DIR"), "/fruit_art.rs"));
+pub(crate) static FRUIT_ART: &[FruitArt] = include!(concat!(env!("OUT_DIR"), "/fruit_art.rs"));
+
+pub(crate) struct CatalogArt {
+    pub id: i64,
+    pub reference: &'static str,
+    pub legacy_reference: Option<&'static str>,
+    pub thumbnail: &'static [u8],
+}
+// Share one copy of the embedded thumbnails across lookup and migration code.
+pub(crate) static CATALOG_ART: &[CatalogArt] =
+    include!(concat!(env!("OUT_DIR"), "/catalog_art.rs"));
 
 pub const MAX_IMAGE: usize = 20 * 1024 * 1024;
 fn invalid() -> Error {
@@ -114,11 +123,12 @@ pub fn thumbnail(root: &Path, reference: &str) -> Result<String> {
     if !valid_reference(reference) {
         return Err(invalid());
     }
-    if let Some(art) = FRUIT_ART.iter().find(|art| art.reference == reference) {
-        return Ok(format!(
-            "data:image/jpeg;base64,{}",
-            STANDARD.encode(art.thumbnail)
-        ));
+    let embedded = CATALOG_ART
+        .iter()
+        .find(|art| art.reference == reference)
+        .map(|art| art.thumbnail);
+    if let Some(bytes) = embedded {
+        return Ok(format!("data:image/jpeg;base64,{}", STANDARD.encode(bytes)));
     }
     let hash = reference
         .strip_prefix("images/")

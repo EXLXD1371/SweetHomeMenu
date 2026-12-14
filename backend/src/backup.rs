@@ -5,7 +5,6 @@ use crate::{
     quantity::Quantity,
     service::{business, snapshot, MenuService, Snapshot},
 };
-use base64::{engine::general_purpose::STANDARD, Engine};
 use rusqlite::{params, Transaction};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -77,10 +76,6 @@ fn read_bounded(reader: impl Read, limit: u64) -> Result<Vec<u8>> {
     }
     Ok(bytes)
 }
-fn image_data(bytes: &[u8]) -> String {
-    format!("data:image/png;base64,{}", STANDARD.encode(bytes))
-}
-
 fn upgrade_legacy(data: &mut Snapshot) {
     use crate::service::{Category, Group};
     data.dish_groups = data
@@ -267,8 +262,8 @@ pub fn prepare(path: &Path) -> Result<PreparedBackup> {
             images::MAX_IMAGE as u64,
         )?;
         actual_total = checked_total(actual_total, bytes.len() as u64)?;
-        let stored = images::store(stage.path(), Some(&image_data(&bytes))).map_err(invalid)?;
-        if stored.as_deref() != Some(reference) {
+        let stored = images::store_bytes(stage.path(), &bytes).map_err(invalid)?;
+        if &stored != reference {
             return Err(invalid("图片名称与摘要或格式不符"));
         }
     }
@@ -347,6 +342,16 @@ fn write_archive(data: &Snapshot, root: &Path, destination: &Path) -> Result<()>
 }
 
 fn replace(tx: &Transaction<'_>, data: &Snapshot) -> Result<()> {
+    // A previous backup may contain the former bundled PNGs.
+    tx.execute(
+        "DELETE FROM installed_catalogs WHERE name=?1",
+        [crate::builtin::DETAIL_KEY],
+    )?;
+    // Restoring a chosen snapshot must not re-add removed preset recipes on the next start.
+    tx.execute(
+        "INSERT OR IGNORE INTO installed_catalogs(name) VALUES ('catalog-v1')",
+        [],
+    )?;
     tx.execute_batch("DELETE FROM meal_records; DELETE FROM dishes; DELETE FROM ingredients; DELETE FROM categories; DELETE FROM dish_groups; DELETE FROM ingredient_groups; DELETE FROM pending_examples;")?;
     for g in &data.dish_groups {
         tx.execute(
@@ -427,8 +432,8 @@ impl MenuService {
             write_archive(&snapshot(tx)?, &root, &recovery)?;
             for reference in references(&prepared.data) {
                 let bytes = fs::read(prepared.stage.path().join(&reference))?;
-                let actual = images::store(&root, Some(&image_data(&bytes)))?;
-                if actual.as_deref() != Some(&reference) {
+                let actual = images::store_bytes(&root, &bytes)?;
+                if actual != reference {
                     return Err(invalid("图片引用校验失败"));
                 }
             }

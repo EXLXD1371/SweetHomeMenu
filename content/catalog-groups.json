@@ -1,0 +1,3001 @@
+{
+  "dishes": {
+    "蛋炒饭": {
+      "group": "主食",
+      "category": "米饭类"
+    },
+    "清炒杭白菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "番茄炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "红烧排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "豉汁排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "西葫芦炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "肉末茄子": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "回锅肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "山药炒木耳": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "鸡蛋葱花饼": {
+      "group": "主食",
+      "category": "面食类"
+    },
+    "青菜瘦肉粥": {
+      "group": "主食",
+      "category": "粥类"
+    },
+    "凉拌西兰花": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "酸辣土豆丝": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "蒜蓉生菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "麻婆豆腐": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "香菇滑鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "冬瓜虾皮汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "海带排骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "蒜蓉大虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "蛤蜊蒸蛋": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸鲈鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清炒菠菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "玉米蒸排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "干煎豆干": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "葱姜焖开边虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "醋溜白菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "萝卜丝肉片汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "水煮牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "干煸豆角": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "萝卜炒五花肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "鱼香茄子": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "番茄肉片热汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "鱼香肉丝": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "青椒肉丝": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "京酱肉丝": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "木耳炒肉片": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "芹菜炒肉片": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蒜苔炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "土豆炒肉丝": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "韭黄炒肉丝": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "杭椒小炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "盐煎肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "农家小炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "红烧肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "红烧猪蹄": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "红烧狮子头": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "梅菜扣肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "粉蒸肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "酱肘子": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "东坡肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "黄焖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "焖五花肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "糖醋里脊": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "锅包肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸酥肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "烤五花肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "香煎猪排": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蜜汁叉烧": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "椒盐排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "青椒炒肉片": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "木须肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蚂蚁上树": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "酱爆肉片": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蒜泥白肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "腊肉炒蒜苗": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "水煮肉片": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "莴笋炒肉片": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "豆角炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "土豆炒肉片": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "胡萝卜炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "杏鲍菇炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "西葫芦炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "香干肉丝": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "洋葱炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "豆豉炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "冬笋炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蒜香排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "糖醋排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "酱爆猪肝": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "莲藕炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "红烧肉鹌鹑蛋": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "肉末豆角": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "香辣小酥肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "腊肉荷兰豆": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "爆炒肥肠": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "平菇炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "土豆炖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "萝卜炖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "黄豆炖猪蹄": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "红烧肘子": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "海带炖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "酸菜炖白肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "山药炖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "花生炖猪蹄": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "玉米炖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "冬瓜炖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "香菇炖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "粉蒸排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "南瓜蒸排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "糯米蒸排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "毛血旺": {
+      "group": "荤菜",
+      "category": "综合荤菜"
+    },
+    "凉拌猪耳朵": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸猪排": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸肉丸": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸藕夹肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸茄盒": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸春卷": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸五花肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸里脊": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "炸香肠": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蜜汁烤排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蒜香烤排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "孜然烤排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "黑椒烤排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "韩式烤五花肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "脆皮烤五花肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蒜香烤五花肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "蜜汁烤五花肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "烤香肠": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "烤培根": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "烤火腿": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "烤午餐肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "烤腊肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "宫保鸡丁": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "辣子鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "黄焖鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "土豆烧鸡块": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "可乐鸡翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "红烧鸡翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "木耳炒鸡片": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "芹菜炒鸡丝": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "青椒炒鸡丁": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "泡椒鸡杂": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "酸辣鸡杂": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "炸鸡排": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "奥尔良烤翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "白切鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "口水鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "盐焗鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "豉油鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "三杯鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "大盘鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "板栗烧鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "腐竹焖鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "手撕鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "干煸鸡丁": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "北京烤鸭": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "啤酒鸭": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "红烧鸭块": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "姜母鸭": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "卤鸭翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "卤鸭掌": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "魔芋烧鸭": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "辣子鸡丁": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "酱爆鸡丁": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "椒麻鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "红油鸡丁": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "炸鸡柳": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "葱油鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "蒜香烤鸡翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "咖喱鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "小鸡炖蘑菇": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "香辣土豆鸡翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "青椒炒鸡胸肉": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "黄瓜炒鸡丁": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "西兰花炒鸡胸": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "双椒鸡丁": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "板栗烧鸡翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "酱爆鸭丝": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "青椒炒鸭肉": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "蒜苗炒鸭肉": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "土豆炒鸭肉": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "香辣鸭肠": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "蜜汁烤鸡翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "土豆炖鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "玉米炖鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "豉汁蒸鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "香菇蒸鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "凉拌鸡丝": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "柠檬酸辣凉拌鸡爪": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "炸鸡米花": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "炸鸡块": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "炸鸡翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "炸鸡腿": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "烤全鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "烤叫花鸡": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "香辣烤翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "柠檬烤翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "可乐烤翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "黑椒烤翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "烤鸡腿": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "烤鸡心": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "蜜汁烤鸡腿": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "孜然烤鸡腿": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "烤鸭胸": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "烤鸭翅": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "烤鸭脖": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "青椒牛肉丝": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "韭黄炒牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "木耳炒牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "洋葱炒牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "杭椒牛柳": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "黑椒牛柳": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "孜然牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "小炒黄牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "泡椒牛肉丝": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "蒜苔炒牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "红烧牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "番茄炖牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "萝卜炖牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "土豆焖牛腩": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "土豆萝卜牛腩煲": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "酱牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "卤牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "腐竹烧牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "香菇烧牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "冬瓜炖牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "麻婆牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "酸汤肥牛": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "泡椒肥牛": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "尖椒牛肉末": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "豆角炒牛肉末": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "黑椒牛排": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "香煎牛排": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "铁板牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "烤牛肉串": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "孜然烤牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "黑椒牛肉粒": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "葱爆牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "芹菜炒牛肉片": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "青椒炒牛肉片": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "干煸牛肉丝": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "泡椒牛肉片": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "土豆炒牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "胡萝卜炒牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "尖椒牛柳": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "韭菜炒牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "豆角炒牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "清炖牛肉汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "腐竹炖牛腩": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "凉拌牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "炸牛肉丸": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "炸牛肉春卷": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "炸牛肉饼": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "炸牛肉串": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "烤牛肉丸": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "烤肥牛卷": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "孜然牛肉串": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "葱爆羊肉": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "孜然羊肉": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "蒜苔炒羊肉": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "青椒炒羊肉": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "烤羊肉串": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "烤羊排": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "烤羊腿": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "烤羊腰子": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "烤羊蝎子": {
+      "group": "荤菜",
+      "category": "羊肉类"
+    },
+    "清炒油麦菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒生菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒上海青": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒空心菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒茼蒿": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒西兰花": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "清炒花菜": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "清炒娃娃菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒小白菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒四季豆": {
+      "group": "素菜",
+      "category": "豆荚类"
+    },
+    "清炒荷兰豆": {
+      "group": "素菜",
+      "category": "豆荚类"
+    },
+    "干煸土豆条": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "红烧茄子": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "手撕包菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "酸辣大白菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "蒜蓉娃娃菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "蒜蓉西兰花": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "蒜蓉油麦菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "香菇青菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "木耳炒白菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "木耳炒黄瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "地三鲜": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "干锅土豆片": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "干锅花菜": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "凉拌黄瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "蒜蓉空心菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "蚝油生菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "蒜蓉茼蒿": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "蒜蓉菠菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒菜心": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒苋菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒油菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒芥菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒木耳菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒豌豆苗": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒红薯叶": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒菜薹": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒南瓜尖": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "清炒西洋菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "包菜炒粉丝": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "炒莴笋": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒胡萝卜": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒山药": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒藕片": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒芋头": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒萝卜丝": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒茭白": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒芦笋": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒洋葱": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒蒜苔": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炒芹菜杆": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "炒黄豆芽": {
+      "group": "素菜",
+      "category": "豆荚类"
+    },
+    "炒绿豆芽": {
+      "group": "素菜",
+      "category": "豆荚类"
+    },
+    "炒荠菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "狼牙土豆": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "虎皮青椒": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炒西葫芦": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炒丝瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炒苦瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炒南瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炒冬瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炒黄瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炒茄子": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炒豇豆": {
+      "group": "素菜",
+      "category": "豆荚类"
+    },
+    "炒扁豆": {
+      "group": "素菜",
+      "category": "豆荚类"
+    },
+    "炒毛豆": {
+      "group": "素菜",
+      "category": "豆荚类"
+    },
+    "蒜蓉金针菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "蚝油杏鲍菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "干煸茶树菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "口蘑炒西兰花": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "蚝油花菜": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "萝卜炖粉条": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "土豆炖粉条": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "蒜蓉蒸丝瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "蒸茄子": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "蒸白菜卷": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "蒸红薯": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "蒸芋头": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "蒸南瓜": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "蒸山药": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "蒸玉米": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "凉拌菠菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "凉拌油麦菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "凉拌生菜": {
+      "group": "素菜",
+      "category": "叶菜类"
+    },
+    "凉拌土豆丝": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "凉拌藕片": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "凉拌莴笋": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "凉拌萝卜": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "凉拌海带": {
+      "group": "素菜",
+      "category": "综合素菜"
+    },
+    "凉拌秋葵": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "凉拌毛豆": {
+      "group": "素菜",
+      "category": "豆荚类"
+    },
+    "凉拌木耳": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "凉拌金针菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "凉拌杏鲍菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "凉拌银耳": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "炸薯条": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炸芋头": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炸藕片": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炸土豆饼": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炸南瓜饼": {
+      "group": "素菜",
+      "category": "瓜果类"
+    },
+    "炸山药片": {
+      "group": "素菜",
+      "category": "根茎类"
+    },
+    "炸香菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "炸杏鲍菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "炸金针菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "炸平菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "炸茶树菇": {
+      "group": "素菜",
+      "category": "菌菇类"
+    },
+    "家常豆腐": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "红烧豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "肉末烧豆腐": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "鱼香豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "番茄烧豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "香菇煎豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "金针菇豆腐煲": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "白菜炖豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "萝卜炖豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "海带炖豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "油豆腐烧肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "干张结烧肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "青椒炒豆皮": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "芹菜炒千张": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "韭菜炒千张": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "干张结炖排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "凉拌豆皮": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "青椒香干": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "芹菜炒香干": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "韭菜香干": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "卤豆干": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "凉拌香干": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "豆腐干炒蒜苗": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "油豆腐烧鸡块": {
+      "group": "荤菜",
+      "category": "禽类"
+    },
+    "油豆腐炖白菜": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "炸豆腐泡": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "豆腐泡烧牛肉": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "腐竹炒肉": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "腐竹烧排骨": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "凉拌腐竹": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "香菇炒腐竹": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "豆腐炒鸡蛋": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "香菇炖豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "平菇炖豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "蒸酿豆腐": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "腐竹炒木耳": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "酱烧豆泡": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "蒜苗炒豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "豆腐炖粉条": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "砂锅豆腐煲": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "凉拌豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "凉拌素鸡": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "炸豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "炸腐竹": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "炸臭豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "韭菜炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "青椒炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "洋葱炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "木耳炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "黄瓜炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "苦瓜炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "蒜苗炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "芹菜炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "香菇炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "葱花炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "荷包蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "水煮蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "蒸水蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "肉末蒸蛋": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "香菇蒸蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "青椒炒荷包蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "红烧荷包蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "糖醋荷包蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "卤蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "茶叶蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "乡巴佬卤蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "皮蛋豆腐": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "凉拌皮蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "青椒炒皮蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "皮蛋瘦肉粥": {
+      "group": "主食",
+      "category": "粥类"
+    },
+    "鸡蛋炒粉丝": {
+      "group": "主食",
+      "category": "面食类"
+    },
+    "鸡蛋炒年糕": {
+      "group": "主食",
+      "category": "米饭类"
+    },
+    "鸡蛋炒豆干": {
+      "group": "素菜",
+      "category": "豆制品类"
+    },
+    "虾仁滑蛋": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "虾仁蒸蛋": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香椿炒鸡蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "火腿炒蛋": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "丝瓜炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "菠菜炒蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "肉丸蒸蛋": {
+      "group": "荤菜",
+      "category": "猪肉类"
+    },
+    "凉拌鸭蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "凉拌鹌鹑蛋": {
+      "group": "素菜",
+      "category": "蛋类"
+    },
+    "红烧鳊鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸翘嘴白": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "酸菜鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "麻辣黄辣丁": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "糖醋鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "松鼠桂鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "水煮鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "菌菇鱼片锅": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "金汤鱼片": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "砂锅鱼头煲": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "剁椒鱼头": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "凉拌小鱼干": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧鳝鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "烂糊鳝丝": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "爆鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸鳜鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "豆豉蒸鱼头": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "蒜蓉粉丝蒸鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸带鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸小黄鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸鱼排": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸鱼丸": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸鱼饼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸鱼柳": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸鱼块": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸鲫鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "白灼基围虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸小河虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "盐水虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "干煎虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "美极河虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "油焖大虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "醉虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "椒盐虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "茄汁大虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣小龙虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "避风塘炒虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣大虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣皮皮虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "椒盐皮皮虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "凉拌虾仁": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清炒虾仁": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "龙井虾仁": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "芙蓉虾仁": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "韭菜炒虾仁": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "芝士焗虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "盐焗大虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "卤小龙虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "糟卤虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "芥末虾球": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "虾仁萝卜丝饼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "咖喱虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "天妇罗虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "茄汁虾滑": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "蒜蓉粉丝蒸虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "干锅虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "韭菜炒河虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "西兰花炒虾仁": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "黄瓜炒虾仁": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "糖醋基围虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸龙虾": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸虾球": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸虾片": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸虾饼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸多宝鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸石斑鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "白灼鱿鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "干锅鱿鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "白灼八爪鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸大黄鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧黄鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香酥小黄鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸鲳鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "干烧鲳鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧鲳鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧带鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "干煸带鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧鲩鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "酱焖黄颡鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "酱焖海鲈鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧鲅鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "蒸鳕鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧秋刀鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "红烧马头鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣鱿鱼须": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣八爪鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣墨鱼仔": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "凉拌海蜇": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "凉拌鱿鱼须": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "凉拌八爪鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香煎三文鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香煎鳕鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "卤八爪鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "卤鱿鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "番茄巴沙鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "杂鱼一锅鲜": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "葱姜炒蟹": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "酱爆鱿鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "青椒炒鱿鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "葱烧海参": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸大闸蟹": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸鱿鱼圈": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸蟹肉棒": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸墨鱼丸": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "白灼花螺": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣花蛤": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "白灼扇贝肉": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣蛏子": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "爆炒蛏子": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "爆炒花蛤": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "姜葱炒花蛤": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "蒜蓉粉丝蒸扇贝": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "蒜蓉粉丝蒸生蚝": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "清蒸生蚝": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "豉油炒蛏子": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "粉丝蒸花蛤": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "凉拌花螺": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "盐焗花螺": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "凉拌墨鱼仔": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "卤花螺": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "辣炒花蛤": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "辣炒蛏子": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "豉汁蒸鲍鱼": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸扇贝": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "炸生蚝": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "香辣牛蛙": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "椒麻牛蛙": {
+      "group": "荤菜",
+      "category": "海鲜类"
+    },
+    "紫菜蛋花汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "番茄蛋花汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "黄瓜蛋花汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "菠菜蛋花汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "丝瓜蛋花汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "紫菜汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "榨菜肉丝汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "白菜豆腐汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "西湖牛肉羹": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "萝卜煎蛋汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "芋艿毛豆汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "蔬菜汤": {
+      "group": "汤",
+      "category": "蔬菜汤"
+    },
+    "清炖鸡汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "冬瓜鸡汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "香菇鸡汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "虫草花鸡汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "鸭血粉丝汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "酸萝卜老鸭汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "花胶鸡": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "胡椒猪肚鸡汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "清炖老鸭汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "笋干老鸭汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "笋干鸭架汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "海带老鸭汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "党参鸽子汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "清炖排骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "莲藕排骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "玉米排骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "萝卜排骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "清炖猪蹄汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "猪肚排骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "猪肉丸清汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "山药排骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "芋艿排骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "扇子骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "冬瓜扇子骨汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "花生猪蹄汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "肉饼汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "萝卜牛肉汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "番茄牛肉汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "牛肉粉丝汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "牛肉丸汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "牛肉丸粉丝汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "香芋牛肉汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "豆芽牛肉汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "海带牛肉汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "清炖牛肋条": {
+      "group": "荤菜",
+      "category": "牛肉类"
+    },
+    "清炖羊肉汤": {
+      "group": "汤",
+      "category": "肉汤"
+    },
+    "番茄鱼片汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "鲫鱼豆腐汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "鱼头豆腐汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "丝瓜虾滑汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "丝瓜蛏子汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "裙带菜虾滑汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "黄骨鱼豆腐汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "三鲜汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "花鲢头汤": {
+      "group": "汤",
+      "category": "海鲜汤"
+    },
+    "苹果": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "橘子": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "橙子": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "柚子": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "柠檬": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "金桔": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "桃": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "油桃": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "李子": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "杏": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "樱桃": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "葡萄": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "草莓": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "蓝莓": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "桑葚": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "西瓜": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "哈密瓜": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "甜瓜": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "香蕉": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "芒果": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "菠萝": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "火龙果": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "荔枝": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "龙眼": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "百香果": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "木瓜": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "猕猴桃": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "石榴": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "柿子": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "水晶梨": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "皇冠梨": {
+      "group": "水果",
+      "category": "水果"
+    },
+    "秋月梨": {
+      "group": "水果",
+      "category": "水果"
+    }
+  },
+  "ingredients": {
+    "五花肉": "肉禽",
+    "八角": "调味品",
+    "冬瓜": "蔬菜",
+    "味精": "调味品",
+    "土豆": "蔬菜",
+    "土豆淀粉": "粮油",
+    "大米": "粮油",
+    "姜": "蔬菜",
+    "山药": "蔬菜",
+    "干木耳": "蔬菜",
+    "干辣椒": "调味品",
+    "心里美萝卜": "蔬菜",
+    "排骨": "肉禽",
+    "料酒": "调味品",
+    "杭白菜": "蔬菜",
+    "枸杞": "调味品",
+    "水": null,
+    "海带": "水产",
+    "淀粉": "粮油",
+    "牛腩": "肉禽",
+    "猪油": "粮油",
+    "猪肉": "肉禽",
+    "猪龙骨": "肉禽",
+    "玉米": "蔬菜",
+    "生抽": "调味品",
+    "生菜": "蔬菜",
+    "番茄": "蔬菜",
+    "白菜": "蔬菜",
+    "白萝卜": "蔬菜",
+    "白醋": "调味品",
+    "盐": "调味品",
+    "米酒": "调味品",
+    "糖": "调味品",
+    "红椒": "蔬菜",
+    "老抽": "调味品",
+    "胡椒粉": "调味品",
+    "胡萝卜": "蔬菜",
+    "花椒": "调味品",
+    "花椒粉": "调味品",
+    "芹菜": "蔬菜",
+    "茄子": "蔬菜",
+    "菠菜": "蔬菜",
+    "葱": "蔬菜",
+    "蒜": "蔬菜",
+    "蒜苗": "蔬菜",
+    "蒸鱼豉油": "调味品",
+    "虾": "水产",
+    "虾皮": "水产",
+    "蚝油": "调味品",
+    "蛤蜊": "水产",
+    "西兰花": "蔬菜",
+    "西葫芦": "蔬菜",
+    "豆干": "蔬菜",
+    "豆瓣酱": "调味品",
+    "豆腐": "蔬菜",
+    "豆豉": "调味品",
+    "辣椒面": "调味品",
+    "醋": "调味品",
+    "长豆角": "蔬菜",
+    "陈醋": "调味品",
+    "青椒": "蔬菜",
+    "青菜": "蔬菜",
+    "面粉": "粮油",
+    "食用油": "粮油",
+    "香油": "粮油",
+    "鲈鱼": "水产",
+    "鲜香菇": "蔬菜",
+    "鸡腿肉": "肉禽",
+    "鸡蛋": "蛋奶",
+    "泡椒": "调味品",
+    "甜面酱": "调味品",
+    "豆皮": "蔬菜",
+    "蒜苔": "蔬菜",
+    "韭黄": "蔬菜",
+    "杭椒": "蔬菜",
+    "桂皮": "调味品",
+    "猪蹄": "肉禽",
+    "荸荠": "蔬菜",
+    "干梅菜": "蔬菜",
+    "蒸肉米粉": "粮油",
+    "猪肘": "肉禽",
+    "黄豆酱": "调味品",
+    "黄酒": "调味品",
+    "猪里脊": "肉禽",
+    "番茄酱": "调味品",
+    "孜然粉": "调味品",
+    "猪排": "肉禽",
+    "黑胡椒": "调味品",
+    "猪梅花肉": "肉禽",
+    "叉烧酱": "调味品",
+    "蜂蜜": "调味品",
+    "椒盐": "调味品",
+    "黄瓜": "蔬菜",
+    "干粉丝": "粮油",
+    "辣椒油": "调味品",
+    "腊肉": "肉禽",
+    "黄豆芽": "蔬菜",
+    "莴笋": "蔬菜",
+    "杏鲍菇": "蔬菜",
+    "香干": "蔬菜",
+    "洋葱": "蔬菜",
+    "冬笋": "蔬菜",
+    "猪肝": "肉禽",
+    "莲藕": "蔬菜",
+    "鹌鹑蛋": "蛋奶",
+    "荷兰豆": "蔬菜",
+    "猪大肠": "肉禽",
+    "平菇": "蔬菜",
+    "萝卜": "蔬菜",
+    "干黄豆": "粮油",
+    "酸菜": "蔬菜",
+    "干粉条": "粮油",
+    "花生米": "粮油",
+    "南瓜": "蔬菜",
+    "糯米": "粮油",
+    "鸭血": "肉禽",
+    "午餐肉": "肉禽",
+    "牛百叶": "肉禽",
+    "火锅底料": "调味品",
+    "熟猪耳": "肉禽",
+    "面包糠": "粮油",
+    "春卷皮": "粮油",
+    "香肠": "肉禽",
+    "韩式辣椒酱": "调味品",
+    "五香粉": "调味品",
+    "培根": "肉禽",
+    "火腿": "肉禽",
+    "带骨鸡肉": "肉禽",
+    "熟白芝麻": "粮油",
+    "鸡翅": "肉禽",
+    "可乐": "调味品",
+    "鸡胸肉": "肉禽",
+    "鸡杂": "肉禽",
+    "酸萝卜": "蔬菜",
+    "奥尔良腌料": "调味品",
+    "盐焗鸡粉": "调味品",
+    "罗勒": "蔬菜",
+    "去壳板栗": "粮油",
+    "干腐竹": "蔬菜",
+    "香菜": "蔬菜",
+    "净鸭": "肉禽",
+    "荷叶饼": "粮油",
+    "带骨鸭肉": "肉禽",
+    "啤酒": "调味品",
+    "鸭翅": "肉禽",
+    "香叶": "调味品",
+    "鸭掌": "肉禽",
+    "魔芋": "蔬菜",
+    "咖喱块": "调味品",
+    "椰浆": "调味品",
+    "干榛蘑": "蔬菜",
+    "鸭胸肉": "肉禽",
+    "鸭肠": "肉禽",
+    "鸡爪": "肉禽",
+    "柠檬": "水果",
+    "小米椒": "蔬菜",
+    "带骨鸡腿": "肉禽",
+    "净鸡": "肉禽",
+    "荷叶": "调味品",
+    "鸡心": "肉禽",
+    "鸭脖": "肉禽",
+    "牛肉": "肉禽",
+    "黄牛肉": "肉禽",
+    "牛腱": "肉禽",
+    "肥牛片": "肉禽",
+    "金针菇": "蔬菜",
+    "黄灯笼辣椒酱": "调味品",
+    "尖椒": "蔬菜",
+    "牛排": "肉禽",
+    "黄油": "蛋奶",
+    "大葱": "蔬菜",
+    "韭菜": "蔬菜",
+    "牛肉丸": "肉禽",
+    "羊肉": "肉禽",
+    "羊排": "肉禽",
+    "羊腿块": "肉禽",
+    "羊腰": "肉禽",
+    "羊蝎子": "肉禽",
+    "油麦菜": "蔬菜",
+    "上海青": "蔬菜",
+    "空心菜": "蔬菜",
+    "茼蒿": "蔬菜",
+    "花菜": "蔬菜",
+    "娃娃菜": "蔬菜",
+    "小白菜": "蔬菜",
+    "四季豆": "蔬菜",
+    "包菜": "蔬菜",
+    "菜心": "蔬菜",
+    "苋菜": "蔬菜",
+    "油菜": "蔬菜",
+    "芥菜": "蔬菜",
+    "木耳菜": "蔬菜",
+    "豌豆苗": "蔬菜",
+    "红薯叶": "蔬菜",
+    "菜薹": "蔬菜",
+    "南瓜尖": "蔬菜",
+    "西洋菜": "蔬菜",
+    "芋头": "蔬菜",
+    "茭白": "蔬菜",
+    "芦笋": "蔬菜",
+    "绿豆芽": "蔬菜",
+    "荠菜": "蔬菜",
+    "丝瓜": "蔬菜",
+    "苦瓜": "蔬菜",
+    "扁豆": "蔬菜",
+    "去壳毛豆": "蔬菜",
+    "茶树菇": "蔬菜",
+    "口蘑": "蔬菜",
+    "红薯": "蔬菜",
+    "秋葵": "蔬菜",
+    "带壳毛豆": "蔬菜",
+    "干银耳": "蔬菜",
+    "糯米粉": "粮油",
+    "油豆腐": "蔬菜",
+    "千张结": "蔬菜",
+    "千张": "蔬菜",
+    "素鸡": "蔬菜",
+    "臭豆腐": "蔬菜",
+    "红茶": "调味品",
+    "皮蛋": "蛋奶",
+    "年糕": "粮油",
+    "虾仁": "水产",
+    "香椿": "蔬菜",
+    "猪肉丸": "肉禽",
+    "鸭蛋": "蛋奶",
+    "鳊鱼": "水产",
+    "翘嘴鱼": "水产",
+    "鱼片": "水产",
+    "黄颡鱼": "水产",
+    "整鱼": "水产",
+    "鳜鱼": "水产",
+    "松子": "粮油",
+    "鱼头": "水产",
+    "剁椒": "调味品",
+    "小鱼干": "水产",
+    "鳝鱼": "水产",
+    "鱼块": "水产",
+    "带鱼": "水产",
+    "小黄鱼": "水产",
+    "鱼丸": "水产",
+    "鱼肉泥": "水产",
+    "鲫鱼": "水产",
+    "基围虾": "水产",
+    "小河虾": "水产",
+    "河虾": "水产",
+    "美极鲜味汁": "调味品",
+    "小龙虾": "水产",
+    "皮皮虾": "水产",
+    "龙井茶": "调味品",
+    "牛奶": "蛋奶",
+    "马苏里拉奶酪": "蛋奶",
+    "粗盐": "调味品",
+    "糟卤": "调味品",
+    "沙拉酱": "调味品",
+    "芥末酱": "调味品",
+    "天妇罗粉": "粮油",
+    "虾滑": "水产",
+    "龙虾": "水产",
+    "干虾片": "水产",
+    "多宝鱼": "水产",
+    "石斑鱼": "水产",
+    "鱿鱼": "水产",
+    "八爪鱼": "水产",
+    "大黄鱼": "水产",
+    "黄鱼": "水产",
+    "鲳鱼": "水产",
+    "草鱼": "水产",
+    "海鲈鱼": "水产",
+    "鲅鱼": "水产",
+    "鳕鱼": "水产",
+    "秋刀鱼": "水产",
+    "马头鱼": "水产",
+    "鱿鱼须": "水产",
+    "墨鱼仔": "水产",
+    "即食海蜇": "水产",
+    "三文鱼": "水产",
+    "巴沙鱼": "水产",
+    "小白条鱼": "水产",
+    "小鲫鱼": "水产",
+    "蟹": "水产",
+    "水发海参": "水产",
+    "大闸蟹": "水产",
+    "蟹肉棒": "水产",
+    "墨鱼丸": "水产",
+    "花螺": "水产",
+    "扇贝肉": "水产",
+    "蛏子": "水产",
+    "带壳扇贝": "水产",
+    "带壳生蚝": "水产",
+    "带壳鲍鱼": "水产",
+    "生蚝肉": "水产",
+    "净牛蛙": "水产",
+    "鲜青花椒": "调味品",
+    "干紫菜": "水产",
+    "榨菜": "蔬菜",
+    "干虫草花": "蔬菜",
+    "鸭肝": "肉禽",
+    "鸭胗": "肉禽",
+    "老鸭肉": "肉禽",
+    "干花胶": "水产",
+    "猪肚": "肉禽",
+    "白胡椒粒": "调味品",
+    "笋干": "蔬菜",
+    "鸭架": "肉禽",
+    "净鸽子": "肉禽",
+    "党参": "调味品",
+    "红枣": "水果",
+    "猪扇子骨": "肉禽",
+    "牛肋条": "肉禽",
+    "干裙带菜": "水产",
+    "花鲢鱼头": "水产",
+    "香芋": "蔬菜",
+    "苹果": "水果",
+    "橘子": "水果",
+    "橙子": "水果",
+    "柚子": "水果",
+    "金桔": "水果",
+    "桃": "水果",
+    "油桃": "水果",
+    "李子": "水果",
+    "杏": "水果",
+    "樱桃": "水果",
+    "葡萄": "水果",
+    "草莓": "水果",
+    "蓝莓": "水果",
+    "桑葚": "水果",
+    "西瓜": "水果",
+    "哈密瓜": "水果",
+    "甜瓜": "水果",
+    "香蕉": "水果",
+    "芒果": "水果",
+    "菠萝": "水果",
+    "火龙果": "水果",
+    "荔枝": "水果",
+    "龙眼": "水果",
+    "百香果": "水果",
+    "木瓜": "水果",
+    "猕猴桃": "水果",
+    "石榴": "水果",
+    "柿子": "水果",
+    "水晶梨": "水果",
+    "皇冠梨": "水果",
+    "秋月梨": "水果"
+  }
+}

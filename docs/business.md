@@ -7,6 +7,7 @@
 - `backend/src/images.rs`：图片格式／解码／大小检查、SHA-256 命名、持久保存与受控读取。
 - `backend/src/backup.rs`：新版归档导出、临时区域完整校验和覆盖恢复。
 - `backend/src/records.rs`：按日用餐记录、历史名称保留、日期范围查询及四种格式导出。
+- `backend/src/builtin.rs`：首个菜单请求触发一次性内置菜单安装，保留既有内容，事务提交完成状态；Windows 预置详情 JPEG 从最终 EXE 的 ZIP 附加数据读取，全部预置缩略图按摘要直接读取编译资源。初始化失败反馈给加载界面的重试入口。
 - `src-tauri/`：平台数据目录、窗口、原生文件选择、应用状态和 IPC。业务服务由互斥锁串行访问，阻塞 I/O 在后台任务执行。
 - `src/api.ts`、`src/menu-state.ts`：类型化 IPC 与响应式快照。无连接时明确报错，不回退到示例或 localStorage。
 

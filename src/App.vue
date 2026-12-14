@@ -178,7 +178,7 @@ function reset() { query.value = ''; category.value = '全部'; subcategory.valu
     <RecordsDialog v-if="recordsOpen" ref="records" @close="recordsOpen = false" />
     <ConfirmDialog v-if="confirmation" />
     <main id="main" tabindex="-1">
-      <section v-if="loading || loadError" class="connection-state" role="status"><h2>{{ loading ? '正在读取本地菜单…' : '无法读取菜单' }}</h2><p v-if="loadError">{{ loadError }}</p><button v-if="!loading" class="primary" @click="retryLoad">重试加载</button></section>
+      <section v-if="loading || loadError" class="connection-state" role="status"><h2>{{ loading ? '正在读取本地菜单…' : '无法读取菜单' }}</h2><p v-if="loading">首次启动会准备内置菜品和配图，请稍候。</p><p v-if="loadError">{{ loadError }}</p><button v-if="!loading" class="primary" @click="retryLoad">重试加载</button></section>
       <div v-if="ready">
       <DishDetail v-if="detailDish" :key="detailDish.id" :dish="detailDish" :selected="selected.includes(detailDish.id)" :selected-count="selected.length" @back="closeDetail" @toggle="toggle" @edit="startEdit(detailDish)" />
       <section v-else-if="detailId !== null" class="empty-state"><h1 id="detail-title" tabindex="-1">没有找到这道菜</h1><p>这道菜可能已不存在，请返回菜品列表查看。</p><button class="primary" @click="closeDetail">返回菜品</button></section>

@@ -4,13 +4,13 @@
 
 ## Windows EXE 直接运行
 
-当前发布版本为 **0.1.4**：新增按日期记录用餐及 TXT／Markdown／CSV／XLSX 导出，更新压缩后的列表缩略图。版本说明见 [0.1.4 发布说明](docs/releases/0.1.4.md)。
+当前发布版本为 **0.1.4（完整内置菜单重打包版）**：单个 EXE 内置全部 663 道菜品、食材与分类、高清配图及压缩小图，首次启动自动载入；另支持按日期记录用餐及 TXT／Markdown／CSV／XLSX 导出。版本说明见 [0.1.4 发布说明](docs/releases/0.1.4.md)。
 
 打包产物位于 `release/SweetHomeMenu.exe`，面向 Windows 11 x64。双击即可运行，前端资源和 SQLite 已内置，不需要 Node.js、Rust、源码或数据库服务器。运行依赖系统的 Microsoft Edge WebView2 Runtime；若系统缺失，请安装 [微软官方 WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。本次 EXE 未进行代码签名，不是安装程序。
 
 数据保存在 `%LOCALAPPDATA%/com.sweethomemenu.client/`，不会随 EXE 移动。换电脑时请先在应用中导出 `.shmenu` 完整备份，再在另一台电脑恢复。替换 EXE 升级前先退出应用，保留数据目录。
 
-重新生成正式版可运行 `npm.cmd run desktop:build -- -- --locked`，原始产物为 `target/release/sweethome-menu-app.exe`；可复制并重命名为 `SweetHomeMenu.exe` 使用。`release/` 为本地产物目录，不提交到源码仓库。
+重新生成正式版先运行 `npm.cmd run desktop:build -- -- --locked`，再用 Python 3 运行 `python scripts/package-release.py`。第二步把单张不超过 500,000 字节的详情 JPEG 作为 ZIP 附加数据写入 EXE，并生成可分发 ZIP 与 SHA-256 校验文件，不能省略。`target/release/sweethome-menu-app.exe` 是尚未附加完整图片的中间产物；最终只分发 `release/` 中的产物，该目录不提交到源码仓库。打包前须完整保留 `content/catalog.json`、`content/catalog-groups.json`、`content/images/` 和 `content/images-s/`，以及升级用的 `content/legacy-png-sha256.json`。本地 PNG 备份不参与发布。
 
 ## Windows 开发启动
 
@@ -21,7 +21,7 @@ npm.cmd install
 npm.cmd run desktop
 ```
 
-`desktop` 自动识别项目内 `.tools/` Rust 工具链（如果存在），否则使用系统 PATH 中的 Rust。首次启动创建空菜单，预置 4 个分类、20 种食材、4 个别名，不写入示例菜品。
+`desktop` 自动识别项目内 `.tools/` Rust 工具链（如果存在），否则使用系统 PATH 中的 Rust。首次启动自动安装完整的 663 道预置菜品及其食材、分类和配图；开发模式从项目图片目录读取压缩详情图，正式版从 EXE 内读取。初始化期间界面显示加载提示，成功后不会在每次启动时重新添加。
 
 桌面开发启动优先使用端口 5173；若该端口已被前端预览或其他程序占用，启动脚本自动选择可用端口，并同步设置 Vite 和桌面窗口地址。无需手动结束占用端口的进程。请使用 `npm.cmd run desktop` 启动，以启用这项处理。
 

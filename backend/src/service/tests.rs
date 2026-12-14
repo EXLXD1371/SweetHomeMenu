@@ -358,22 +358,27 @@ fn fruit_uses_its_own_ingredient_and_example_is_installed_once() {
             .unwrap();
         let reference = dish.image.as_deref().unwrap();
         assert_eq!(reference, art.reference);
+        let thumbnail = images::CATALOG_ART
+            .iter()
+            .find(|entry| entry.reference == reference)
+            .unwrap()
+            .thumbnail;
         assert_eq!(
             service.read_thumbnail(reference).unwrap(),
             format!(
                 "data:image/jpeg;base64,{}",
-                base64::engine::general_purpose::STANDARD.encode(art.thumbnail)
+                base64::engine::general_purpose::STANDARD.encode(thumbnail)
             )
         );
         assert_eq!(
             service.read_image(reference).unwrap(),
             format!(
-                "data:image/png;base64,{}",
+                "data:image/jpeg;base64,{}",
                 base64::engine::general_purpose::STANDARD.encode(art.original)
             )
         );
         let jpeg = image::ImageReader::with_format(
-            std::io::Cursor::new(art.thumbnail),
+            std::io::Cursor::new(thumbnail),
             image::ImageFormat::Jpeg,
         );
         assert_eq!(jpeg.into_dimensions().unwrap(), (640, 426));

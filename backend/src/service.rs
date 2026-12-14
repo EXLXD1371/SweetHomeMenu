@@ -271,6 +271,9 @@ impl MenuService {
                 if exists { continue; }
                 let ingredient_id = fruit_ingredient(tx, name)?;
                 let image = images::store_bytes(&root, fruit.original)?;
+                if image != fruit.reference {
+                    return Err(Error::Integrity("水果配图摘要不匹配".into()));
+                }
                 tx.execute("INSERT INTO dishes(name,image_ref,category_id,fruit) VALUES (?1,?2,?3,1)", params![name,image,category_id])?;
                 tx.execute("INSERT INTO dish_ingredients(dish_id,ingredient_id) VALUES (?1,?2)", params![tx.last_insert_rowid(), ingredient_id])?;
             }
