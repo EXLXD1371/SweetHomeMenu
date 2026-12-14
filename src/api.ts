@@ -1,11 +1,11 @@
-import { invoke, isTauri } from '@tauri-apps/api/core'
+import { invoke, hasNativeHost } from './native'
 import type { DishInput, IngredientInput, MergePreview, Snapshot, Entity, ManagementOperation, ManagementPreview, MealRecord, MealEntry, RecordExportFormat } from './models'
 export class ApiError extends Error {
   constructor(public code: string, message: string) { super(message) }
 }
 export function messageOf(error: unknown): string { return error instanceof Error ? error.message : '操作失败，请重试。' }
 export async function request<T>(action: string, args: object = {}): Promise<T> {
-  if (!isTauri()) throw new ApiError('native_required', '请从家的菜单桌面应用打开。本页无法连接本地数据库。')
+  if (!hasNativeHost()) throw new ApiError('native_required', '请从家的菜单应用打开。本页无法连接本地数据库。')
   try { return await invoke<T>('menu_request', { request: { action, ...args } }) }
   catch (error) {
     const e = error as { code?: string; message?: string }

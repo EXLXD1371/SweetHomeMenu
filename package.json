@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "ios:build": "bash ios/build.sh build",
+    "ios:run": "bash ios/build.sh run",
+    "ios:ipa": "bash ios/build.sh ipa",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "check:views": "node scripts/check-views.mjs",

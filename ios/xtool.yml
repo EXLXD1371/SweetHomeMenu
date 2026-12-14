@@ -1,0 +1,7 @@
+version: 1
+bundleID: com.sweethomemenu.client
+infoPath: Info.plist
+iconPath: ../src-tauri/icons/ios/AppIcon-512@2x.png
+resources:
+  - generated/Web
+  - ../content/images

@@ -2,7 +2,7 @@
 
 ## 决策与状态
 
-2026-11-11 确定采用路线 A：**Tauri 2 + Vue 3 + TypeScript + Rust + SQLite**，目标平台为 Windows 11 和 iOS。
+Windows 11 沿用 Tauri 2。iOS 采用 Swift、WKWebView 和 xtool。两端共享 Vue 3 + TypeScript 界面与 Rust + SQLite 本地业务层。
 
 本文件记录已确定的新方案。当前检出目录已接通 Vue、Tauri 2 IPC、Rust 业务服务与 SQLite；实现见 [数据库说明](database.md) 和 [业务接口](business.md)。Python + Tk/ttk 为历史原型，源码未包含在当前检出目录，原型启动与打包命令不能用于新版。功能范围与业务规则以 [产品需求](requirements.md) 为准。
 
@@ -11,7 +11,7 @@
 | 层次 | 技术 | 职责 |
 | --- | --- | --- |
 | 界面 | Vue 3 + TypeScript | 页面、表单、筛选、多选、草稿与交互反馈；适配桌面键鼠和手机触控 |
-| 应用容器 | Tauri 2 | 平台窗口、WebView、IPC 和平台能力接入 |
+| 应用容器 | Windows 使用 Tauri 2，iOS 使用 Swift + WKWebView | 平台窗口、WebView、IPC 和平台能力接入 |
 | 本地业务 | Rust | 数据校验、精确用量汇总、引用保护、替换合并、事务、图片管理、备份恢复 |
 | 数据存储 | SQLite | 设备本地持久化、外键与唯一约束、事务及数据库迁移 |
 | 图片存储 | 应用管理的持久目录 | 保存图片文件，数据库仅保存相对引用 |
@@ -20,7 +20,9 @@
 
 ## 前后端分离
 
-调用关系为：Vue 页面 → TypeScript 接口封装 → Tauri IPC 命令 → Rust 业务服务 → SQLite / 图片目录。
+Vue 页面通过 `src/native.ts` 选择本地接口。Windows 通过 Tauri IPC 调用 Rust。iOS 通过 WKWebView 消息、Swift 和 C 接口调用 Rust 静态库。两端共用 `backend/src/ipc.rs` 的菜单命令、数据校验和 SQLite 事务。
+
+iOS 只允许应用内置菜单主页面调用桥接接口。Swift 在后台串行处理数据库请求，剪贴板和文件选择使用 UIKit。文件路径由原生层提供。
 
 - 前后端按接口和职责分离，一起打包进各平台应用；这里的“后端”是设备内的 Rust 业务层。
 - 无需部署云服务器，无需启动独立 HTTP 服务，无需用户安装或启动数据库服务。
@@ -43,7 +45,7 @@
 
 - Windows 侧适配窗口缩放、键鼠导航、文件选择和备份保存；iOS 侧适配触控、安全区域、软键盘、选图、文件导入导出和分享。
 - 平台功能通过经过双端验证的 Tauri 插件或必要的原生适配接入，不假定所有桌面插件都可直接用于 iOS。
-- iOS 构建需要 Mac/Xcode 环境；签名、分发方式与最低系统版本待确定。无需运行时云服务器不意味着无需平台构建与签名流程。
+- [iOS 工程](../ios/README.md) 使用 WSL Ubuntu、Swift、iPhoneOS SDK 与 xtool，当前构建目标为 iOS 17.0 及以上。签名安装和真机测试单独验收。
 - 全面迁移前先完成双端验证：新增带图片菜品 → 重启保留 → 导出完整备份 → 另一端导入恢复。
 - 新版单独验证食材小数汇总、引用保护、事务回滚、持久化、损坏备份拒绝及双端互导；原型测试通过不能替代新版验收。
 

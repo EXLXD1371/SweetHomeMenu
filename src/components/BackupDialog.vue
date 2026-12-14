@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { invoke } from '@tauri-apps/api/core'
+import { invoke } from '../native'
 import { confirmAction } from '../confirmation'
 import { reload } from '../menu-state'
 const emit = defineEmits<{ close: []; restored: [] }>()

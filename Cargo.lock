@@ -3430,6 +3430,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "sweethome-ios"
+version = "0.1.4"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sweethome-core",
+ "tempfile",
+]
+
+[[package]]
 name = "sweethome-menu-app"
 version = "0.1.4"
 dependencies = [

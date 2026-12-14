@@ -1,102 +1,12 @@
-use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::Value;
 use std::sync::{Arc, Mutex};
 use sweethome_core::backup::{self, BackupPreview, PreparedBackup};
-use sweethome_core::management::{Entity, ManagementPreview, Operation};
-use sweethome_core::records::{self, ExportFormat, MealEntry};
-use sweethome_core::{
-    database::Error,
-    service::{DishInput, IngredientInput, MenuService, MergePreview},
-};
+use sweethome_core::ipc::{execute, CommandError, Request};
+use sweethome_core::records::{self, ExportFormat};
+use sweethome_core::service::MenuService;
 use tauri::Manager;
 use tauri_plugin_clipboard_manager::ClipboardExt;
 use tauri_plugin_dialog::DialogExt;
-
-#[derive(Deserialize)]
-#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
-enum Request {
-    Snapshot,
-    MealRecords {
-        start: String,
-        end: String,
-    },
-    MealDates,
-    SaveMealRecord {
-        date: String,
-        entries: Vec<MealEntry>,
-    },
-    SaveDish {
-        input: DishInput,
-    },
-    DeleteDish {
-        id: i64,
-    },
-    SaveIngredient {
-        input: IngredientInput,
-    },
-    DeleteIngredient {
-        id: i64,
-    },
-    SaveCategory {
-        id: Option<i64>,
-        name: String,
-    },
-    SaveSubcategory {
-        id: Option<i64>,
-        name: String,
-        #[serde(rename = "groupId")]
-        group_id: i64,
-    },
-    SaveGroup {
-        entity: Entity,
-        id: Option<i64>,
-        name: String,
-    },
-    PreviewManagement {
-        operation: Operation,
-    },
-    ExecuteManagement {
-        preview: ManagementPreview,
-    },
-    DeleteCategory {
-        id: i64,
-    },
-    PreviewMerge {
-        source: i64,
-        target: i64,
-    },
-    MergeIngredients {
-        preview: Box<MergePreview>,
-    },
-    Summarize {
-        ids: Vec<i64>,
-    },
-    ReadImage {
-        reference: String,
-    },
-    ReadThumbnail {
-        reference: String,
-    },
-}
-
-#[derive(Debug, Serialize)]
-struct CommandError {
-    code: String,
-    message: String,
-}
-impl From<Error> for CommandError {
-    fn from(error: Error) -> Self {
-        let code = match &error {
-            Error::Business(code, _) => *code,
-            Error::Io(_) => "storage",
-            _ => "database",
-        };
-        Self {
-            code: code.into(),
-            message: error.to_string(),
-        }
-    }
-}
 
 struct AppState {
     service: Arc<Mutex<MenuService>>,
@@ -108,49 +18,6 @@ fn unavailable() -> CommandError {
         code: "unavailable".into(),
         message: "数据服务不可用，请重试或重启应用".into(),
     }
-}
-
-fn dispatch(service: &mut MenuService, request: Request) -> Result<Value, Error> {
-    Ok(match request {
-        Request::Snapshot => json!(service.snapshot()?),
-        Request::MealRecords { start, end } => json!(service.meal_records(&start, &end)?),
-        Request::MealDates => json!(service.meal_dates()?),
-        Request::SaveMealRecord { date, entries } => {
-            json!(service.save_meal_record(&date, &entries)?)
-        }
-        Request::SaveDish { input } => json!(service.save_dish(input)?),
-        Request::DeleteDish { id } => {
-            service.delete_dish(id)?;
-            Value::Null
-        }
-        Request::SaveIngredient { input } => json!(service.save_ingredient(input)?),
-        Request::DeleteIngredient { id } => {
-            service.delete_ingredient(id)?;
-            Value::Null
-        }
-        Request::SaveCategory { id, name } => json!(service.save_category(id, &name)?),
-        Request::SaveSubcategory { id, name, group_id } => {
-            json!(service.save_subcategory(id, &name, group_id)?)
-        }
-        Request::SaveGroup { entity, id, name } => json!(service.save_group(entity, id, &name)?),
-        Request::PreviewManagement { operation } => json!(service.preview_management(operation)?),
-        Request::ExecuteManagement { preview } => {
-            service.execute_management(preview)?;
-            Value::Null
-        }
-        Request::DeleteCategory { id } => {
-            service.delete_category(id)?;
-            Value::Null
-        }
-        Request::PreviewMerge { source, target } => json!(service.preview_merge(source, target)?),
-        Request::MergeIngredients { preview } => {
-            service.merge_ingredients(*preview)?;
-            Value::Null
-        }
-        Request::Summarize { ids } => json!(service.summarize(&ids)?),
-        Request::ReadImage { reference } => json!(service.read_image(&reference)?),
-        Request::ReadThumbnail { reference } => json!(service.read_thumbnail(&reference)?),
-    })
 }
 
 #[tauri::command]
@@ -167,20 +34,7 @@ async fn menu_request(
                 .install_builtin_catalog(&source)
                 .map_err(CommandError::from)?;
         }
-        let mutation = matches!(
-            &request,
-            Request::SaveDish { .. }
-                | Request::DeleteDish { .. }
-                | Request::SaveIngredient { .. }
-                | Request::DeleteIngredient { .. }
-                | Request::MergeIngredients { .. }
-                | Request::ExecuteManagement { .. }
-        );
-        let result = dispatch(&mut service, request).map_err(CommandError::from);
-        if mutation && result.is_ok() {
-            let _ = service.cleanup_images();
-        }
-        result
+        execute(&mut service, request)
     })
     .await
     .map_err(|_| unavailable())?
@@ -357,6 +211,7 @@ fn copy_text(app: tauri::AppHandle, text: String) -> Result<(), CommandError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
     #[test]
     fn ipc_uses_real_service_database_and_structured_errors() {
         let directory = tempfile::tempdir().unwrap();
@@ -380,7 +235,13 @@ mod tests {
                     cmd: "menu_request".into(),
                     callback: tauri::ipc::CallbackFn(0),
                     error: tauri::ipc::CallbackFn(1),
-                    url: "http://tauri.localhost".parse().unwrap(),
+                    url: if cfg!(any(windows, target_os = "android")) {
+                        "http://tauri.localhost"
+                    } else {
+                        "tauri://localhost"
+                    }
+                    .parse()
+                    .unwrap(),
                     body: tauri::ipc::InvokeBody::Json(json!({"request":request})),
                     headers: Default::default(),
                     invoke_key: tauri::test::INVOKE_KEY.into(),

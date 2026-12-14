@@ -1,6 +1,6 @@
 # SweetHomeMenu
 
-家的菜单：Tauri 2 + Vue 3 + TypeScript + Rust + SQLite 本地应用。Vue 通过 IPC 调用 Rust 业务层，无需数据库服务器或 HTTP 后端。
+家的菜单使用 Vue 3、TypeScript、Rust 和 SQLite。Windows 采用 Tauri 2，iOS 采用 Swift 和 WKWebView。两端均可离线使用。
 
 ## Windows EXE 直接运行
 
@@ -40,7 +40,9 @@ npm.cmd run desktop
 
 数据目录由 Tauri `app_local_data_dir()` 解析：Windows 为 `%LOCALAPPDATA%/com.sweethomemenu.client/`，包含 `menu.sqlite3`、`images/` 和 `recovery/`。卸载和设备损坏后的恢复依赖用户另外保存的完整备份。
 
-iOS 入口已配置，需要 Mac/Xcode 完成编译、签名、文件选择／分享及真机验证；本次 Windows 环境不能证明 iOS 验收通过。
+## iOS 开发
+
+在 WSL Ubuntu 的仓库根目录执行 `bash ios/build.sh build` 编译，执行 `bash ios/build.sh ipa` 生成未签名包。连接并信任 iPhone 后，执行 `bash ios/build.sh run` 签名安装。具体环境、VS Code 任务和真机验收见 [iOS 开发指南](ios/README.md)。
 
 ## 检查
 

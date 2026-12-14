@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { api, messageOf } from '../api'
-import { invoke } from '@tauri-apps/api/core'
+import { invoke } from '../native'
 const props = defineProps<{ ids: number[] }>()
 defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement | null>(null)

@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "iOS 编译",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "ios/build.sh",
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "iOS 生成未签名 IPA",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "ios/build.sh",
+        "ipa"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "iOS 检查 USB 设备",
+      "type": "process",
+      "command": "xtool",
+      "args": [
+        "devices",
+        "--usb",
+        "--no-wait"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "iOS 签名并安装到 iPhone",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "ios/build.sh",
+        "run"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "iOS 安装到 iPhone（WSL 小传输块）",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "ios/wsl-usb.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

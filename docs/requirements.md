@@ -5,7 +5,7 @@
 提供轻量的家庭菜品管理、食材查询和选菜工具，将所选菜品的食材汇总为文字清单，后续支持 AI 每日菜单推荐。
 
 - 新版目标平台为 Windows 11 和 iOS，分别交付桌面应用和手机应用；其他平台不在本阶段范围内。
-- 新版采用 Tauri 2 + Vue 3 + TypeScript + Rust + SQLite。前端通过 Tauri IPC 调用本地 Rust 业务接口，实现界面与业务、存储层分离，无需云服务器或独立 HTTP 服务。具体约定见 [技术方案](architecture.md)。
+- 两端共用 Vue 3 + TypeScript 界面及 Rust + SQLite 本地业务层。Windows 通过 Tauri IPC 调用业务接口，iOS 通过 Swift 和 WKWebView 接入。无需云服务器或独立 HTTP 服务。具体约定见 [技术方案](architecture.md)。
 - 历史原型采用 Python + Tk/ttk + SQLite，Pillow 显示图片、PyInstaller 打包；其源码未包含在当前检出目录。新版已实现 Vue、Tauri IPC、Rust 业务与 SQLite 连接；实现和验收边界见 [业务说明](business.md) 与 [开发记录](development.md)。2026-11-13 用户确认不再保留旧版兼容性。
 - 数据保存在应用管理的本地数据库，无需用户单独安装或启动数据库服务器。
 - 第一阶段为单设备本地使用，菜品管理、搜索、选菜、食材汇总和备份恢复均可离线完成。
@@ -197,7 +197,7 @@
 - 项目菜品资料统一放在 `content/catalog.json`，不按来源分组；资料图片使用 `content/images/<菜品ID>.jpg`，ID 在资料库内固定且唯一。该 ID 仅关联资料与图片，不覆盖其他设备上的同 ID 菜品；导入后的应用持久图片仍遵循下述内容摘要命名规则。
 - 菜品和食材均支持用户选择图片，可为空，加载失败显示默认图。
 - 图片复制到应用管理的持久目录，数据库保存相对引用，不依赖原始文件位置、临时路径或设备绝对路径。
-- 支持 PNG、JPEG、GIF、BMP、WebP，单张图片最大 20 MB；使用内容摘要命名，存于 Tauri 应用持久目录的 `images/` 下，Windows 默认是 `%LOCALAPPDATA%/com.sweethomemenu.client/images`。新版额外限制图片边长最多 16384 像素、解码分配最多 256 MB。
+- 支持 PNG、JPEG、GIF、BMP、WebP，单张图片最大 20 MB；使用内容摘要命名，存于应用持久目录的 `images/` 下，iOS 使用应用沙盒内的 Application Support，Windows 默认是 `%LOCALAPPDATA%/com.sweethomemenu.client/images`。新版额外限制图片边长最多 16384 像素、解码分配最多 256 MB。
 - 图片替换或对象删除后，仅清理不再被任何对象引用的文件；保存失败不得损坏原图片。
 - 图片随备份导出和恢复，迁移设备后仍可显示。
 - 列表缩略图 `content/images-s/<ID>~1.jpg` 使用 640 × 426 的渐进式 JPEG，质量参数 82，优化编码并采用 4:2:0 色度采样。全部预置菜品按详情图摘要匹配随应用内置的小图。
@@ -249,7 +249,7 @@
 
 ## 12. 待定决策
 
-- Windows 正式签名安装包与发布方案；iOS 最低支持版本、签名及分发方式，Mac/Xcode 构建环境的落实。当前原型的界面和打包仍需完整人工验收，新版须单独执行双端验收。
+- Windows 正式签名安装包与发布方案；iOS 正式最低支持版本、签名及分发方式。当前 WSL + xtool 工程以 iOS 17.0 为最低构建版本，真机兼容性待验证。当前原型的界面和打包仍需完整人工验收，新版须单独执行双端验收。
 - 第二阶段 AI 服务商、模型和调用预算。
 
 上述待定事项尚未确认。新版路线 A 已确定，已连接前端、本地业务服务和数据库，双端实机验收仍需完成，不承诺自动同步；开发与验证状态见 [开发记录](development.md)。
